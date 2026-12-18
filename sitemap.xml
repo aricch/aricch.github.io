@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://tripdev.com/2019/04/19/ASCII%20code%20lookup%20table/</loc>
+    <loc>https://tripdev.com/2025/10/31/What%20is%20geo/</loc>
     
     <lastmod>2026-12-18</lastmod>
     
@@ -12,24 +12,6 @@
   
   <url>
     <loc>https://tripdev.com/2025/10/30/The%20Alien%20in%20the%20Mirror/</loc>
-    
-    <lastmod>2026-12-18</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/2025/11/04/Gravity%20as%20Artifact/</loc>
-    
-    <lastmod>2026-12-18</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/2025/10/31/What%20is%20geo/</loc>
     
     <lastmod>2026-12-18</lastmod>
     
@@ -65,25 +47,16 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/404.html</loc>
-    
-    <lastmod>2026-12-18</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/categories/index.html</loc>
-    
-    <lastmod>2026-12-18</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://tripdev.com/tags/index.html</loc>
+    
+    <lastmod>2026-12-18</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/think/index.html</loc>
     
     <lastmod>2026-12-18</lastmod>
     
@@ -101,7 +74,34 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/think/index.html</loc>
+    <loc>https://tripdev.com/categories/index.html</loc>
+    
+    <lastmod>2026-12-18</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2019/04/19/ASCII%20code%20lookup%20table/</loc>
+    
+    <lastmod>2026-12-18</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2025/11/04/Gravity%20as%20Artifact/</loc>
+    
+    <lastmod>2026-12-18</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/404.html</loc>
     
     <lastmod>2026-12-18</lastmod>
     
@@ -135,7 +135,7 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/tags/ai/</loc>
+    <loc>https://tripdev.com/tags/science/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -150,13 +150,6 @@
   
   <url>
     <loc>https://tripdev.com/tags/longform/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/tags/science/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -178,6 +171,13 @@
   
   <url>
     <loc>https://tripdev.com/tags/experiments/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tags/ai/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
