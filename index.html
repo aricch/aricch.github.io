@@ -17,7 +17,9 @@
     <meta property="og:image" content=""/>
   
 
-  <link rel="shortcut icon" href="/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/tripdev-logo.svg">
+  <meta name="theme-color" content="#102a43">
   
   
 <link rel="stylesheet" href="/css/style.css">
@@ -26,6 +28,123 @@
   
 
 <meta name="generator" content="Hexo 8.1.0">
+<style>
+:root{
+  --td-navy:#102a43;
+  --td-navy-2:#163a5c;
+  --td-teal:#0d9488;
+  --td-teal-dark:#0b7285;
+  --td-amber:#f59e0b;
+  --td-ink:#243b53;
+  --td-body:#334e68;
+  --td-muted:#627d98;
+  --td-border:#dbe4ea;
+  --td-card-shadow:0 10px 30px rgba(16,42,67,.08);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 420px at 15% -80px, rgba(13,148,136,.14), rgba(13,148,136,0) 60%),
+    radial-gradient(900px 420px at 85% -80px, rgba(16,42,67,.12), rgba(16,42,67,0) 60%),
+    linear-gradient(180deg,#e9eff3 0,#f3f5f7 460px);
+  color:var(--td-body);
+  font-size:15px;
+}
+::selection{background:rgba(13,148,136,.28)}
+a{color:var(--td-teal-dark)}
+a:hover{color:var(--td-teal);text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid rgba(245,158,11,.65);outline-offset:2px}
+
+/* ---- Brand header bar ---- */
+#header{
+  position:sticky;top:14px;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  box-sizing:border-box;
+  margin:22px auto 34px;padding:16px 22px;
+  background:linear-gradient(120deg,var(--td-navy) 0%,var(--td-navy-2) 55%,#0f766e 130%);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:18px;
+  box-shadow:0 16px 38px rgba(16,42,67,.28);
+  text-shadow:none;
+}
+#header .alignleft{float:none;display:flex;align-items:center;gap:14px;min-width:0}
+.tripdev-logo{flex:0 0 auto;line-height:0;border-radius:13px}
+.tripdev-logo img{width:52px;height:52px;border-radius:13px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#header h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+#header h1 a{color:#fff}
+#header h1 a:hover{color:#fff;text-decoration:none}
+#header h2{margin-top:5px;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.02em}
+#header h2 a{color:#bfe3dd}
+#header h2 a:hover{color:#fff;text-decoration:none}
+#header #main-nav{float:none;font-family:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1}
+#header #main-nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+#header #main-nav li{float:none;margin:0}
+#header #main-nav a{
+  display:inline-block;padding:9px 14px;border-radius:999px;
+  color:#e6f0f2;font-size:14.5px;font-weight:700;letter-spacing:.01em;
+  transition:background .15s ease,color .15s ease;
+}
+#header #main-nav a:hover{background:rgba(255,255,255,.16);color:#fff;text-decoration:none}
+#header #main-nav a.tripdev-nav-active{background:#fff;color:var(--td-navy)}
+#header #main-nav a.tripdev-nav-active:hover{background:#fff;color:var(--td-navy)}
+
+/* ---- Cards, articles, sidebar ---- */
+article,#sidebar .widget{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);
+}
+article header .title{font-weight:750;letter-spacing:-.01em}
+article header .title a{color:var(--td-navy)}
+article header .title a:hover{color:var(--td-teal-dark)}
+article header time{color:var(--td-teal);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.82em}
+article .entry{font-size:15.5px;line-height:1.75;color:var(--td-body)}
+article .entry h1,article .entry h2{color:var(--td-navy);font-weight:750;border-bottom:2px solid rgba(13,148,136,.25)}
+article .entry h3,article .entry h4{color:var(--td-navy);font-weight:700}
+article .entry blockquote{
+  border:none;border-left:4px solid var(--td-amber);background:#fffaf0;
+  padding:14px 22px;text-align:left;border-radius:0 12px 12px 0;
+}
+article footer{border-top:1px solid var(--td-border)}
+article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
+#sidebar .widget .title{
+  color:var(--td-navy);font-weight:750;font-size:1.02em;
+  border-bottom:1px solid var(--td-border);position:relative;padding-left:34px;
+}
+#sidebar .widget .title:before{
+  content:"";position:absolute;left:20px;top:50%;transform:translateY(-50%);
+  width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--td-teal),var(--td-amber));
+}
+#sidebar .widget .entry{font-size:.95em}
+#sidebar .search input{
+  border:1px solid var(--td-border);border-radius:12px;padding:12px 15px;
+  box-shadow:var(--td-card-shadow);color:var(--td-ink);
+}
+#sidebar .search input:focus{border-color:var(--td-teal);outline:none;box-shadow:0 0 0 3px rgba(13,148,136,.22)}
+#pagination a{border-radius:10px;background:#fff;border:1px solid var(--td-border);color:var(--td-navy);font-weight:700;box-shadow:var(--td-card-shadow)}
+#pagination a:hover{background:var(--td-navy);color:#fff}
+
+/* ---- Footer ---- */
+#footer{
+  box-sizing:border-box;margin:8px auto 44px;padding:20px 24px;
+  background:linear-gradient(120deg,var(--td-navy),var(--td-navy-2));
+  border-radius:16px;color:#cbd8e2;text-align:center;text-shadow:none;
+  box-shadow:0 12px 30px rgba(16,42,67,.22);
+}
+#footer a{color:#fff;font-weight:700}
+
+/* ---- Small screens ---- */
+@media screen and (max-width:760px){
+  #header{flex-direction:column;align-items:flex-start;gap:14px;padding:16px 18px;top:8px;border-radius:16px}
+  #header h1{font-size:29px}
+  .tripdev-logo img{width:44px;height:44px}
+  #header #main-nav a{padding:8px 11px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #header #main-nav a{transition:none}
+}
+</style>
+
 <style>
 .tripdev-ad-rail{display:none}
 @media (min-width:1520px){
@@ -44,16 +163,16 @@
 
 
 <body>
-  <header id="header" class="inner"><div class="alignleft">
+  <header id="header" class="inner"><div class="alignleft"><a class="tripdev-logo" href="/" aria-label="TripDev home"><img src="/images/tripdev-logo.svg" alt="" width="52" height="52"></a>
   <h1><a href="/">TripDev</a></h1>
   <h2><a href="/">Building and traveling in the AI era</a></h2>
 </div>
 <nav id="main-nav" class="alignright">
   <ul>
     
-      <li><a href="/">Home</a></li>
+      <li><a class="tripdev-nav-active" aria-current="page" href="/">Home</a></li>
     
-      <li><a href="/archives">Archives</a></li>
+      
     
       <li><a href="/build/">Build</a></li>
     
@@ -70,13 +189,29 @@
 </header>
   <div id="content" class="inner">
     <div id="main-col" class="alignleft"><div id="wrapper">
-<section class="tripdev-hero" style="margin:0 0 28px;padding:26px 28px;border:1px solid #e3e3e3;border-radius:10px;background:#fcfcfc">
-  <h2 style="margin:0 0 8px;font-size:26px;line-height:1.25">Building and traveling in the AI era</h2>
-  <p style="margin:0 0 18px;color:#555">TripDev is a personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</p>
-  <div style="display:flex;flex-wrap:wrap;gap:12px">
-    <a href="/build/" style="flex:1 1 160px;text-decoration:none;color:inherit;border:1px solid #e3e3e3;border-radius:8px;padding:14px;background:#fff"><strong>Build</strong><br><span style="color:#666">I build small things with AI and show how they work.</span></a>
-    <a href="/travel/" style="flex:1 1 160px;text-decoration:none;color:inherit;border:1px solid #e3e3e3;border-radius:8px;padding:14px;background:#fff"><strong>Travel</strong><br><span style="color:#666">I travel with better tools, lighter systems, and open eyes.</span></a>
-    <a href="/think/" style="flex:1 1 160px;text-decoration:none;color:inherit;border:1px solid #e3e3e3;border-radius:8px;padding:14px;background:#fff"><strong>Think</strong><br><span style="color:#666">I think slowly about AI, science, and the human future.</span></a>
+<style>
+.tripdev-hero{margin:0 0 30px;padding:30px 32px;border-radius:18px;color:#fff;
+  background:radial-gradient(520px 240px at 92% -40px,rgba(245,158,11,.35),rgba(245,158,11,0) 60%),
+             linear-gradient(125deg,#102a43 0%,#163a5c 55%,#0f766e 135%);
+  box-shadow:0 18px 40px rgba(16,42,67,.28)}
+.tripdev-hero h2{margin:0 0 10px;font-size:31px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:#fff;border:none}
+.tripdev-hero p{margin:0 0 20px;color:#d7e6ec;font-size:15.5px;line-height:1.65;max-width:640px}
+.tripdev-hero .tripdev-hero-cards{display:flex;flex-wrap:wrap;gap:12px}
+.tripdev-hero .tripdev-hero-cards a{flex:1 1 170px;text-decoration:none;color:#fff;
+  border:1px solid rgba(255,255,255,.28);border-radius:13px;padding:15px 16px;
+  background:rgba(255,255,255,.09);transition:background .15s ease,transform .15s ease}
+.tripdev-hero .tripdev-hero-cards a:hover{background:rgba(255,255,255,.18);transform:translateY(-2px);text-decoration:none}
+.tripdev-hero .tripdev-hero-cards strong{display:block;font-size:17px;margin-bottom:4px}
+.tripdev-hero .tripdev-hero-cards span{color:#cfe0e8;font-size:13.5px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){.tripdev-hero .tripdev-hero-cards a{transition:none}}
+</style>
+<section class="tripdev-hero">
+  <h2>Building and traveling in the AI era</h2>
+  <p>TripDev is a personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</p>
+  <div class="tripdev-hero-cards">
+    <a href="/build/"><strong>Build</strong><span>I build small things with AI and show how they work.</span></a>
+    <a href="/travel/"><strong>Travel</strong><span>I travel with better tools, lighter systems, and open eyes.</span></a>
+    <a href="/think/"><strong>Think</strong><span>I think slowly about AI, science, and the human future.</span></a>
   </div>
 </section>
   <article id="post-I Rebuilt My Personal Site for the AI Era" class="h-entry post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
