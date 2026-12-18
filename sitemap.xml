@@ -2,135 +2,117 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>http://www.tripdev.com/about/index.html</loc>
+    <loc>https://tripdev.com/2019/04/19/ASCII%20code%20lookup%20table/</loc>
     
-    <lastmod>2025-11-04</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/tags/index.html</loc>
-    
-    <lastmod>2025-11-04</lastmod>
+    <lastmod>2026-12-18</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>http://www.tripdev.com/categories/index.html</loc>
+    <loc>https://tripdev.com/2025/11/04/Gravity%20as%20Artifact/</loc>
     
-    <lastmod>2025-11-04</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/404.html</loc>
-    
-    <lastmod>2025-11-04</lastmod>
+    <lastmod>2026-12-18</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>http://www.tripdev.com/2025/11/04/Gravity%20as%20Artifact/</loc>
+    <loc>https://tripdev.com/2025/10/30/The%20Alien%20in%20the%20Mirror/</loc>
     
-    <lastmod>2025-11-04</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/2019/03/29/hello-world/</loc>
-    
-    <lastmod>2025-11-04</lastmod>
+    <lastmod>2026-12-18</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>http://www.tripdev.com/2025/10/31/What%20is%20geo/</loc>
+    <loc>https://tripdev.com/2025/10/31/What%20is%20geo/</loc>
     
-    <lastmod>2025-11-03</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/2019/04/19/ASCII%20code%20lookup%20table/</loc>
-    
-    <lastmod>2025-11-03</lastmod>
+    <lastmod>2026-12-18</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>http://www.tripdev.com/2025/10/30/The%20Alien%20in%20the%20Mirror/</loc>
+    <loc>https://tripdev.com/2019/03/29/hello-world/</loc>
     
-    <lastmod>2025-11-03</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/index.html</loc>
-    
-    <lastmod>2025-10-31</lastmod>
+    <lastmod>2026-12-18</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>http://www.tripdev.com/markdown/lib/codemirror/README.html</loc>
+    <loc>https://tripdev.com/404.html</loc>
     
-    <lastmod>2019-05-09</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/markdown/lib/codemirror/bower.json</loc>
-    
-    <lastmod>2019-05-09</lastmod>
+    <lastmod>2026-12-18</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>http://www.tripdev.com/markdown/lib/codemirror/package.json</loc>
+    <loc>https://tripdev.com/index.html</loc>
     
-    <lastmod>2019-05-09</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/markdown/plugins/emoji-dialog/emoji.json</loc>
-    
-    <lastmod>2019-05-09</lastmod>
+    <lastmod>2026-12-18</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>http://www.tripdev.com/markdown/plugins/html-entities-dialog/html-entities.json</loc>
+    <loc>https://tripdev.com/categories/index.html</loc>
     
-    <lastmod>2019-05-09</lastmod>
+    <lastmod>2026-12-18</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tags/index.html</loc>
+    
+    <lastmod>2026-12-18</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/think/index.html</loc>
+    
+    <lastmod>2026-12-18</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/travel/index.html</loc>
+    
+    <lastmod>2026-12-18</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/build/index.html</loc>
+    
+    <lastmod>2026-12-18</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/about/index.html</loc>
+    
+    <lastmod>2026-12-18</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -138,114 +120,65 @@
   
 
   <url>
-    <loc>http://www.tripdev.com/</loc>
-    <lastmod>2025-11-10</lastmod>
+    <loc>https://tripdev.com/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
 
   
   <url>
-    <loc>http://www.tripdev.com/tags/ASCII/</loc>
-    <lastmod>2025-11-10</lastmod>
+    <loc>https://tripdev.com/tags/workflow/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://www.tripdev.com/tags/gravity/</loc>
-    <lastmod>2025-11-10</lastmod>
+    <loc>https://tripdev.com/tags/science/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://www.tripdev.com/tags/universe/</loc>
-    <lastmod>2025-11-10</lastmod>
+    <loc>https://tripdev.com/tags/future/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://www.tripdev.com/tags/artifact/</loc>
-    <lastmod>2025-11-10</lastmod>
+    <loc>https://tripdev.com/tags/longform/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://www.tripdev.com/tags/GEO/</loc>
-    <lastmod>2025-11-10</lastmod>
+    <loc>https://tripdev.com/tags/ai/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://www.tripdev.com/tags/Citations/</loc>
-    <lastmod>2025-11-10</lastmod>
+    <loc>https://tripdev.com/tags/geo/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://www.tripdev.com/tags/Intent/</loc>
-    <lastmod>2025-11-10</lastmod>
+    <loc>https://tripdev.com/tags/seo/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://www.tripdev.com/tags/Structure/</loc>
-    <lastmod>2025-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/tags/Authority/</loc>
-    <lastmod>2025-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/tags/Mirror/</loc>
-    <lastmod>2025-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/tags/Alien/</loc>
-    <lastmod>2025-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/tags/Symbiosis/</loc>
-    <lastmod>2025-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/tags/Emergence/</loc>
-    <lastmod>2025-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/tags/Purposelessness/</loc>
-    <lastmod>2025-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/tags/first/</loc>
-    <lastmod>2025-11-10</lastmod>
+    <loc>https://tripdev.com/tags/experiments/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -253,29 +186,15 @@
 
   
   <url>
-    <loc>http://www.tripdev.com/categories/technology/</loc>
-    <lastmod>2025-11-10</lastmod>
+    <loc>https://tripdev.com/categories/build/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>http://www.tripdev.com/categories/science/</loc>
-    <lastmod>2025-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/categories/ai/</loc>
-    <lastmod>2025-11-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>http://www.tripdev.com/categories/others/</loc>
-    <lastmod>2025-11-10</lastmod>
+    <loc>https://tripdev.com/categories/think/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
