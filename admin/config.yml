@@ -1,0 +1,60 @@
+backend:
+  name: github
+  repo: aricch/gpages_source
+  branch: master
+
+site_url: https://tripdev.com
+display_url: https://tripdev.com
+
+media_folder: source/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: Posts
+    folder: source/_posts
+    create: true
+    slug: "{{title}}"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Date
+        name: date
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: YYYY-MM-DD
+        time_format: false
+      - label: Column
+        name: categories
+        widget: select
+        options: [Build, Travel, Think]
+      - { label: Tags, name: tags, widget: list, hint: "1-3 controlled tags, e.g. ai, automation, geo" }
+      - { label: Description, name: description, widget: text, hint: "One-sentence summary shown in lists, feeds and search results" }
+      - { label: Summary, name: summary, widget: text, required: false, hint: "Same as description if unsure" }
+      - { label: Body, name: body, widget: markdown }
+  - name: pages
+    label: Pages
+    files:
+      - name: about
+        label: About
+        file: source/about/index.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Body, name: body, widget: markdown }
+      - name: build
+        label: Build column page
+        file: source/build/index.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Body, name: body, widget: markdown }
+      - name: travel
+        label: Travel column page
+        file: source/travel/index.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Body, name: body, widget: markdown }
+      - name: think
+        label: Think column page
+        file: source/think/index.md
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Body, name: body, widget: markdown }
