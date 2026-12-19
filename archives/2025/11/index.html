@@ -141,12 +141,22 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   box-shadow:0 10px 26px rgba(16,42,67,.10);
 }
 #footer a{color:var(--td-navy);font-weight:700}
-.tripdev-footer-brand{font-size:1.05em;color:var(--td-navy)}
-.tripdev-footer-nav{margin:10px 0 8px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
-.tripdev-footer-nav a{color:var(--td-teal-dark);text-decoration:none}
-.tripdev-footer-nav a:hover{color:var(--td-teal);text-decoration:underline}
-.tripdev-footer-meta{font-size:.9em;color:var(--td-muted)}
-
+.tripdev-footer-main{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px;text-align:left;padding:6px 6px 18px}
+.tripdev-footer-brandline{display:flex;align-items:center;gap:10px;color:var(--td-navy);font-size:1.2em;font-weight:800}
+.tripdev-footer-brandline img{width:34px;height:34px;border-radius:9px}
+.tripdev-footer-tagline{margin-top:2px;color:var(--td-teal-dark);font-weight:650}
+.tripdev-footer-desc{margin:10px 0 0;color:var(--td-muted);line-height:1.6;max-width:42ch}
+.tripdev-footer-col h4{margin:2px 0 12px;font-size:.82em;letter-spacing:.12em;text-transform:uppercase;color:var(--td-muted)}
+.tripdev-footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.tripdev-footer-col a{color:var(--td-body);font-weight:600;text-decoration:none}
+.tripdev-footer-col a:hover{color:var(--td-teal);text-decoration:underline}
+.tripdev-footer-bottom{border-top:1px solid var(--td-border);padding:16px 6px 2px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;color:var(--td-muted);font-size:.92em;text-align:left}
+.tripdev-footer-bottom a{color:var(--td-teal-dark);font-weight:650;text-decoration:none}
+.tripdev-footer-bottom a:hover{text-decoration:underline}
+@media screen and (max-width:760px){
+  .tripdev-footer-main{grid-template-columns:1fr;gap:20px}
+  .tripdev-footer-bottom{flex-direction:column;gap:4px}
+}
 /* ---- Small screens ---- */
 @media screen and (max-width:760px){
   #header{flex-direction:column;align-items:flex-start;gap:14px;padding:16px 18px;top:8px;border-radius:16px}
@@ -293,7 +303,7 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
 </aside>
     <div class="clearfix"></div>
   </div>
-  <footer id="footer" class="inner"><div class="tripdev-footer-brand">&copy; 2026 <strong>TripDev</strong> &middot; top tier human. All rights reserved.</div><nav class="tripdev-footer-nav" aria-label="Footer"><a href="/">Home</a><a href="/build/">Build</a><a href="/travel/">Travel</a><a href="/think/">Think</a><a href="/about/">About</a><a href="/atom.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></nav><div class="tripdev-footer-meta">Building and traveling in the AI era &middot; Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &middot; Hosted on <a href="https://www.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a></div></footer>
+  <footer id="footer" class="inner"><div class="tripdev-footer-main"><div><div class="tripdev-footer-brandline"><img src="/images/tripdev-logo.svg" alt=""/>TripDev</div><div class="tripdev-footer-tagline">Building and traveling in the AI era</div><p class="tripdev-footer-desc">A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</p></div><div class="tripdev-footer-col"><h4>Explore</h4><ul><li><a href="/build/">Build</a></li><li><a href="/travel/">Travel</a></li><li><a href="/think/">Think</a></li><li><a href="/about/">About</a></li></ul></div><div class="tripdev-footer-col"><h4>Follow</h4><ul><li><a href="/atom.xml">Atom feed</a></li><li><a href="/rss2.xml">RSS feed</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/archives/">Archives</a></li></ul></div></div><div class="tripdev-footer-bottom"><span>&copy; 2026 TripDev &middot; top tier human. All rights reserved.</span><span>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &middot; Hosted on <a href="https://www.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a></span></div></footer>
   
 <script src="/js/jquery-3.4.1.min.js"></script>
 
