@@ -4,6 +4,35 @@
   
     
     <entry>
+      <title>GEO in Practice: Can AI Search Cite a Small Website?</title>
+      <link href="/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/"/>
+      <url>/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/</url>
+      
+        <content type="html"><![CDATA[<p>Yes, AI search can cite a small website. On December 19, Google’s AI Overview mentioned and linked TripDev before the site appeared in the first page of organic results at all. Minutes later, a rerun put tripdev.com at organic position one. That swing is the real result of this baseline test: a small site can be cited and can rank, but a single screenshot proves almost nothing.</p><p>This post records exactly what I measured, what changed between checks, and what the numbers cannot tell us. It is the first data point in a GEO experiment I plan to run in public, not a victory lap.</p><span id="more"></span><h2 id="Why-run-this-test"><a href="#Why-run-this-test" class="headerlink" title="Why run this test"></a>Why run this test</h2><p>In <a href="/2025/10/31/What%20is%20geo/">What’s GEO</a>, I argued that Generative Engine Optimization is about being understandable and citable to AI systems, not just rankable by search engines. Two days ago I rebuilt this site around that idea, as described in <a href="/2026/12/18/I%20Rebuilt%20My%20Personal%20Site%20for%20the%20AI%20Era/">I Rebuilt My Personal Site for the AI Era</a>: a clear name, one positioning sentence, three columns, summaries, and internal links.</p><p>Theory is cheap. The question is whether any of it registers. So I set up a simple daily check: search Google for exactly “tripdev”, look through the first three pages, record where tripdev.com appears in organic results, note whether the AI Overview cites it, and click through to verify the landing page loads.</p><p>December 19 was day one of that check. It produced three observations, and they do not agree with each other. That disagreement is the interesting part.</p><h2 id="What-happened-on-December-19"><a href="#What-happened-on-December-19" class="headerlink" title="What happened on December 19"></a>What happened on December 19</h2><table><thead><tr><th>Time (Pacific)</th><th>Search: “tripdev”</th><th>Result</th></tr></thead><tbody><tr><td>~04:54</td><td>First baseline</td><td>tripdev.com not on page one of organic results (nine results, none of them this site). Google’s AI Overview mentioned and linked tripdev.com.</td></tr><tr><td>~04:57</td><td>Immediate rerun, expanded method</td><td>tripdev.com at page one, organic position 1, titled “TripDev — Building and traveling in the AI era”, with sitelinks. AI Overview also linked the site. Click-through landed correctly on the homepage.</td></tr><tr><td>~15:46</td><td>Regular daily check</td><td>Google showed an unusual-traffic robot check, then a sign-in wall. No results were visible. Unverified — not a ranking drop.</td></tr></tbody></table><p>Three checks, three different answers, all on the same day. If I had run only the second check, I could have written a triumphant post about reaching number one in 48 hours. If I had run only the first, I would have written about being invisible. Both posts would have been honest about their screenshot and wrong about reality.</p><h2 id="What-this-actually-shows"><a href="#What-this-actually-shows" class="headerlink" title="What this actually shows"></a>What this actually shows</h2><p><strong>AI citation can precede organic ranking.</strong> The most useful signal came from the first check. Before TripDev ranked anywhere visible, the AI Overview already knew the site existed and linked to it. For a small site, being a citable source may arrive earlier than being a top organic result. That matches the GEO hypothesis: clear identity, clear structure, and a stable address give AI systems something they can place and quote.</p><p><strong>Brand queries are the easiest test there is.</strong> Searching “tripdev” is searching for my own name. The domain matches the query exactly, and the competition is mostly similarly named accounts on social platforms. Ranking first for your own brand is table stakes, not proof of authority. It says nothing yet about generic queries like “personal website AI era” or “GEO experiment”, where real competition lives. Those are the tests that matter, and they come later in this series.</p><p><strong>Rankings at this scale are volatile.</strong> Going from absent to first within minutes is not a trend; it is noise around a site that search engines are still figuring out. The rerun also showed an Oregon IP location, which is a reminder that results vary by region, account, and moment. Any GEO claim built on one check, from one place, at one time, should be treated as an anecdote.</p><p><strong>Unverified is not the same as gone.</strong> The afternoon check failed because Google challenged the automated browser, not because the site dropped. Recording “could not verify” instead of guessing is part of the method. A daily log with honest gaps is worth more than a chart with invented continuity.</p><h2 id="The-method-so-you-can-repeat-it"><a href="#The-method-so-you-can-repeat-it" class="headerlink" title="The method, so you can repeat it"></a>The method, so you can repeat it</h2><ol><li>Pick one fixed query. Mine is the brand name, “tripdev”, because it is the baseline everything else builds on.</li><li>Check the first three pages, not just the first, and record page and cumulative organic position.</li><li>Record AI Overview citations separately from organic rank. They are different signals and they move at different speeds.</li><li>Click the topmost result for your site and verify the landing page actually loads. A ranking that leads to a broken page is not a ranking.</li><li>Log failures as failures. Robot checks and sign-in walls are missing data, not zero data.</li><li>Repeat daily at the same time, and judge by the pattern over weeks, not by the best single day.</li></ol><h2 id="What-comes-next"><a href="#What-comes-next" class="headerlink" title="What comes next"></a>What comes next</h2><p>The next steps in this experiment are to add generic queries where TripDev has no name advantage, track whether specific posts get cited rather than just the homepage, and see whether the brand ranking holds steady or keeps swinging. If the AI Overview keeps citing the site while organic results fluctuate, that is evidence for the GEO framing. If citations disappear, that is evidence against it, and I will say so.</p><p>A small website can be cited by AI search. I have one day of data that says so, and the same day of data says not to trust one day of data. Both halves of that sentence are the finding.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Build </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> geo </tag>
+            
+            <tag> experiments </tag>
+            
+            <tag> seo </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>I Rebuilt My Personal Site for the AI Era</title>
       <link href="/2026/12/18/I%20Rebuilt%20My%20Personal%20Site%20for%20the%20AI%20Era/"/>
       <url>/2026/12/18/I%20Rebuilt%20My%20Personal%20Site%20for%20the%20AI%20Era/</url>
@@ -109,9 +138,9 @@
             
             <tag> geo </tag>
             
-            <tag> seo </tag>
-            
             <tag> experiments </tag>
+            
+            <tag> seo </tag>
             
         </tags>
       

@@ -6,9 +6,20 @@
     <description>Building and traveling in the AI era</description>
     <language>en</language>
     <copyright>All rights reserved 2026, top tier human</copyright>
-    <lastBuildDate>Sat, 19 Dec 2026 09:44:04 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 23:58:17 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://tripdev.com/rss2.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>GEO in Practice: Can AI Search Cite a Small Website?</title>
+      <link>https://tripdev.com/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/</link>
+      <description>A first baseline test for TripDev: Google's AI Overview cited this small site before it ranked, then organic results swung to number one within minutes. The lesson is volatility, not victory.</description>
+      <author>top tier human</author>
+      <category domain="https://tripdev.com/categories/build/">Build</category>
+      <category domain="https://tripdev.com/tags/geo/">geo</category>
+      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
+      <category domain="https://tripdev.com/tags/seo/">seo</category>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>I Rebuilt My Personal Site for the AI Era</title>
       <link>https://tripdev.com/2026/12/18/I%20Rebuilt%20My%20Personal%20Site%20for%20the%20AI%20Era/</link>
@@ -49,8 +60,8 @@
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
       <category domain="https://tripdev.com/tags/geo/">geo</category>
-      <category domain="https://tripdev.com/tags/seo/">seo</category>
       <category domain="https://tripdev.com/tags/experiments/">experiments</category>
+      <category domain="https://tripdev.com/tags/seo/">seo</category>
       <pubDate>Fri, 31 Oct 2025 10:50:49 GMT</pubDate>
     </item>
     <item>
