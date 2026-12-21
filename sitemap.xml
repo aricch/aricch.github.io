@@ -11,6 +11,15 @@
   </url>
   
   <url>
+    <loc>https://tripdev.com/2026/12/21/When%20the%20Lab%20Pulls%20Up%20the%20Ladder%20Anthropic%20declaude%20and%20Who%20Gets%20to%20Build%20AI/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://tripdev.com/2019/03/29/hello-world/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -56,15 +65,6 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://tripdev.com/2025/11/04/Gravity%20as%20Artifact/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -101,6 +101,15 @@
   </url>
   
   <url>
+    <loc>https://tripdev.com/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://tripdev.com/2026/12/18/What%20Personal%20Websites%20Are%20For%20in%20the%20Age%20of%20AI%20Answers/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -129,27 +138,6 @@
   
   <url>
     <loc>https://tripdev.com/tags/workflow/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/tags/geo/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/tags/experiments/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/tags/seo/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -206,6 +194,27 @@
   
   <url>
     <loc>https://tripdev.com/tags/philosophy/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tags/geo/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tags/experiments/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tags/seo/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

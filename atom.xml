@@ -10,21 +10,20 @@
   <rights>All rights reserved 2026, top tier human</rights>
   <subtitle>Building and traveling in the AI era</subtitle>
   <title>TripDev</title>
-  <updated>2026-12-21T03:45:06.521Z</updated>
+  <updated>2026-12-21T10:45:39.499Z</updated>
   <entry>
     <author>
       <name>top tier human</name>
     </author>
-    <category term="Build" scheme="https://tripdev.com/categories/build/"/>
-    <category term="geo" scheme="https://tripdev.com/tags/geo/"/>
-    <category term="experiments" scheme="https://tripdev.com/tags/experiments/"/>
-    <category term="seo" scheme="https://tripdev.com/tags/seo/"/>
-    <id>https://tripdev.com/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/</id>
-    <link href="https://tripdev.com/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/"/>
-    <published>2026-12-20T00:00:00.000Z</published>
-    <summary>A first baseline test for TripDev: Google's AI Overview cited this small site before it ranked, then organic results swung to number one within minutes. The lesson is volatility, not victory.</summary>
-    <title>GEO in Practice: Can AI Search Cite a Small Website?</title>
-    <updated>2026-12-21T03:45:06.521Z</updated>
+    <category term="Think" scheme="https://tripdev.com/categories/think/"/>
+    <category term="future" scheme="https://tripdev.com/tags/future/"/>
+    <category term="ai" scheme="https://tripdev.com/tags/ai/"/>
+    <id>https://tripdev.com/2026/12/21/When%20the%20Lab%20Pulls%20Up%20the%20Ladder%20Anthropic%20declaude%20and%20Who%20Gets%20to%20Build%20AI/</id>
+    <link href="https://tripdev.com/2026/12/21/When%20the%20Lab%20Pulls%20Up%20the%20Ladder%20Anthropic%20declaude%20and%20Who%20Gets%20to%20Build%20AI/"/>
+    <published>2026-12-21T02:45:00.000Z</published>
+    <summary>Anthropic will block its next Opus model from helping anyone with LLM pretraining research, while its internal models stay unrestricted. The safety argument is real. So is the asymmetry.</summary>
+    <title>When the Lab Pulls Up the Ladder: Anthropic, #declaude, and Who Gets to Build AI</title>
+    <updated>2026-12-21T10:45:39.499Z</updated>
   </entry>
   <entry>
     <author>
@@ -38,7 +37,22 @@
     <published>2026-12-20T00:00:00.000Z</published>
     <summary>A personal agent that remembers, drafts, and acts is a mirror of its owner's judgment. The stronger the agent gets, the more the human has to decide what not to delegate.</summary>
     <title>The Agent in the Mirror: Personal AI and Human Agency</title>
-    <updated>2026-12-21T03:45:06.521Z</updated>
+    <updated>2026-12-21T10:45:39.498Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>top tier human</name>
+    </author>
+    <category term="Build" scheme="https://tripdev.com/categories/build/"/>
+    <category term="geo" scheme="https://tripdev.com/tags/geo/"/>
+    <category term="experiments" scheme="https://tripdev.com/tags/experiments/"/>
+    <category term="seo" scheme="https://tripdev.com/tags/seo/"/>
+    <id>https://tripdev.com/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/</id>
+    <link href="https://tripdev.com/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/"/>
+    <published>2026-12-20T00:00:00.000Z</published>
+    <summary>A first baseline test for TripDev: Google's AI Overview cited this small site before it ranked, then organic results swung to number one within minutes. The lesson is volatility, not victory.</summary>
+    <title>GEO in Practice: Can AI Search Cite a Small Website?</title>
+    <updated>2026-12-21T10:45:39.498Z</updated>
   </entry>
   <entry>
     <author>
@@ -53,7 +67,7 @@
     <published>2026-12-18T00:00:00.000Z</published>
     <summary>How I turned an old Hexo blog on GitHub Pages into TripDev — a personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</summary>
     <title>I Rebuilt My Personal Site for the AI Era</title>
-    <updated>2026-12-21T03:45:06.521Z</updated>
+    <updated>2026-12-21T10:45:39.498Z</updated>
   </entry>
   <entry>
     <author>
@@ -68,7 +82,7 @@
     <published>2026-12-18T00:00:00.000Z</published>
     <summary>AI answers may take the clicks, but they increase the value of a personal website as a stable, citable, first-hand record of what one person built, tested, and thinks.</summary>
     <title>What Personal Websites Are For in the Age of AI Answers</title>
-    <updated>2026-12-21T03:45:06.521Z</updated>
+    <updated>2026-12-21T10:45:39.498Z</updated>
   </entry>
   <entry>
     <author>
@@ -83,7 +97,7 @@
     <published>2025-11-04T13:31:55.000Z</published>
     <summary>A critical analysis of the simulation hypothesis, asking whether gravity could be evidence that our universe is an artifact — and what would change that conclusion.</summary>
     <title>Gravity May be key evidence that our universe is a simulation</title>
-    <updated>2026-12-21T03:45:06.521Z</updated>
+    <updated>2026-12-21T10:45:39.498Z</updated>
   </entry>
   <entry>
     <author>
@@ -98,7 +112,7 @@
     <published>2025-10-31T10:50:49.000Z</published>
     <summary>Generative Engine Optimization explained: how AI search engines choose sources to cite, and what small websites can do to be selected, quoted, and trusted.</summary>
     <title>What's GEO</title>
-    <updated>2026-12-21T03:45:06.522Z</updated>
+    <updated>2026-12-21T10:45:39.499Z</updated>
   </entry>
   <entry>
     <author>
@@ -113,7 +127,7 @@
     <published>2025-10-30T00:00:00.000Z</published>
     <summary>AI is neither simply a tool nor a mind like ours. This essay reframes it as an alien in the mirror — a system that reflects human cognition back at us, distorted.</summary>
     <title>The Alien in the Mirror Re-evaluating Artificial Intelligence, Human Capability, and Our Collective Future</title>
-    <updated>2026-12-21T03:45:06.521Z</updated>
+    <updated>2026-12-21T10:45:39.498Z</updated>
   </entry>
   <entry>
     <author>
@@ -126,7 +140,7 @@
     <published>2019-04-19T22:31:29.000Z</published>
     <summary>A quick ASCII code lookup table for printable characters, kept as a small developer reference on TripDev.</summary>
     <title>ASCII code lookup table</title>
-    <updated>2026-12-21T03:45:06.521Z</updated>
+    <updated>2026-12-21T10:45:39.498Z</updated>
   </entry>
   <entry>
     <author>
@@ -139,6 +153,6 @@
     <published>2019-03-29T20:31:29.000Z</published>
     <summary>The first post on this site, from 2019: a short poem about beginning with two small words on a screen — hello, world.</summary>
     <title>hello-world</title>
-    <updated>2026-12-21T03:45:06.522Z</updated>
+    <updated>2026-12-21T10:45:39.499Z</updated>
   </entry>
 </feed>

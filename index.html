@@ -240,32 +240,36 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
     <a href="/think/"><strong>Think</strong><span>I think slowly about AI, science, and the human future.</span></a>
   </div>
 </section>
-  <article id="post-GEO in Practice Can AI Search Cite a Small Website" class="h-entry post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <article id="post-When the Lab Pulls Up the Ladder Anthropic declaude and Who Gets to Build AI" class="h-entry post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   
   <div class="post-content">
     <header>
       
         <div class="icon"></div>
-        <time class="dt-published" datetime="2026-12-20T00:00:00.000Z"><a href="/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/">2026-12-20</a></time>
+        <time class="dt-published" datetime="2026-12-21T02:45:00.000Z"><a href="/2026/12/21/When%20the%20Lab%20Pulls%20Up%20the%20Ladder%20Anthropic%20declaude%20and%20Who%20Gets%20to%20Build%20AI/">2026-12-21</a></time>
       
       
   
-    <h1 class="title"><a href="/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/">GEO in Practice: Can AI Search Cite a Small Website?</a></h1>
+    <h1 class="title"><a href="/2026/12/21/When%20the%20Lab%20Pulls%20Up%20the%20Ladder%20Anthropic%20declaude%20and%20Who%20Gets%20to%20Build%20AI/">When the Lab Pulls Up the Ladder: Anthropic, #declaude, and Who Gets to Build AI</a></h1>
   
 
     </header>
     <div class="e-content entry" itemprop="articleBody">
       
-        <p>Yes, AI search can cite a small website. On December 19, Google’s AI Overview mentioned and linked TripDev before the site appeared in the first page of organic results at all. Minutes later, a rerun put tripdev.com at organic position one. That swing is the real result of this baseline test: a small site can be cited and can rank, but a single screenshot proves almost nothing.</p>
-<p>This post records exactly what I measured, what changed between checks, and what the numbers cannot tell us. It is the first data point in a GEO experiment I plan to run in public, not a victory lap.</p>
+        <p>On December 18, Anthropic announced that starting with its next Opus model, Claude will refuse to help with research on LLM pretraining: the data, tokenizers, architectures, optimizers, and scaling work used to build new large language models, at all model sizes, for all external users. Blocked requests will visibly fall back to an earlier model. Most reinforcement learning and kernel work is not blocked yet, though the company says restrictions may extend. And one sentence in the announcement did most of the damage: Anthropic’s own internal research models do not have these limits.</p>
+<p>Within a weekend, the backlash had a name — #declaude — and a roster: Yann LeCun, Elon Musk, Hugging Face’s Clément Delangue, NVIDIA’s AI account, and a long tail of developers cancelling subscriptions. Hacker News spent the weekend on it. This is worth slowing down for, because both sides are partly right, and the part where they are both right is the interesting part.</p>
+<h2 id="The-safety-argument-is-not-fake"><a href="#The-safety-argument-is-not-fake" class="headerlink" title="The safety argument is not fake"></a>The safety argument is not fake</h2><p>Anthropic’s stated logic, from co-founder Sam McCandlish’s post “Expanding our safeguards on AI research,” is coherent. A model that refuses bioweapon requests means little if the same model helps someone build a model that does not refuse. Compute multipliers — techniques that make training dramatically more efficient — spread quickly once discovered, and the company says it often cannot tell who is behind a request. It has also disclosed costlier commitments than a press release: delaying its next major pretraining run by at least six weeks, testing a waiting period before using new frontier models for capabilities research, and, since November, training public models to improve more slowly at LLM research itself.</p>
+<p>A company purely optimizing for monopoly does not usually delay its own training run. Whatever else this is, it is not only a moat play.</p>
+<h2 id="The-asymmetry-is-not-fake-either"><a href="#The-asymmetry-is-not-fake-either" class="headerlink" title="The asymmetry is not fake either"></a>The asymmetry is not fake either</h2><p>And yet. The restriction applies to everyone outside the building and no one inside it. A student training a small model hits the same wall as a frontier lab, while Anthropic’s researchers keep the full capability. Critics calling this anti-competitive are not hallucinating the structure: the lab that climbed the ladder with open research, published papers, and a research community now proposes to decide who else gets to climb.</p>
+<p>Notice the deeper shift. A usage policy used to govern what you could ask a model. This governs what you can build with it — specifically, whether you can build a competitor. When the most capable tool for AI research is itself an AI model, restricting that tool is no longer content moderation. It is industrial policy, set by a private company, with itself exempt.</p>
+<p>This connects to the pattern I described in <a href="/2026/12/21/What%20Is%20Already%20True%20About%20AI%20in%202027/">What Is Already True About AI in 2027</a>: capability compounds while deployment lags, and the gap is where the money is. The arbitrage window in <a href="/2026/12/22/The%20Arbitrage%20Window%20Is%20Real%20The%20Seven%20Paths%20Are%20One/">The Arbitrage Window Is Real</a> exists because most businesses have not started. Anthropic’s move adds a second kind of gap — not between those who have deployed and those who have not, but between those permitted to build the next model and those permitted only to use the current one.</p>
+<h2 id="What-would-settle-it"><a href="#What-would-settle-it" class="headerlink" title="What would settle it"></a>What would settle it</h2><p>Three observations would change my reading. If other frontier labs adopt the same restriction, this becomes an industry safety norm rather than one company’s advantage — and the competitive objection weakens. If Anthropic extends the block to reinforcement learning and kernels while keeping its exemption, the moat interpretation strengthens. And if open-weight models, currently a few quarters behind the frontier, keep closing the gap, the practical effect shrinks: a ladder pulled up matters less when there is another ladder.</p>
+<p>Until then, the honest summary is uncomfortable for everyone. The risk Anthropic names is real. The power it claims in response is also real. A personal agent multiplies your judgment, as I argued in <a href="/2026/12/20/The%20Agent%20in%20the%20Mirror%20Personal%20AI%20and%20Human%20Agency/">The Agent in the Mirror</a> — but that assumed the agent stays available for the work you choose. The new question for the agent era is not only what not to delegate. It is who gets to decide what your tools are allowed to help you build.</p>
+
       
     </div>
     <footer>
       
-        
-          <div class="alignleft">
-            <a href="/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/#more" class="more-link">Read More</a>
-          </div>
         
         
       
@@ -302,6 +306,43 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
         
           <div class="alignleft">
             <a href="/2026/12/20/The%20Agent%20in%20the%20Mirror%20Personal%20AI%20and%20Human%20Agency/#more" class="more-link">Read More</a>
+          </div>
+        
+        
+      
+      <div class="clearfix"></div>
+    </footer>
+  </div>
+</article>
+
+
+
+
+  <article id="post-GEO in Practice Can AI Search Cite a Small Website" class="h-entry post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+        <div class="icon"></div>
+        <time class="dt-published" datetime="2026-12-20T00:00:00.000Z"><a href="/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/">2026-12-20</a></time>
+      
+      
+  
+    <h1 class="title"><a href="/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/">GEO in Practice: Can AI Search Cite a Small Website?</a></h1>
+  
+
+    </header>
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p>Yes, AI search can cite a small website. On December 19, Google’s AI Overview mentioned and linked TripDev before the site appeared in the first page of organic results at all. Minutes later, a rerun put tripdev.com at organic position one. That swing is the real result of this baseline test: a small site can be cited and can rank, but a single screenshot proves almost nothing.</p>
+<p>This post records exactly what I measured, what changed between checks, and what the numbers cannot tell us. It is the first data point in a GEO experiment I plan to run in public, not a victory lap.</p>
+      
+    </div>
+    <footer>
+      
+        
+          <div class="alignleft">
+            <a href="/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/#more" class="more-link">Read More</a>
           </div>
         
         
@@ -598,7 +639,7 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   
     <li><a href="/categories/build/">Build</a><small>4</small></li>
   
-    <li><a href="/categories/think/">Think</a><small>5</small></li>
+    <li><a href="/categories/think/">Think</a><small>6</small></li>
   
   </ul>
 </div>
@@ -609,13 +650,13 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   <h3 class="title">Tags</h3>
   <ul class="entry">
   
-    <li><a href="/tags/ai/">ai</a><small>3</small></li>
+    <li><a href="/tags/ai/">ai</a><small>4</small></li>
   
     <li><a href="/tags/automation/">automation</a><small>1</small></li>
   
     <li><a href="/tags/experiments/">experiments</a><small>2</small></li>
   
-    <li><a href="/tags/future/">future</a><small>3</small></li>
+    <li><a href="/tags/future/">future</a><small>4</small></li>
   
     <li><a href="/tags/geo/">geo</a><small>2</small></li>
   
@@ -641,7 +682,7 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   <div class="widget widget-archives">
     <h3 class="title">Archives</h3>
     <div class="entry">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">4</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
     </div>
   </div>
 

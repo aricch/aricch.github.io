@@ -6,19 +6,18 @@
     <description>Building and traveling in the AI era</description>
     <language>en</language>
     <copyright>All rights reserved 2026, top tier human</copyright>
-    <lastBuildDate>Mon, 21 Dec 2026 03:45:06 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 10:45:39 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://tripdev.com/rss2.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>GEO in Practice: Can AI Search Cite a Small Website?</title>
-      <link>https://tripdev.com/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/</link>
-      <description>A first baseline test for TripDev: Google's AI Overview cited this small site before it ranked, then organic results swung to number one within minutes. The lesson is volatility, not victory.</description>
+      <title>When the Lab Pulls Up the Ladder: Anthropic, #declaude, and Who Gets to Build AI</title>
+      <link>https://tripdev.com/2026/12/21/When%20the%20Lab%20Pulls%20Up%20the%20Ladder%20Anthropic%20declaude%20and%20Who%20Gets%20to%20Build%20AI/</link>
+      <description>Anthropic will block its next Opus model from helping anyone with LLM pretraining research, while its internal models stay unrestricted. The safety argument is real. So is the asymmetry.</description>
       <author>top tier human</author>
-      <category domain="https://tripdev.com/categories/build/">Build</category>
-      <category domain="https://tripdev.com/tags/geo/">geo</category>
-      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
-      <category domain="https://tripdev.com/tags/seo/">seo</category>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+      <category domain="https://tripdev.com/categories/think/">Think</category>
+      <category domain="https://tripdev.com/tags/future/">future</category>
+      <category domain="https://tripdev.com/tags/ai/">ai</category>
+      <pubDate>Mon, 21 Dec 2026 02:45:00 GMT</pubDate>
     </item>
     <item>
       <title>The Agent in the Mirror: Personal AI and Human Agency</title>
@@ -28,6 +27,17 @@
       <category domain="https://tripdev.com/categories/think/">Think</category>
       <category domain="https://tripdev.com/tags/ai/">ai</category>
       <category domain="https://tripdev.com/tags/philosophy/">philosophy</category>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>GEO in Practice: Can AI Search Cite a Small Website?</title>
+      <link>https://tripdev.com/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/</link>
+      <description>A first baseline test for TripDev: Google's AI Overview cited this small site before it ranked, then organic results swung to number one within minutes. The lesson is volatility, not victory.</description>
+      <author>top tier human</author>
+      <category domain="https://tripdev.com/categories/build/">Build</category>
+      <category domain="https://tripdev.com/tags/geo/">geo</category>
+      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
+      <category domain="https://tripdev.com/tags/seo/">seo</category>
       <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
