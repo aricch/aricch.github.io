@@ -6,9 +6,20 @@
     <description>Building and traveling in the AI era</description>
     <language>en</language>
     <copyright>All rights reserved 2026, top tier human</copyright>
-    <lastBuildDate>Mon, 21 Dec 2026 10:45:39 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 01:10:39 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://tripdev.com/rss2.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>GitHub Actions for Hexo: Publish by Pushing, Not by Copying Files</title>
+      <link>https://tripdev.com/2026/12/21/GitHub%20Actions%20for%20Hexo%20Publish%20by%20Pushing%20Not%20by%20Copying%20Files/</link>
+      <description>I replaced manual file copying with push-to-publish for this Hexo site. The setup is simple; the pitfalls are in what your old pipeline was silently preserving.</description>
+      <author>top tier human</author>
+      <category domain="https://tripdev.com/categories/build/">Build</category>
+      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
+      <category domain="https://tripdev.com/tags/hexo/">hexo</category>
+      <category domain="https://tripdev.com/tags/automation/">automation</category>
+      <pubDate>Mon, 21 Dec 2026 17:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>When the Lab Pulls Up the Ladder: Anthropic, #declaude, and Who Gets to Build AI</title>
       <link>https://tripdev.com/2026/12/21/When%20the%20Lab%20Pulls%20Up%20the%20Ladder%20Anthropic%20declaude%20and%20Who%20Gets%20to%20Build%20AI/</link>
@@ -18,16 +29,6 @@
       <category domain="https://tripdev.com/tags/future/">future</category>
       <category domain="https://tripdev.com/tags/ai/">ai</category>
       <pubDate>Mon, 21 Dec 2026 02:45:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>The Agent in the Mirror: Personal AI and Human Agency</title>
-      <link>https://tripdev.com/2026/12/20/The%20Agent%20in%20the%20Mirror%20Personal%20AI%20and%20Human%20Agency/</link>
-      <description>A personal agent that remembers, drafts, and acts is a mirror of its owner's judgment. The stronger the agent gets, the more the human has to decide what not to delegate.</description>
-      <author>top tier human</author>
-      <category domain="https://tripdev.com/categories/think/">Think</category>
-      <category domain="https://tripdev.com/tags/ai/">ai</category>
-      <category domain="https://tripdev.com/tags/philosophy/">philosophy</category>
-      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title>GEO in Practice: Can AI Search Cite a Small Website?</title>
@@ -41,13 +42,23 @@
       <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
+      <title>The Agent in the Mirror: Personal AI and Human Agency</title>
+      <link>https://tripdev.com/2026/12/20/The%20Agent%20in%20the%20Mirror%20Personal%20AI%20and%20Human%20Agency/</link>
+      <description>A personal agent that remembers, drafts, and acts is a mirror of its owner's judgment. The stronger the agent gets, the more the human has to decide what not to delegate.</description>
+      <author>top tier human</author>
+      <category domain="https://tripdev.com/categories/think/">Think</category>
+      <category domain="https://tripdev.com/tags/ai/">ai</category>
+      <category domain="https://tripdev.com/tags/philosophy/">philosophy</category>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>I Rebuilt My Personal Site for the AI Era</title>
       <link>https://tripdev.com/2026/12/18/I%20Rebuilt%20My%20Personal%20Site%20for%20the%20AI%20Era/</link>
       <description>How I turned an old Hexo blog on GitHub Pages into TripDev — a personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
-      <category domain="https://tripdev.com/tags/github-pages/">github-pages</category>
       <category domain="https://tripdev.com/tags/automation/">automation</category>
+      <category domain="https://tripdev.com/tags/github-pages/">github-pages</category>
       <category domain="https://tripdev.com/tags/indie-dev/">indie-dev</category>
       <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
     </item>

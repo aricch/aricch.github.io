@@ -4,6 +4,35 @@
   
     
     <entry>
+      <title>GitHub Actions for Hexo: Publish by Pushing, Not by Copying Files</title>
+      <link href="/2026/12/21/GitHub%20Actions%20for%20Hexo%20Publish%20by%20Pushing%20Not%20by%20Copying%20Files/"/>
+      <url>/2026/12/21/GitHub%20Actions%20for%20Hexo%20Publish%20by%20Pushing%20Not%20by%20Copying%20Files/</url>
+      
+        <content type="html"><![CDATA[<p>Publishing this site used to mean running local scripts that generated the static output, copied it into a second repository, and pushed that. It worked, and it was exactly the kind of friction that makes a daily publishing habit die. Now I push a Markdown file to the source repository and the site updates itself. The interesting part is not the workflow file. It is everything the old manual process was doing that nobody had written down.</p><h2 id="The-setup"><a href="#The-setup" class="headerlink" title="The setup"></a>The setup</h2><p>The site is Hexo with a theme. The source lives in one GitHub repository; for years the generated HTML lived in a second repository served by GitHub Pages. The automated version keeps that shape but removes me from the middle:</p><ol><li>A push to the source repository’s master branch triggers a GitHub Actions workflow.</li><li>The workflow checks out the source, installs dependencies, clones the theme fresh, and runs the Hexo build.</li><li>It publishes the generated output to the Pages repository using a deploy token stored as a repository secret.</li><li>In parallel, Cloudflare builds the same source branch and serves the production domain, so there are two independent deploy paths from one push.</li></ol><p>That last point was not the original plan. Cloudflare became the primary host during the rebuild I described in <a href="/2026/12/18/I%20Rebuilt%20My%20Personal%20Site%20for%20the%20AI%20Era/">I Rebuilt My Personal Site for the AI Era</a>, and the Actions-to-Pages chain stayed as a fallback. Redundancy you already have is cheaper than redundancy you design.</p><h2 id="Pitfall-one-files-that-only-exist-in-the-output"><a href="#Pitfall-one-files-that-only-exist-in-the-output" class="headerlink" title="Pitfall one: files that only exist in the output"></a>Pitfall one: files that only exist in the output</h2><p>The first automated deploy would have deleted files the site depended on: an ads.txt, search-engine verification files, and a legacy markdown directory. They existed only in the Pages repository, placed there by hand at some point, present in no source. A clean publish of generated output wipes anything not generated.</p><p>The fix is an explicit preserve list in the workflow: before publishing, carry those files over from the existing output. The deeper fix is an inventory. Before automating any pipeline, list what the old process produced that the new one will not. I learned this the other way too, when a rebuild dropped ad code that lived only in a local theme copy. Automation does not create these gaps; it exposes them at deploy speed.</p><h2 id="Pitfall-two-the-theme-is-not-really-in-your-repo"><a href="#Pitfall-two-the-theme-is-not-really-in-your-repo" class="headerlink" title="Pitfall two: the theme is not really in your repo"></a>Pitfall two: the theme is not really in your repo</h2><p>The theme directory turned out to be a broken git submodule reference — a pointer to a commit, with no submodule configuration to resolve it. Locally it worked because the files were already on disk. In a clean CI checkout it was an empty directory and the build failed, then failed again on several more stale references, then on an outdated lockfile.</p><p>The durable fix was to stop pretending the theme was vendored: the workflow clones the theme fresh on every deploy, and all site-specific customization lives in the source repository as scripts that inject design and ads at build time. If a customization cannot survive a fresh theme clone, it does not exist as far as deployment is concerned.</p><h2 id="Pitfall-three-tokens-and-permissions-have-edges"><a href="#Pitfall-three-tokens-and-permissions-have-edges" class="headerlink" title="Pitfall three: tokens and permissions have edges"></a>Pitfall three: tokens and permissions have edges</h2><p>Two permission facts shaped the setup. The deploy token that lets Actions push to the Pages repository expires on a schedule I chose, and will need renewal — a calendar problem now, not a surprise later. And automated tooling that can push content files may still be unable to push workflow files, which require a separate permission; the workflow itself had to be added through the GitHub web interface by hand. Knowing which steps are automatable and which are account-owner steps saves hours of debugging the wrong layer.</p><p>There is a human version of the same lesson. A scheduled publish still needs a person to approve the write when the platform asks, as I found when a morning post waited on an approval card and went out in the afternoon instead — the experiment log in <a href="/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/">GEO in Practice</a> has the context. Push-to-publish removes copying; it does not remove judgment, and designing as if it does just moves the failure to a worse time.</p><h2 id="What-I-would-tell-someone-setting-this-up"><a href="#What-I-would-tell-someone-setting-this-up" class="headerlink" title="What I would tell someone setting this up"></a>What I would tell someone setting this up</h2><ul><li>Inventory the output directory before the first automated deploy, and preserve or source-manage everything in it.</li><li>Make the build work from a clean checkout, because CI is a clean checkout. Anything that only exists on your machine is a future outage.</li><li>Keep customization in the source repo, injected at build time, not edited into a theme you do not control.</li><li>Write down token expiry and which steps need the account owner, while you still remember.</li><li>Keep a second deploy path if you already have one. Two boring pipelines beat one clever one.</li></ul><p>The result is unglamorous: publishing is now a push, the site rebuilds in about a minute, and the failure modes are known and listed. For a site meant to publish every day, unglamorous is the whole point.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Build </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> experiments </tag>
+            
+            <tag> hexo </tag>
+            
+            <tag> automation </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>When the Lab Pulls Up the Ladder: Anthropic, #declaude, and Who Gets to Build AI</title>
       <link href="/2026/12/21/When%20the%20Lab%20Pulls%20Up%20the%20Ladder%20Anthropic%20declaude%20and%20Who%20Gets%20to%20Build%20AI/"/>
       <url>/2026/12/21/When%20the%20Lab%20Pulls%20Up%20the%20Ladder%20Anthropic%20declaude%20and%20Who%20Gets%20to%20Build%20AI/</url>
@@ -23,33 +52,6 @@
             <tag> future </tag>
             
             <tag> ai </tag>
-            
-        </tags>
-      
-    </entry>
-    
-    
-    
-    <entry>
-      <title>The Agent in the Mirror: Personal AI and Human Agency</title>
-      <link href="/2026/12/20/The%20Agent%20in%20the%20Mirror%20Personal%20AI%20and%20Human%20Agency/"/>
-      <url>/2026/12/20/The%20Agent%20in%20the%20Mirror%20Personal%20AI%20and%20Human%20Agency/</url>
-      
-        <content type="html"><![CDATA[<p>The better your personal agent gets, the more it becomes a mirror. It remembers what you told it to remember, optimizes what you told it to optimize, and stops where you told it to stop. When it surprises you, the surprise is usually your own judgment coming back with better formatting. That is why the central skill of the agent era is not prompting. It is deciding what not to delegate.</p><p>This is a sequel, in spirit, to <a href="/2025/10/30/The%20Alien%20in%20the%20Mirror/">The Alien in the Mirror</a>, which argued that AI reflects human cognition back at us. A personal agent makes that reflection operational: it does not just show you your thinking, it acts on it while you are not watching.</p><span id="more"></span><h2 id="From-tool-to-delegate"><a href="#From-tool-to-delegate" class="headerlink" title="From tool to delegate"></a>From tool to delegate</h2><p>A tool waits. A delegate proceeds.</p><p>That difference sounds small and changes everything. When software only responds, the human stays in the loop by default; every action passes through a moment of human attention. When an agent can research, draft, schedule, publish, and follow up on its own, attention becomes the scarce resource, and the human’s job shifts from doing to governing: setting goals, drawing boundaries, and reviewing outcomes.</p><p>Governing sounds easier than doing. It is not. Doing has a natural feedback loop — you see the result of each step as you take it. Governing has a delayed one. By the time a delegated process produces a visible outcome, dozens of small decisions have already been made inside it, most of them reasonable, some of them wrong in ways that only matter later.</p><p>I felt this while rebuilding TripDev. An agent can draft two posts a day, keep a topic inventory, check search rankings, and verify deployments. What it cannot do is decide whether a post is true to my experience, whether a Travel article without my first-hand material should exist at all, or whether today is a day to publish or a day to stop. Those are not execution problems. They are judgment problems, and they are exactly the parts I have chosen not to delegate: nothing publishes without my approval, and nothing gets invented to fill a slot.</p><h2 id="The-mirror-problem"><a href="#The-mirror-problem" class="headerlink" title="The mirror problem"></a>The mirror problem</h2><p>Here is the uncomfortable part. An agent trained on your instructions, your files, and your past decisions will tend to produce more of what you already are. If you are careful, it amplifies care. If you are sloppy about sources, it will be sloppy at scale and with confidence. If you never ask for the counterargument, it will rarely volunteer one.</p><p>This is the mirror problem: delegation does not remove your judgment from the system, it multiplies it. A person with good taste and clear boundaries gets leverage. A person who delegates the boundaries themselves gets drift — output that looks like work, accumulates like work, and slowly stops being theirs.</p><p>I wrote earlier, in <a href="/2026/12/18/What%20Personal%20Websites%20Are%20For%20in%20the%20Age%20of%20AI%20Answers/">What Personal Websites Are For in the Age of AI Answers</a>, that a personal site should be a source of record: stable, attributable, first-hand. The same logic applies to the agent that helps run it. The record is only worth citing if a person actually stands behind it. An agent can maintain the record; it cannot be the person.</p><h2 id="The-counterargument-delegation-is-the-point"><a href="#The-counterargument-delegation-is-the-point" class="headerlink" title="The counterargument: delegation is the point"></a>The counterargument: delegation is the point</h2><p>The obvious objection is that this caution defeats the purpose. The whole promise of agents is to hand over not just tasks but decisions — to let the system book, buy, write, and send while you live your life. Insisting on approval gates and human judgment, the objection goes, is just doing the work yourself with extra steps.</p><p>There is truth in that. For low-stakes, reversible, well-specified work, full delegation is correct, and checking every step is waste. I do not review how my site’s deployment pipeline clones a theme; I review whether the deployed page is right.</p><p>But the objection proves too much. The value of delegation depends on the cost of being wrong. Where errors are cheap and reversible, delegate freely. Where errors compound — publishing under your name, spending your money, speaking to people who trust you, deciding what you think — the approval gate is not friction. It is the product. A personal agent that removes all friction also removes the moments where you would have caught yourself.</p><p>There is a second, quieter cost. Judgment is a skill, and skills decay when unused. A person who delegates every draft eventually loses the ability to tell a good draft from a fluent one. The mirror then reflects a weaker judge, and the loop tightens. Keeping some decisions manual is not nostalgia; it is maintenance of the very faculty the agent amplifies.</p><h2 id="What-would-change-my-mind"><a href="#What-would-change-my-mind" class="headerlink" title="What would change my mind"></a>What would change my mind</h2><p>I would soften this view if agents became reliably self-correcting in the ways that matter: if they consistently surfaced their own uncertainty, flagged when they were extrapolating beyond my instructions, and made their decision trails easy to audit after the fact. Some of that is arriving. If it becomes dependable, approval gates can move from every output to every policy, and governing gets cheaper.</p><p>I would harden this view if the opposite happens: if agents get more fluent while staying opaque, so that output quality and actual reliability drift further apart. Fluency is the enemy of review, because it makes checking feel unnecessary precisely when it is most needed.</p><h2 id="A-working-rule"><a href="#A-working-rule" class="headerlink" title="A working rule"></a>A working rule</h2><p>My rule, for now, is simple: delegate execution, keep judgment, and write the boundaries down before you need them.</p><p>Concretely, that means an agent may research, draft, prepare, and verify. It may not publish under my name, invent my experience, or decide that a missed day should be filled with filler. Those lines were set in advance, in writing, while I was calm — because the moment you most want to delegate judgment is usually the moment you are tired, rushed, or behind schedule, which is exactly when your judgment most needs protecting from your convenience.</p><p>The agent in the mirror is not a threat and not a savior. It is a reflection with hands. What it builds will look like you, only faster. Make sure the person it reflects is someone whose work you would sign.</p>]]></content>
-      
-      
-      <categories>
-          
-          <category> Think </category>
-          
-      </categories>
-      
-      
-        <tags>
-            
-            <tag> ai </tag>
-            
-            <tag> philosophy </tag>
             
         </tags>
       
@@ -87,6 +89,33 @@
     
     
     <entry>
+      <title>The Agent in the Mirror: Personal AI and Human Agency</title>
+      <link href="/2026/12/20/The%20Agent%20in%20the%20Mirror%20Personal%20AI%20and%20Human%20Agency/"/>
+      <url>/2026/12/20/The%20Agent%20in%20the%20Mirror%20Personal%20AI%20and%20Human%20Agency/</url>
+      
+        <content type="html"><![CDATA[<p>The better your personal agent gets, the more it becomes a mirror. It remembers what you told it to remember, optimizes what you told it to optimize, and stops where you told it to stop. When it surprises you, the surprise is usually your own judgment coming back with better formatting. That is why the central skill of the agent era is not prompting. It is deciding what not to delegate.</p><p>This is a sequel, in spirit, to <a href="/2025/10/30/The%20Alien%20in%20the%20Mirror/">The Alien in the Mirror</a>, which argued that AI reflects human cognition back at us. A personal agent makes that reflection operational: it does not just show you your thinking, it acts on it while you are not watching.</p><span id="more"></span><h2 id="From-tool-to-delegate"><a href="#From-tool-to-delegate" class="headerlink" title="From tool to delegate"></a>From tool to delegate</h2><p>A tool waits. A delegate proceeds.</p><p>That difference sounds small and changes everything. When software only responds, the human stays in the loop by default; every action passes through a moment of human attention. When an agent can research, draft, schedule, publish, and follow up on its own, attention becomes the scarce resource, and the human’s job shifts from doing to governing: setting goals, drawing boundaries, and reviewing outcomes.</p><p>Governing sounds easier than doing. It is not. Doing has a natural feedback loop — you see the result of each step as you take it. Governing has a delayed one. By the time a delegated process produces a visible outcome, dozens of small decisions have already been made inside it, most of them reasonable, some of them wrong in ways that only matter later.</p><p>I felt this while rebuilding TripDev. An agent can draft two posts a day, keep a topic inventory, check search rankings, and verify deployments. What it cannot do is decide whether a post is true to my experience, whether a Travel article without my first-hand material should exist at all, or whether today is a day to publish or a day to stop. Those are not execution problems. They are judgment problems, and they are exactly the parts I have chosen not to delegate: nothing publishes without my approval, and nothing gets invented to fill a slot.</p><h2 id="The-mirror-problem"><a href="#The-mirror-problem" class="headerlink" title="The mirror problem"></a>The mirror problem</h2><p>Here is the uncomfortable part. An agent trained on your instructions, your files, and your past decisions will tend to produce more of what you already are. If you are careful, it amplifies care. If you are sloppy about sources, it will be sloppy at scale and with confidence. If you never ask for the counterargument, it will rarely volunteer one.</p><p>This is the mirror problem: delegation does not remove your judgment from the system, it multiplies it. A person with good taste and clear boundaries gets leverage. A person who delegates the boundaries themselves gets drift — output that looks like work, accumulates like work, and slowly stops being theirs.</p><p>I wrote earlier, in <a href="/2026/12/18/What%20Personal%20Websites%20Are%20For%20in%20the%20Age%20of%20AI%20Answers/">What Personal Websites Are For in the Age of AI Answers</a>, that a personal site should be a source of record: stable, attributable, first-hand. The same logic applies to the agent that helps run it. The record is only worth citing if a person actually stands behind it. An agent can maintain the record; it cannot be the person.</p><h2 id="The-counterargument-delegation-is-the-point"><a href="#The-counterargument-delegation-is-the-point" class="headerlink" title="The counterargument: delegation is the point"></a>The counterargument: delegation is the point</h2><p>The obvious objection is that this caution defeats the purpose. The whole promise of agents is to hand over not just tasks but decisions — to let the system book, buy, write, and send while you live your life. Insisting on approval gates and human judgment, the objection goes, is just doing the work yourself with extra steps.</p><p>There is truth in that. For low-stakes, reversible, well-specified work, full delegation is correct, and checking every step is waste. I do not review how my site’s deployment pipeline clones a theme; I review whether the deployed page is right.</p><p>But the objection proves too much. The value of delegation depends on the cost of being wrong. Where errors are cheap and reversible, delegate freely. Where errors compound — publishing under your name, spending your money, speaking to people who trust you, deciding what you think — the approval gate is not friction. It is the product. A personal agent that removes all friction also removes the moments where you would have caught yourself.</p><p>There is a second, quieter cost. Judgment is a skill, and skills decay when unused. A person who delegates every draft eventually loses the ability to tell a good draft from a fluent one. The mirror then reflects a weaker judge, and the loop tightens. Keeping some decisions manual is not nostalgia; it is maintenance of the very faculty the agent amplifies.</p><h2 id="What-would-change-my-mind"><a href="#What-would-change-my-mind" class="headerlink" title="What would change my mind"></a>What would change my mind</h2><p>I would soften this view if agents became reliably self-correcting in the ways that matter: if they consistently surfaced their own uncertainty, flagged when they were extrapolating beyond my instructions, and made their decision trails easy to audit after the fact. Some of that is arriving. If it becomes dependable, approval gates can move from every output to every policy, and governing gets cheaper.</p><p>I would harden this view if the opposite happens: if agents get more fluent while staying opaque, so that output quality and actual reliability drift further apart. Fluency is the enemy of review, because it makes checking feel unnecessary precisely when it is most needed.</p><h2 id="A-working-rule"><a href="#A-working-rule" class="headerlink" title="A working rule"></a>A working rule</h2><p>My rule, for now, is simple: delegate execution, keep judgment, and write the boundaries down before you need them.</p><p>Concretely, that means an agent may research, draft, prepare, and verify. It may not publish under my name, invent my experience, or decide that a missed day should be filled with filler. Those lines were set in advance, in writing, while I was calm — because the moment you most want to delegate judgment is usually the moment you are tired, rushed, or behind schedule, which is exactly when your judgment most needs protecting from your convenience.</p><p>The agent in the mirror is not a threat and not a savior. It is a reflection with hands. What it builds will look like you, only faster. Make sure the person it reflects is someone whose work you would sign.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Think </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> ai </tag>
+            
+            <tag> philosophy </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>I Rebuilt My Personal Site for the AI Era</title>
       <link href="/2026/12/18/I%20Rebuilt%20My%20Personal%20Site%20for%20the%20AI%20Era/"/>
       <url>/2026/12/18/I%20Rebuilt%20My%20Personal%20Site%20for%20the%20AI%20Era/</url>
@@ -103,9 +132,9 @@
       
         <tags>
             
-            <tag> github-pages </tag>
-            
             <tag> automation </tag>
+            
+            <tag> github-pages </tag>
             
             <tag> indie-dev </tag>
             
