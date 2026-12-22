@@ -56,7 +56,7 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/2025/11/04/Gravity%20as%20Artifact/</loc>
+    <loc>https://tripdev.com/2026/12/18/I%20Rebuilt%20My%20Personal%20Site%20for%20the%20AI%20Era/</loc>
     
     <lastmod>2026-12-22</lastmod>
     
@@ -65,7 +65,16 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/2026/12/18/I%20Rebuilt%20My%20Personal%20Site%20for%20the%20AI%20Era/</loc>
+    <loc>https://tripdev.com/2025/10/30/The%20Alien%20in%20the%20Mirror/</loc>
+    
+    <lastmod>2026-12-22</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2026/12/21/What%20Is%20Already%20True%20About%20AI%20in%202027/</loc>
     
     <lastmod>2026-12-22</lastmod>
     
@@ -92,7 +101,7 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/2026/12/18/What%20Personal%20Websites%20Are%20For%20in%20the%20Age%20of%20AI%20Answers/</loc>
+    <loc>https://tripdev.com/2025/11/04/Gravity%20as%20Artifact/</loc>
     
     <lastmod>2026-12-22</lastmod>
     
@@ -119,7 +128,7 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/2025/10/30/The%20Alien%20in%20the%20Mirror/</loc>
+    <loc>https://tripdev.com/2026/12/18/What%20Personal%20Websites%20Are%20For%20in%20the%20Age%20of%20AI%20Answers/</loc>
     
     <lastmod>2026-12-22</lastmod>
     
@@ -188,27 +197,6 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/tags/science/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/tags/future/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/tags/longform/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://tripdev.com/tags/github-pages/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -230,7 +218,28 @@
   </url>
   
   <url>
+    <loc>https://tripdev.com/tags/future/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tags/longform/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://tripdev.com/tags/philosophy/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tags/science/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
