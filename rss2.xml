@@ -6,17 +6,28 @@
     <description>Building and traveling in the AI era</description>
     <language>en</language>
     <copyright>All rights reserved 2026, top tier human</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 08:31:14 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 14:07:35 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://tripdev.com/rss2.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Live Translation Is Free on Your Phone. The Glasses Cost $395.</title>
+      <link>https://tripdev.com/2026/12/23/Live%20Translation%20Is%20Free%20on%20Your%20Phone%20The%20Glasses%20Cost%20395/</link>
+      <description>Google's Gemini Live Translate covers 70+ languages free in the Translate app; the same feature on Gemini eyewear starts at $395. I tested the free translation on menu, directions, and price sentences.</description>
+      <author>top tier human</author>
+      <category domain="https://tripdev.com/categories/travel/">Travel</category>
+      <category domain="https://tripdev.com/tags/translation/">translation</category>
+      <category domain="https://tripdev.com/tags/travel-tech/">travel-tech</category>
+      <category domain="https://tripdev.com/tags/gemini/">gemini</category>
+      <pubDate>Wed, 23 Dec 2026 05:45:00 GMT</pubDate>
+    </item>
     <item>
       <title>Unlimited Has an Asterisk: Pricing Travel eSIMs Across Three Providers</title>
       <link>https://tripdev.com/2026/12/23/Unlimited%20Has%20an%20Asterisk%20Pricing%20Travel%20eSIMs%20Across%20Three%20Providers/</link>
       <description>I checked Airalo, Holafly, and Saily prices on December 22, 2026 for Japan, Europe, and the US. Every unlimited plan has a daily high-speed cap; only one provider states what happens after you hit it.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/travel/">Travel</category>
-      <category domain="https://tripdev.com/tags/esim/">esim</category>
       <category domain="https://tripdev.com/tags/travel-tech/">travel-tech</category>
+      <category domain="https://tripdev.com/tags/esim/">esim</category>
       <category domain="https://tripdev.com/tags/pricing/">pricing</category>
       <pubDate>Wed, 23 Dec 2026 00:35:00 GMT</pubDate>
     </item>
