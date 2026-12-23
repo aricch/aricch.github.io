@@ -8,7 +8,7 @@
       <link href="/2026/12/22/I%20Gave%20Three%20AI%20Trip%20Planners%20the%20Same%20Brief%20The%20Budget%20Math%20Failed%20First/"/>
       <url>/2026/12/22/I%20Gave%20Three%20AI%20Trip%20Planners%20the%20Same%20Brief%20The%20Budget%20Math%20Failed%20First/</url>
       
-        <content type="html"><![CDATA[<p>Same brief, three AI trip planners: four days in Tokyo in March 2027, two adults, $1,500 for activities and food, ramen and architecture, one day trip, land at Haneda at 3 p.m. on day one, fly out at 6 p.m. on day four. None of the three invented a fake landmark. All three failed somewhere more ordinary: arithmetic, access, and the gap between a plausible outline and a plan you could actually follow.</p><h2 id="Wanderlog-the-best-outline-the-worst-math"><a href="#Wanderlog-the-best-outline-the-worst-math" class="headerlink" title="Wanderlog: the best outline, the worst math"></a>Wanderlog: the best outline, the worst math</h2><p>Wanderlog was the most usable. Its AI assistant worked without login — ten free messages, nine left after my prompt — despite the homepage marketing the assistant under Pro. The itinerary it produced was genuinely sensible: arrival evening in Marunouchi and Ginza with tsukemen at Tsujita, a second day across Aoyama and Roppongi museums (Nezu, the National Art Center, 21_21 Design Sight), a Kamakura day trip covering Engaku-ji, Tsurugaoka Hachiman-gu, Hase-dera and the Great Buddha, and a final morning at Tsukiji Outer Market with a realistic airport buffer.</p><p>Then the numbers. Its four daily spend estimates summed to roughly $470–$700 for two people. Its budget table allocated exactly $1,500 — including $850 for food with no itemization, $150 of airport and city transport even though my budget was explicitly activities and food, and a $200 “flexible reserve” to make the total land on the number I gave it. The table does not prove the plan costs $1,500 or stays under it; it proves the model can make a column add up.</p><p>Two more gaps matter. The generated plan never entered Wanderlog’s own planner: the itinerary section stayed empty, places empty, budgeting $0.00. The AI output lived in chat, not as a dated, editable day-by-day plan. And operational detail was almost entirely missing — no opening hours, no admission prices, no transit lines or fares, repeated advice to check closure days myself. A 9:30 a.m. museum start and three museums in a day may or may not be feasible; the tool does not say. Routing had soft spots too: dinner back in Shibuya after a Roppongi evening, a Kamakura transfer segment silently skipped, and two possibly duplicate ramen listings presented as distinct options on departure day.</p><h2 id="Wonderplan-one-free-day-three-locked"><a href="#Wonderplan-one-free-day-three-locked" class="headerlink" title="Wonderplan: one free day, three locked"></a>Wonderplan: one free day, three locked</h2><p>Wonderplan’s form absorbed the brief reasonably — structured fields for destination, days, travelers, budget tier and interests, with the rest in free text. The visible result respected the 3 p.m. Haneda arrival, put ramen on the first evening, scheduled a Kamakura day trip, and themed the days coherently: Marunouchi on arrival, Roppongi art and design, Kamakura temples, Ueno museums and departure.</p><p>But only day one is readable. Days two through four, hotels, tickets, and the edit chat sit behind an email field — “free, no password,” which is still an account gate. The visible day contained no opening hours, no prices, no fares, and no budget tracking against the $1,500, despite my explicitly requesting all three. Transport guidance amounted to naming two rail lines with no transfer station, duration, or luggage plan, in a plan that sends you straight from the airport to Tokyo Station. No venue was invented; the failure mode is omission. Whether the locked days respect the 6 p.m. departure cannot be checked without handing over an email address, and the advertised PDF export was nowhere in the pre-email view.</p><h2 id="Mindtrip-never-got-in"><a href="#Mindtrip-never-got-in" class="headerlink" title="Mindtrip: never got in"></a>Mindtrip: never got in</h2><p>Mindtrip, the most hyped of the three, could not be tested at all: its planner sits behind a Cloudflare bot-verification dialog that repeatedly reset or failed in my browser environment. That may say more about my network than about Mindtrip, and I am not scoring it down for it. But it is worth recording plainly: on the day I tested, the free AI trip planner was unreachable, and no itinerary existed to check.</p><h2 id="What-this-means-for-planning-with-AI"><a href="#What-this-means-for-planning-with-AI" class="headerlink" title="What this means for planning with AI"></a>What this means for planning with AI</h2><p>Skyscanner’s research puts the tension well: about a third of travelers already use AI to build itineraries, and roughly half worry about accuracy. My test suggests the worry is mis-aimed. The landmarks were real. The failures were the unglamorous layers a human planner handles automatically: budgets that reconcile, hours that are checked, transfers that exist, output that lands in an editable plan instead of a chat transcript.</p><p>Use these tools the way you would use a knowledgeable friend’s first draft. Let them propose the shape of the trip — Wanderlog’s outline was good. Then verify the load-bearing details yourself: closure days, last entry times, the transfer the model skipped, and above all the arithmetic. An AI itinerary is a hypothesis. The checking is still the job, on the road as much as at a desk — the same conclusion as <a href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/">Checking the Agent Is the New Job</a>, with better ramen.</p>]]></content>
+        <content type="html"><![CDATA[<p>Same brief, three AI trip planners: four days in Tokyo in March 2027, two adults, $1,500 for activities and food, ramen and architecture, one day trip, land at Haneda at 3 p.m. on day one, fly out at 6 p.m. on day four. None of the three invented a fake landmark. All three failed somewhere more ordinary: arithmetic, access, and numbers that were asserted rather than shown.</p><h2 id="Wanderlog-the-best-outline-the-worst-math"><a href="#Wanderlog-the-best-outline-the-worst-math" class="headerlink" title="Wanderlog: the best outline, the worst math"></a>Wanderlog: the best outline, the worst math</h2><p>Wanderlog was the most usable. Its AI assistant worked without login — ten free messages, nine left after my prompt — despite the homepage marketing the assistant under Pro. The itinerary it produced was genuinely sensible: arrival evening in Marunouchi and Ginza with tsukemen at Tsujita, a second day across Aoyama and Roppongi museums (Nezu, the National Art Center, 21_21 Design Sight), a Kamakura day trip covering Engaku-ji, Tsurugaoka Hachiman-gu, Hase-dera and the Great Buddha, and a final morning at Tsukiji Outer Market with a realistic airport buffer.</p><p>Then the numbers. Its four daily spend estimates summed to roughly $470–$700 for two people. Its budget table allocated exactly $1,500 — including $850 for food with no itemization, $150 of airport and city transport even though my budget was explicitly activities and food, and a $200 “flexible reserve” to make the total land on the number I gave it. The table does not prove the plan costs $1,500 or stays under it; it proves the model can make a column add up.</p><p>Two more gaps matter. The generated plan never entered Wanderlog’s own planner: the itinerary section stayed empty, places empty, budgeting $0.00. The AI output lived in chat, not as a dated, editable day-by-day plan. And operational detail was almost entirely missing — no opening hours, no admission prices, no transit lines or fares, repeated advice to check closure days myself. A 9:30 a.m. museum start and three museums in a day may or may not be feasible; the tool does not say. Routing had soft spots too: dinner back in Shibuya after a Roppongi evening, a Kamakura transfer segment silently skipped, and two possibly duplicate ramen listings presented as distinct options on departure day.</p><h2 id="Wonderplan-one-free-day-three-locked"><a href="#Wonderplan-one-free-day-three-locked" class="headerlink" title="Wonderplan: one free day, three locked"></a>Wonderplan: one free day, three locked</h2><p>Wonderplan’s form absorbed the brief reasonably — structured fields for destination, days, travelers, budget tier and interests, with the rest in free text. The visible result respected the 3 p.m. Haneda arrival, put ramen on the first evening, scheduled a Kamakura day trip, and themed the days coherently: Marunouchi on arrival, Roppongi art and design, Kamakura temples, Ueno museums and departure.</p><p>But only day one is readable. Days two through four, hotels, tickets, and the edit chat sit behind an email field — “free, no password,” which is still an account gate. The visible day contained no opening hours, no prices, no fares, and no budget tracking against the $1,500, despite my explicitly requesting all three. Transport guidance amounted to naming two rail lines with no transfer station, duration, or luggage plan, in a plan that sends you straight from the airport to Tokyo Station. No venue was invented; the failure mode is omission. Whether the locked days respect the 6 p.m. departure cannot be checked without handing over an email address, and the advertised PDF export was nowhere in the pre-email view.</p><h2 id="Mindtrip-the-prettiest-plan-the-emptiest-numbers"><a href="#Mindtrip-the-prettiest-plan-the-emptiest-numbers" class="headerlink" title="Mindtrip: the prettiest plan, the emptiest numbers"></a>Mindtrip: the prettiest plan, the emptiest numbers</h2><p>Mindtrip nearly did not get tested: its planner sat behind a Cloudflare bot-verification dialog that repeatedly reset or failed in one browser environment, and only a fresh environment got through. Once in, the main chat generated the full itinerary with no login and no payment, presented as a timed sheet with a Google Map, per-day maps, distances between stops, and directions links. It is the most polished output of the three: Omotesando architecture on day two, a Kamakura day trip with named trains and times, a realistic departure buffer.</p><p>It also never priced anything. No opening hours, no admission prices, no menu prices, no fares — the $1,500 budget is asserted in the introduction and never itemized; the closing message even offers to turn the budget into a spending plan, confirming none was provided. It invented a hotel I did not ask for, complete with a Book button, and one place card was garbled in a way that should worry anyone trusting the details: a ramen shop rated “0.4 &#x2F; Terrible” with 6,000 reviews, a postal code from the wrong prefecture, and a phone number with Denmark’s country code. Day two left a three-and-a-half-hour hole in the afternoon; day four backtracked to the hotel for checkout and padded the airport transfer to arrive three hours early. The disclaimer at the bottom — “Mindtrip can make mistakes. Check important info.” — is doing real work.</p><h2 id="What-this-means-for-planning-with-AI"><a href="#What-this-means-for-planning-with-AI" class="headerlink" title="What this means for planning with AI"></a>What this means for planning with AI</h2><p>Skyscanner’s research puts the tension well: about a third of travelers already use AI to build itineraries, and roughly half worry about accuracy. My test suggests the worry is mis-aimed. The landmarks were real. The failures were the unglamorous layers a human planner handles automatically: budgets that reconcile, hours that are checked, transfers that exist, output that lands in an editable plan instead of a chat transcript.</p><p>Use these tools the way you would use a knowledgeable friend’s first draft. Let them propose the shape of the trip — Wanderlog’s outline was good. Then verify the load-bearing details yourself: closure days, last entry times, the transfer the model skipped, and above all the arithmetic. An AI itinerary is a hypothesis. The checking is still the job, on the road as much as at a desk — the same conclusion as <a href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/">Checking the Agent Is the New Job</a>, with better ramen.</p>]]></content>
       
       
       <categories>
@@ -49,9 +49,9 @@
       
         <tags>
             
-            <tag> future </tag>
-            
             <tag> ai </tag>
+            
+            <tag> future </tag>
             
         </tags>
       
@@ -105,9 +105,9 @@
       
         <tags>
             
-            <tag> future </tag>
-            
             <tag> ai </tag>
+            
+            <tag> future </tag>
             
         </tags>
       
@@ -161,9 +161,9 @@
       
         <tags>
             
-            <tag> future </tag>
-            
             <tag> ai </tag>
+            
+            <tag> future </tag>
             
         </tags>
       
@@ -273,11 +273,11 @@
       
         <tags>
             
+            <tag> ai </tag>
+            
             <tag> future </tag>
             
             <tag> longform </tag>
-            
-            <tag> ai </tag>
             
         </tags>
       
@@ -302,11 +302,11 @@
       
         <tags>
             
-            <tag> science </tag>
-            
             <tag> future </tag>
             
             <tag> longform </tag>
+            
+            <tag> science </tag>
             
         </tags>
       
@@ -360,11 +360,11 @@
       
         <tags>
             
+            <tag> ai </tag>
+            
             <tag> future </tag>
             
             <tag> longform </tag>
-            
-            <tag> ai </tag>
             
         </tags>
       
