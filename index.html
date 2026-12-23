@@ -31,6 +31,21 @@
 
 <meta name="generator" content="Hexo 8.1.0">
 <style>
+.tripdev-ad-rail{display:none}
+@media (min-width:1520px){
+  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
+}
+@media (min-width:1760px){
+  .tripdev-ad-rail{width:160px}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
+}
+.tripdev-ad-rail ins{display:block;width:100%;height:600px}
+.tripdev-ad-bottom{margin:24px 0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<style>
 :root{
   --td-navy:#102a43;
   --td-navy-2:#163a5c;
@@ -169,22 +184,7 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   #header #main-nav a{transition:none}
 }
 </style>
-
-<style>
-.tripdev-ad-rail{display:none}
-@media (min-width:1520px){
-  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
-  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
-  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
-}
-@media (min-width:1760px){
-  .tripdev-ad-rail{width:160px}
-  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
-  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
-}
-.tripdev-ad-rail ins{display:block;width:100%;height:600px}
-.tripdev-ad-bottom{margin:24px 0 8px}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script></head>
+</head>
 
 
 <body>
@@ -267,6 +267,49 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
 <p>None of this makes the opportunity fake. It makes the durable advantage different from the advertised one. The demo gets you the first client. What keeps the income is distribution, trust, and retention — the unglamorous assets that were always the business. The seventh path, selling what you learned, is where the guide authors themselves make their money, which tells you where the margin migrates once the first six get crowded.</p>
 <h2 id="A-fair-way-to-use-these-guides"><a href="#A-fair-way-to-use-these-guides" class="headerlink" title="A fair way to use these guides"></a>A fair way to use these guides</h2><p>Treat them as a menu of first offers and a checklist of sales principles, three of which are genuinely good: sell to people already losing money, sell the result not the AI, and show it working first. Ignore the timelines. Assume the first month is outreach, not income. And judge the experiment the way I judge this site’s experiments, as in <a href="/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/">GEO in Practice</a>: by logged results over weeks, not by the best story in the brochure.</p>
 <p>The window is real because deployment lags. It will close the way all arbitrage closes, by being used. The people who benefit will not be the ones who picked the perfect path from a list of seven. They will be the ones who picked one, built a demo, and did the outreach everyone else skipped.</p>
+
+      
+    </div>
+    <footer>
+      
+        
+        
+      
+      <div class="clearfix"></div>
+    </footer>
+  </div>
+</article>
+
+
+
+
+  <article id="post-Local Models After the Ladder News A Decision Framework Not a Benchmark" class="h-entry post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+        <div class="icon"></div>
+        <time class="dt-published" datetime="2026-12-22T17:00:00.000Z"><a href="/2026/12/22/Local%20Models%20After%20the%20Ladder%20News%20A%20Decision%20Framework%20Not%20a%20Benchmark/">2026-12-22</a></time>
+      
+      
+  
+    <h1 class="title"><a href="/2026/12/22/Local%20Models%20After%20the%20Ladder%20News%20A%20Decision%20Framework%20Not%20a%20Benchmark/">Local Models After the Ladder News: A Decision Framework, Not a Benchmark</a></h1>
+  
+
+    </header>
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p>Two trends crossed this week. On one side, Anthropic announced its next Opus model will refuse LLM pretraining research for all external users, which I wrote about in <a href="/2026/12/21/When%20the%20Lab%20Pulls%20Up%20the%20Ladder%20Anthropic%20declaude%20and%20Who%20Gets%20to%20Build%20AI/">When the Lab Pulls Up the Ladder</a>. On the other, GitHub Trending filled with local inference: a DeepSeek local inference engine by the creator of Redis, Ollama still climbing past 190,000 stars, local voice cloning tools gaining thousands of stars a week.</p>
+<p>Full disclosure before anything else: this post is not a benchmark. I tried to run a local model on my own infrastructure this week and the model download was blocked by the network, so I have no honest tokens-per-second number to give you. What I can give is the decision framework I would use, because the interesting question is not how fast a local model runs. It is when local is the right answer at all.</p>
+<h2 id="What-local-actually-buys-you"><a href="#What-local-actually-buys-you" class="headerlink" title="What local actually buys you"></a>What local actually buys you</h2><p>Three things, in descending order of reliability.</p>
+<p>First, permission independence. A local open-weight model does not refuse categories of work because a vendor’s policy changed, does not expire when a subscription lapses, and does not phone home. After this week’s announcement, that is no longer a hypothetical benefit; usage policy became an engineering risk with a date on it.</p>
+<p>Second, privacy by architecture. Data that never leaves the machine cannot leak from someone else’s. For personal notes, client material, or anything under NDA, this is a structural guarantee rather than a promise in a terms-of-service document.</p>
+<p>Third, cost at volume. Inference you own has a fixed cost and a marginal cost near zero. That only wins at sustained volume, and most individuals do not have sustained volume. Be honest about which side of that line you are on.</p>
+<h2 id="What-local-costs-you"><a href="#What-local-costs-you" class="headerlink" title="What local costs you"></a>What local costs you</h2><p>Capability, first and always. Open models run roughly two to three quarters behind the frontier, and the gap is widest exactly where agents need strength: long-horizon reasoning, reliable tool use, and not quietly making things up. A local model that is 80% as capable is fine for summarization and drafting; it is a liability for unsupervised execution, where verification costs eat the savings — the problem I described in <a href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/">Checking the Agent Is the New Job</a>.</p>
+<p>Then maintenance. You become the platform team: updates, quantization choices, context limits, hardware ceilings. The tools have gotten dramatically better — Ollama’s popularity is earned — but “better” is not “zero.”</p>
+<h2 id="A-simple-way-to-decide"><a href="#A-simple-way-to-decide" class="headerlink" title="A simple way to decide"></a>A simple way to decide</h2><p>Sort your actual tasks into three buckets. Tasks that are private or permission-sensitive go local first, even at lower capability. Tasks that are high-volume and low-stakes go local if the volume is real. Everything else — frontier reasoning, agentic execution, anything whose errors are expensive — stays in the cloud, with one amendment after this week: build so you can switch providers without a rewrite, because policy risk is now part of provider risk.</p>
+<p>That last point is the real lesson of the ladder news. The hedge against a lab pulling up the ladder is not necessarily running everything yourself. It is never being locked to one ladder. A local model as a fallback, a second cloud provider as an alternative, and workflows that treat the model as a replaceable part — that portfolio costs little and converts a policy surprise from an outage into an inconvenience.</p>
+<p>When I get a clean local run measured, I will publish the numbers with the hardware and settings attached, the way the GEO experiment logs its gaps. Until then, treat any local-model claim without those details — including, especially, the ones in trending repositories’ READMEs — as marketing.</p>
 
       
     </div>
@@ -615,42 +658,6 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
 
 
 
-  <article id="post-What is geo" class="h-entry post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  
-  <div class="post-content">
-    <header>
-      
-        <div class="icon"></div>
-        <time class="dt-published" datetime="2025-10-31T10:50:49.000Z"><a href="/2025/10/31/What%20is%20geo/">2025-10-31</a></time>
-      
-      
-  
-    <h1 class="title"><a href="/2025/10/31/What%20is%20geo/">What&#39;s GEO</a></h1>
-  
-
-    </header>
-    <div class="e-content entry" itemprop="articleBody">
-      
-        <p>Based on the context of our conversation about AI, “GEO” stands for Generative Engine Optimization. It is a new approach to content optimization designed specifically for AI-driven search engines like Google’s AI Overviews, ChatGPT, and Perplexity.</p>
-      
-    </div>
-    <footer>
-      
-        
-          <div class="alignleft">
-            <a href="/2025/10/31/What%20is%20geo/#more" class="more-link">Read More</a>
-          </div>
-        
-        
-      
-      <div class="clearfix"></div>
-    </footer>
-  </div>
-</article>
-
-
-
-
 
 <nav id="pagination">
   
@@ -673,7 +680,7 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   <h3 class="title">Categories</h3>
   <ul class="entry">
   
-    <li><a href="/categories/build/">Build</a><small>5</small></li>
+    <li><a href="/categories/build/">Build</a><small>6</small></li>
   
     <li><a href="/categories/think/">Think</a><small>8</small></li>
   
@@ -686,11 +693,11 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   <h3 class="title">Tags</h3>
   <ul class="entry">
   
-    <li><a href="/tags/ai/">ai</a><small>6</small></li>
+    <li><a href="/tags/ai/">ai</a><small>7</small></li>
   
     <li><a href="/tags/automation/">automation</a><small>2</small></li>
   
-    <li><a href="/tags/experiments/">experiments</a><small>3</small></li>
+    <li><a href="/tags/experiments/">experiments</a><small>4</small></li>
   
     <li><a href="/tags/future/">future</a><small>6</small></li>
   
@@ -710,6 +717,8 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   
     <li><a href="/tags/seo/">seo</a><small>2</small></li>
   
+    <li><a href="/tags/tools/">tools</a><small>1</small></li>
+  
     <li><a href="/tags/workflow/">workflow</a><small>1</small></li>
   
   </ul>
@@ -720,7 +729,7 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   <div class="widget widget-archives">
     <h3 class="title">Archives</h3>
     <div class="entry">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">8</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">9</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
     </div>
   </div>
 
