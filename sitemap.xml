@@ -47,6 +47,24 @@
   </url>
   
   <url>
+    <loc>https://tripdev.com/2019/04/19/ASCII%20code%20lookup%20table/</loc>
+    
+    <lastmod>2026-12-23</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2025/11/04/Gravity%20as%20Artifact/</loc>
+    
+    <lastmod>2026-12-23</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://tripdev.com/2026/12/22/I%20Gave%20Three%20AI%20Trip%20Planners%20the%20Same%20Brief%20The%20Budget%20Math%20Failed%20First/</loc>
     
     <lastmod>2026-12-23</lastmod>
@@ -83,15 +101,6 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/2025/10/30/The%20Alien%20in%20the%20Mirror/</loc>
-    
-    <lastmod>2026-12-23</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://tripdev.com/2026/12/22/The%20Arbitrage%20Window%20Is%20Real%20The%20Seven%20Paths%20Are%20One/</loc>
     
     <lastmod>2026-12-23</lastmod>
@@ -111,6 +120,15 @@
   
   <url>
     <loc>https://tripdev.com/2026/12/18/What%20Personal%20Websites%20Are%20For%20in%20the%20Age%20of%20AI%20Answers/</loc>
+    
+    <lastmod>2026-12-23</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2026/12/23/Unlimited%20Has%20an%20Asterisk%20Pricing%20Travel%20eSIMs%20Across%20Three%20Providers/</loc>
     
     <lastmod>2026-12-23</lastmod>
     
@@ -146,16 +164,7 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/2025/11/04/Gravity%20as%20Artifact/</loc>
-    
-    <lastmod>2026-12-23</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/2019/04/19/ASCII%20code%20lookup%20table/</loc>
+    <loc>https://tripdev.com/2025/10/30/The%20Alien%20in%20the%20Mirror/</loc>
     
     <lastmod>2026-12-23</lastmod>
     
@@ -180,13 +189,6 @@
     <priority>1.0</priority>
   </url>
 
-  
-  <url>
-    <loc>https://tripdev.com/tags/workflow/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
   
   <url>
     <loc>https://tripdev.com/tags/geo/</loc>
@@ -218,6 +220,34 @@
   
   <url>
     <loc>https://tripdev.com/tags/automation/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tags/workflow/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tags/science/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tags/future/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tags/longform/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -280,21 +310,21 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/tags/future/</loc>
+    <loc>https://tripdev.com/tags/esim/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://tripdev.com/tags/longform/</loc>
+    <loc>https://tripdev.com/tags/travel-tech/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://tripdev.com/tags/science/</loc>
+    <loc>https://tripdev.com/tags/pricing/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -310,14 +340,14 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/categories/travel/</loc>
+    <loc>https://tripdev.com/categories/think/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://tripdev.com/categories/think/</loc>
+    <loc>https://tripdev.com/categories/travel/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
