@@ -29,33 +29,6 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/</loc>
-    
-    <lastmod>2026-12-23</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/2026/12/21/GitHub%20Actions%20for%20Hexo%20Publish%20by%20Pushing%20Not%20by%20Copying%20Files/</loc>
-    
-    <lastmod>2026-12-23</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/2025/11/04/Gravity%20as%20Artifact/</loc>
-    
-    <lastmod>2026-12-23</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://tripdev.com/2026/12/18/I%20Rebuilt%20My%20Personal%20Site%20for%20the%20AI%20Era/</loc>
     
     <lastmod>2026-12-23</lastmod>
@@ -128,15 +101,6 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/2019/03/29/hello-world/</loc>
-    
-    <lastmod>2026-12-23</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://tripdev.com/2025/10/30/The%20Alien%20in%20the%20Mirror/</loc>
     
     <lastmod>2026-12-23</lastmod>
@@ -146,7 +110,52 @@
   </url>
   
   <url>
+    <loc>https://tripdev.com/2019/03/29/hello-world/</loc>
+    
+    <lastmod>2026-12-23</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://tripdev.com/2019/04/19/ASCII%20code%20lookup%20table/</loc>
+    
+    <lastmod>2026-12-23</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/</loc>
+    
+    <lastmod>2026-12-23</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2026/12/21/GitHub%20Actions%20for%20Hexo%20Publish%20by%20Pushing%20Not%20by%20Copying%20Files/</loc>
+    
+    <lastmod>2026-12-23</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2025/11/04/Gravity%20as%20Artifact/</loc>
+    
+    <lastmod>2026-12-23</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2026/12/22/I%20Gave%20Three%20AI%20Trip%20Planners%20the%20Same%20Brief%20The%20Budget%20Math%20Failed%20First/</loc>
     
     <lastmod>2026-12-23</lastmod>
     
@@ -236,6 +245,27 @@
   </url>
   
   <url>
+    <loc>https://tripdev.com/tags/AI/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tags/trip-planning/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tags/tokyo/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://tripdev.com/tags/github-pages/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
@@ -281,6 +311,13 @@
   
   <url>
     <loc>https://tripdev.com/categories/think/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/categories/travel/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
