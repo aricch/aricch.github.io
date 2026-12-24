@@ -2,24 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://tripdev.com/2026/12/21/What%20Is%20Already%20True%20About%20AI%20in%202027/</loc>
-    
-    <lastmod>2026-12-24</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/2026/12/18/What%20Personal%20Websites%20Are%20For%20in%20the%20Age%20of%20AI%20Answers/</loc>
-    
-    <lastmod>2026-12-24</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://tripdev.com/2025/10/31/What%20is%20geo/</loc>
     
     <lastmod>2026-12-24</lastmod>
@@ -74,6 +56,15 @@
   </url>
   
   <url>
+    <loc>https://tripdev.com/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/</loc>
+    
+    <lastmod>2026-12-24</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://tripdev.com/2026/12/21/GitHub%20Actions%20for%20Hexo%20Publish%20by%20Pushing%20Not%20by%20Copying%20Files/</loc>
     
     <lastmod>2026-12-24</lastmod>
@@ -83,7 +74,7 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/</loc>
+    <loc>https://tripdev.com/2025/11/04/Gravity%20as%20Artifact/</loc>
     
     <lastmod>2026-12-24</lastmod>
     
@@ -164,7 +155,16 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/2025/11/04/Gravity%20as%20Artifact/</loc>
+    <loc>https://tripdev.com/2026/12/21/What%20Is%20Already%20True%20About%20AI%20in%202027/</loc>
+    
+    <lastmod>2026-12-24</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2026/12/18/What%20Personal%20Websites%20Are%20For%20in%20the%20Age%20of%20AI%20Answers/</loc>
     
     <lastmod>2026-12-24</lastmod>
     
@@ -253,6 +253,20 @@
   </url>
   
   <url>
+    <loc>https://tripdev.com/tags/geo/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tags/seo/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://tripdev.com/tags/hexo/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
@@ -267,14 +281,21 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/tags/geo/</loc>
+    <loc>https://tripdev.com/tags/science/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://tripdev.com/tags/seo/</loc>
+    <loc>https://tripdev.com/tags/future/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tags/longform/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -330,20 +351,6 @@
   </url>
   
   <url>
-    <loc>https://tripdev.com/tags/future/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/tags/longform/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://tripdev.com/tags/esim/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
@@ -352,13 +359,6 @@
   
   <url>
     <loc>https://tripdev.com/tags/pricing/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/tags/science/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
