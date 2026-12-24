@@ -6,7 +6,7 @@
     <description>Building and traveling in the AI era</description>
     <language>en</language>
     <copyright>All rights reserved 2026, top tier human</copyright>
-    <lastBuildDate>Thu, 24 Dec 2026 00:15:31 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 01:49:54 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://tripdev.com/rss2.xml" rel="self" type="application/rss+xml"/>
     <item>
@@ -37,7 +37,7 @@
       <description>Same brief to Wanderlog, Wonderplan, and Mindtrip — four days in Tokyo, $1,500, ramen and architecture. One planner's daily estimates summed to half its own budget table, one locked three of four days behind an email field, and the prettiest one never priced anything at all.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/travel/">Travel</category>
-      <category domain="https://tripdev.com/tags/AI/">AI</category>
+      <category domain="https://tripdev.com/tags/ai/">ai</category>
       <category domain="https://tripdev.com/tags/trip-planning/">trip-planning</category>
       <category domain="https://tripdev.com/tags/tokyo/">tokyo</category>
       <pubDate>Tue, 22 Dec 2026 19:30:00 GMT</pubDate>
@@ -51,6 +51,17 @@
       <category domain="https://tripdev.com/tags/future/">future</category>
       <category domain="https://tripdev.com/tags/ai/">ai</category>
       <pubDate>Tue, 22 Dec 2026 17:10:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Local Models After the Ladder News: A Decision Framework, Not a Benchmark</title>
+      <link>https://tripdev.com/2026/12/22/Local%20Models%20After%20the%20Ladder%20News%20A%20Decision%20Framework%20Not%20a%20Benchmark/</link>
+      <description>Cloud labs are adding restrictions while local inference tools climb GitHub Trending. Without pretending to benchmark anything, here is how to decide whether a local model belongs in your stack.</description>
+      <author>top tier human</author>
+      <category domain="https://tripdev.com/categories/build/">Build</category>
+      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
+      <category domain="https://tripdev.com/tags/ai/">ai</category>
+      <category domain="https://tripdev.com/tags/tools/">tools</category>
+      <pubDate>Tue, 22 Dec 2026 17:00:00 GMT</pubDate>
     </item>
     <item>
       <title>What Is Already True About AI in 2027</title>

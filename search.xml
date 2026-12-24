@@ -78,7 +78,7 @@
       
         <tags>
             
-            <tag> AI </tag>
+            <tag> ai </tag>
             
             <tag> trip-planning </tag>
             
@@ -110,6 +110,35 @@
             <tag> future </tag>
             
             <tag> ai </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Local Models After the Ladder News: A Decision Framework, Not a Benchmark</title>
+      <link href="/2026/12/22/Local%20Models%20After%20the%20Ladder%20News%20A%20Decision%20Framework%20Not%20a%20Benchmark/"/>
+      <url>/2026/12/22/Local%20Models%20After%20the%20Ladder%20News%20A%20Decision%20Framework%20Not%20a%20Benchmark/</url>
+      
+        <content type="html"><![CDATA[<p>Two trends crossed this week. On one side, Anthropic announced its next Opus model will refuse LLM pretraining research for all external users, which I wrote about in <a href="/2026/12/21/When%20the%20Lab%20Pulls%20Up%20the%20Ladder%20Anthropic%20declaude%20and%20Who%20Gets%20to%20Build%20AI/">When the Lab Pulls Up the Ladder</a>. On the other, GitHub Trending filled with local inference: a DeepSeek local inference engine by the creator of Redis, Ollama still climbing past 190,000 stars, local voice cloning tools gaining thousands of stars a week.</p><span id="more"></span><p>Full disclosure before anything else: this post is not a benchmark. I tried to run a local model on my own infrastructure this week and the model download was blocked by the network, so I have no honest tokens-per-second number to give you. What I can give is the decision framework I would use, because the interesting question is not how fast a local model runs. It is when local is the right answer at all.</p><h2 id="What-local-actually-buys-you"><a href="#What-local-actually-buys-you" class="headerlink" title="What local actually buys you"></a>What local actually buys you</h2><p>Three things, in descending order of reliability.</p><p>First, permission independence. A local open-weight model does not refuse categories of work because a vendor’s policy changed, does not expire when a subscription lapses, and does not phone home. After this week’s announcement, that is no longer a hypothetical benefit; usage policy became an engineering risk with a date on it.</p><p>Second, privacy by architecture. Data that never leaves the machine cannot leak from someone else’s. For personal notes, client material, or anything under NDA, this is a structural guarantee rather than a promise in a terms-of-service document.</p><p>Third, cost at volume. Inference you own has a fixed cost and a marginal cost near zero. That only wins at sustained volume, and most individuals do not have sustained volume. Be honest about which side of that line you are on.</p><h2 id="What-local-costs-you"><a href="#What-local-costs-you" class="headerlink" title="What local costs you"></a>What local costs you</h2><p>Capability, first and always. Open models run roughly two to three quarters behind the frontier, and the gap is widest exactly where agents need strength: long-horizon reasoning, reliable tool use, and not quietly making things up. A local model that is 80% as capable is fine for summarization and drafting; it is a liability for unsupervised execution, where verification costs eat the savings — the problem I described in <a href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/">Checking the Agent Is the New Job</a>.</p><p>Then maintenance. You become the platform team: updates, quantization choices, context limits, hardware ceilings. The tools have gotten dramatically better — Ollama’s popularity is earned — but “better” is not “zero.”</p><h2 id="A-simple-way-to-decide"><a href="#A-simple-way-to-decide" class="headerlink" title="A simple way to decide"></a>A simple way to decide</h2><p>Sort your actual tasks into three buckets. Tasks that are private or permission-sensitive go local first, even at lower capability. Tasks that are high-volume and low-stakes go local if the volume is real. Everything else — frontier reasoning, agentic execution, anything whose errors are expensive — stays in the cloud, with one amendment after this week: build so you can switch providers without a rewrite, because policy risk is now part of provider risk.</p><p>That last point is the real lesson of the ladder news. The hedge against a lab pulling up the ladder is not necessarily running everything yourself. It is never being locked to one ladder. A local model as a fallback, a second cloud provider as an alternative, and workflows that treat the model as a replaceable part — that portfolio costs little and converts a policy surprise from an outage into an inconvenience.</p><p>When I get a clean local run measured, I will publish the numbers with the hardware and settings attached, the way the GEO experiment logs its gaps. Until then, treat any local-model claim without those details — including, especially, the ones in trending repositories’ READMEs — as marketing.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Build </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> experiments </tag>
+            
+            <tag> ai </tag>
+            
+            <tag> tools </tag>
             
         </tags>
       
