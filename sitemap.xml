@@ -2,42 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://tripdev.com/2025/10/31/What%20is%20geo/</loc>
-    
-    <lastmod>2026-12-24</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/2026/12/21/When%20the%20Lab%20Pulls%20Up%20the%20Ladder%20Anthropic%20declaude%20and%20Who%20Gets%20to%20Build%20AI/</loc>
-    
-    <lastmod>2026-12-24</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/2019/03/29/hello-world/</loc>
-    
-    <lastmod>2026-12-24</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/2019/04/19/ASCII%20code%20lookup%20table/</loc>
-    
-    <lastmod>2026-12-24</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://tripdev.com/2026/12/23/Agent%20Skills%20Are%20the%20New%20App%20Store/</loc>
     
     <lastmod>2026-12-24</lastmod>
@@ -165,6 +129,42 @@
   
   <url>
     <loc>https://tripdev.com/2026/12/18/What%20Personal%20Websites%20Are%20For%20in%20the%20Age%20of%20AI%20Answers/</loc>
+    
+    <lastmod>2026-12-24</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2026/12/21/When%20the%20Lab%20Pulls%20Up%20the%20Ladder%20Anthropic%20declaude%20and%20Who%20Gets%20to%20Build%20AI/</loc>
+    
+    <lastmod>2026-12-24</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2025/10/31/What%20is%20geo/</loc>
+    
+    <lastmod>2026-12-24</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2019/03/29/hello-world/</loc>
+    
+    <lastmod>2026-12-24</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2019/04/19/ASCII%20code%20lookup%20table/</loc>
     
     <lastmod>2026-12-24</lastmod>
     
