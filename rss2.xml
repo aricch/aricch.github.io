@@ -6,7 +6,7 @@
     <description>Building and traveling in the AI era</description>
     <language>en</language>
     <copyright>All rights reserved 2026, top tier human</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 14:07:35 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 00:15:31 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://tripdev.com/rss2.xml" rel="self" type="application/rss+xml"/>
     <item>
@@ -51,17 +51,6 @@
       <category domain="https://tripdev.com/tags/future/">future</category>
       <category domain="https://tripdev.com/tags/ai/">ai</category>
       <pubDate>Tue, 22 Dec 2026 17:10:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Local Models After the Ladder News: A Decision Framework, Not a Benchmark</title>
-      <link>https://tripdev.com/2026/12/22/Local%20Models%20After%20the%20Ladder%20News%20A%20Decision%20Framework%20Not%20a%20Benchmark/</link>
-      <description>Cloud labs are adding restrictions while local inference tools climb GitHub Trending. Without pretending to benchmark anything, here is how to decide whether a local model belongs in your stack.</description>
-      <author>top tier human</author>
-      <category domain="https://tripdev.com/categories/build/">Build</category>
-      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
-      <category domain="https://tripdev.com/tags/ai/">ai</category>
-      <category domain="https://tripdev.com/tags/tools/">tools</category>
-      <pubDate>Tue, 22 Dec 2026 17:00:00 GMT</pubDate>
     </item>
     <item>
       <title>What Is Already True About AI in 2027</title>

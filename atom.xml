@@ -10,7 +10,7 @@
   <rights>All rights reserved 2026, top tier human</rights>
   <subtitle>Building and traveling in the AI era</subtitle>
   <title>TripDev</title>
-  <updated>2026-12-23T14:07:35.653Z</updated>
+  <updated>2026-12-24T00:15:31.948Z</updated>
   <entry>
     <author>
       <name>top tier human</name>
@@ -24,7 +24,7 @@
     <published>2026-12-23T05:45:00.000Z</published>
     <summary>Google's Gemini Live Translate covers 70+ languages free in the Translate app; the same feature on Gemini eyewear starts at $395. I tested the free translation on menu, directions, and price sentences.</summary>
     <title>Live Translation Is Free on Your Phone. The Glasses Cost $395.</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
   <entry>
     <author>
@@ -39,7 +39,7 @@
     <published>2026-12-23T00:35:00.000Z</published>
     <summary>I checked Airalo, Holafly, and Saily prices on December 22, 2026 for Japan, Europe, and the US. Every unlimited plan has a daily high-speed cap; only one provider states what happens after you hit it.</summary>
     <title>Unlimited Has an Asterisk: Pricing Travel eSIMs Across Three Providers</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
   <entry>
     <author>
@@ -54,7 +54,7 @@
     <published>2026-12-22T19:30:00.000Z</published>
     <summary>Same brief to Wanderlog, Wonderplan, and Mindtrip — four days in Tokyo, $1,500, ramen and architecture. One planner's daily estimates summed to half its own budget table, one locked three of four days behind an email field, and the prettiest one never priced anything at all.</summary>
     <title>I Gave Three AI Trip Planners the Same Brief. The Budget Math Failed First.</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
   <entry>
     <author>
@@ -68,22 +68,7 @@
     <published>2026-12-22T17:10:00.000Z</published>
     <summary>AI money-making guides list seven paths to a first thousand dollars. Strip the packaging and there is one path: sell deployment to businesses that have not started. The window is real; the income tables are advertising.</summary>
     <title>The Arbitrage Window Is Real. The Seven Paths Are One.</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>top tier human</name>
-    </author>
-    <category term="Build" scheme="https://tripdev.com/categories/build/"/>
-    <category term="experiments" scheme="https://tripdev.com/tags/experiments/"/>
-    <category term="ai" scheme="https://tripdev.com/tags/ai/"/>
-    <category term="tools" scheme="https://tripdev.com/tags/tools/"/>
-    <id>https://tripdev.com/2026/12/22/Local%20Models%20After%20the%20Ladder%20News%20A%20Decision%20Framework%20Not%20a%20Benchmark/</id>
-    <link href="https://tripdev.com/2026/12/22/Local%20Models%20After%20the%20Ladder%20News%20A%20Decision%20Framework%20Not%20a%20Benchmark/"/>
-    <published>2026-12-22T17:00:00.000Z</published>
-    <summary>Cloud labs are adding restrictions while local inference tools climb GitHub Trending. Without pretending to benchmark anything, here is how to decide whether a local model belongs in your stack.</summary>
-    <title>Local Models After the Ladder News: A Decision Framework, Not a Benchmark</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
   <entry>
     <author>
@@ -97,7 +82,7 @@
     <published>2026-12-21T17:10:00.000Z</published>
     <summary>Most AI predictions for 2027 are guesses. A few are not: capability is compounding faster than understanding, deployment lags further behind, and agents are starting to make choices. Those are already observable.</summary>
     <title>What Is Already True About AI in 2027</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
   <entry>
     <author>
@@ -112,7 +97,7 @@
     <published>2026-12-21T17:00:00.000Z</published>
     <summary>I replaced manual file copying with push-to-publish for this Hexo site. The setup is simple; the pitfalls are in what your old pipeline was silently preserving.</summary>
     <title>GitHub Actions for Hexo: Publish by Pushing, Not by Copying Files</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
   <entry>
     <author>
@@ -126,7 +111,7 @@
     <published>2026-12-21T02:45:00.000Z</published>
     <summary>Anthropic will block its next Opus model from helping anyone with LLM pretraining research, while its internal models stay unrestricted. The safety argument is real. So is the asymmetry.</summary>
     <title>When the Lab Pulls Up the Ladder: Anthropic, #declaude, and Who Gets to Build AI</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
   <entry>
     <author>
@@ -141,7 +126,7 @@
     <published>2026-12-20T00:00:00.000Z</published>
     <summary>A first baseline test for TripDev: Google's AI Overview cited this small site before it ranked, then organic results swung to number one within minutes. The lesson is volatility, not victory.</summary>
     <title>GEO in Practice: Can AI Search Cite a Small Website?</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
   <entry>
     <author>
@@ -155,7 +140,7 @@
     <published>2026-12-20T00:00:00.000Z</published>
     <summary>A personal agent that remembers, drafts, and acts is a mirror of its owner's judgment. The stronger the agent gets, the more the human has to decide what not to delegate.</summary>
     <title>The Agent in the Mirror: Personal AI and Human Agency</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
   <entry>
     <author>
@@ -170,7 +155,7 @@
     <published>2026-12-18T00:00:00.000Z</published>
     <summary>How I turned an old Hexo blog on GitHub Pages into TripDev — a personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</summary>
     <title>I Rebuilt My Personal Site for the AI Era</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
   <entry>
     <author>
@@ -185,7 +170,7 @@
     <published>2026-12-18T00:00:00.000Z</published>
     <summary>AI answers may take the clicks, but they increase the value of a personal website as a stable, citable, first-hand record of what one person built, tested, and thinks.</summary>
     <title>What Personal Websites Are For in the Age of AI Answers</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
   <entry>
     <author>
@@ -200,7 +185,7 @@
     <published>2025-11-04T13:31:55.000Z</published>
     <summary>A critical analysis of the simulation hypothesis, asking whether gravity could be evidence that our universe is an artifact — and what would change that conclusion.</summary>
     <title>Gravity May be key evidence that our universe is a simulation</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
   <entry>
     <author>
@@ -215,7 +200,7 @@
     <published>2025-10-31T10:50:49.000Z</published>
     <summary>Generative Engine Optimization explained: how AI search engines choose sources to cite, and what small websites can do to be selected, quoted, and trusted.</summary>
     <title>What's GEO</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
   <entry>
     <author>
@@ -230,7 +215,7 @@
     <published>2025-10-30T00:00:00.000Z</published>
     <summary>AI is neither simply a tool nor a mind like ours. This essay reframes it as an alien in the mirror — a system that reflects human cognition back at us, distorted.</summary>
     <title>The Alien in the Mirror Re-evaluating Artificial Intelligence, Human Capability, and Our Collective Future</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
   <entry>
     <author>
@@ -243,7 +228,7 @@
     <published>2019-04-19T22:31:29.000Z</published>
     <summary>A quick ASCII code lookup table for printable characters, kept as a small developer reference on TripDev.</summary>
     <title>ASCII code lookup table</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
   <entry>
     <author>
@@ -256,6 +241,6 @@
     <published>2019-03-29T20:31:29.000Z</published>
     <summary>The first post on this site, from 2019: a short poem about beginning with two small words on a screen — hello, world.</summary>
     <title>hello-world</title>
-    <updated>2026-12-23T14:07:35.653Z</updated>
+    <updated>2026-12-24T00:15:31.948Z</updated>
   </entry>
 </feed>

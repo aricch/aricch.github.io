@@ -31,21 +31,6 @@
 
 <meta name="generator" content="Hexo 8.1.0">
 <style>
-.tripdev-ad-rail{display:none}
-@media (min-width:1520px){
-  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
-  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
-  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
-}
-@media (min-width:1760px){
-  .tripdev-ad-rail{width:160px}
-  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
-  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
-}
-.tripdev-ad-rail ins{display:block;width:100%;height:600px}
-.tripdev-ad-bottom{margin:24px 0 8px}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<style>
 :root{
   --td-navy:#102a43;
   --td-navy-2:#163a5c;
@@ -184,7 +169,22 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   #header #main-nav a{transition:none}
 }
 </style>
-</head>
+
+<style>
+.tripdev-ad-rail{display:none}
+@media (min-width:1520px){
+  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
+}
+@media (min-width:1760px){
+  .tripdev-ad-rail{width:160px}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
+}
+.tripdev-ad-rail ins{display:block;width:100%;height:600px}
+.tripdev-ad-bottom{margin:24px 0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script></head>
 
 
 <body>
@@ -230,6 +230,8 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
     <div class="e-content entry" itemprop="articleBody">
       
         <p>On December 18, Anthropic announced that starting with its next Opus model, Claude will refuse to help with research on LLM pretraining: the data, tokenizers, architectures, optimizers, and scaling work used to build new large language models, at all model sizes, for all external users. Blocked requests will visibly fall back to an earlier model. Most reinforcement learning and kernel work is not blocked yet, though the company says restrictions may extend. And one sentence in the announcement did most of the damage: Anthropic’s own internal research models do not have these limits.</p>
+<span id="more"></span>
+
 <p>Within a weekend, the backlash had a name — #declaude — and a roster: Yann LeCun, Elon Musk, Hugging Face’s Clément Delangue, NVIDIA’s AI account, and a long tail of developers cancelling subscriptions. Hacker News spent the weekend on it. This is worth slowing down for, because both sides are partly right, and the part where they are both right is the interesting part.</p>
 <h2 id="The-safety-argument-is-not-fake"><a href="#The-safety-argument-is-not-fake" class="headerlink" title="The safety argument is not fake"></a>The safety argument is not fake</h2><p>Anthropic’s stated logic, from co-founder Sam McCandlish’s post “Expanding our safeguards on AI research,” is coherent. A model that refuses bioweapon requests means little if the same model helps someone build a model that does not refuse. Compute multipliers — techniques that make training dramatically more efficient — spread quickly once discovered, and the company says it often cannot tell who is behind a request. It has also disclosed costlier commitments than a press release: delaying its next major pretraining run by at least six weeks, testing a waiting period before using new frontier models for capabilities research, and, since November, training public models to improve more slowly at LLM research itself.</p>
 <p>A company purely optimizing for monopoly does not usually delay its own training run. Whatever else this is, it is not only a moat play.</p>
@@ -306,7 +308,7 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   <h3 class="title">Categories</h3>
   <ul class="entry">
   
-    <li><a href="/categories/build/">Build</a><small>6</small></li>
+    <li><a href="/categories/build/">Build</a><small>5</small></li>
   
     <li><a href="/categories/think/">Think</a><small>8</small></li>
   
@@ -323,13 +325,13 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   
     <li><a href="/tags/AI/">AI</a><small>1</small></li>
   
-    <li><a href="/tags/ai/">ai</a><small>7</small></li>
+    <li><a href="/tags/ai/">ai</a><small>6</small></li>
   
     <li><a href="/tags/automation/">automation</a><small>2</small></li>
   
     <li><a href="/tags/esim/">esim</a><small>1</small></li>
   
-    <li><a href="/tags/experiments/">experiments</a><small>4</small></li>
+    <li><a href="/tags/experiments/">experiments</a><small>3</small></li>
   
     <li><a href="/tags/future/">future</a><small>6</small></li>
   
@@ -355,8 +357,6 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   
     <li><a href="/tags/tokyo/">tokyo</a><small>1</small></li>
   
-    <li><a href="/tags/tools/">tools</a><small>1</small></li>
-  
     <li><a href="/tags/translation/">translation</a><small>1</small></li>
   
     <li><a href="/tags/travel-tech/">travel-tech</a><small>2</small></li>
@@ -373,7 +373,7 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   <div class="widget widget-archives">
     <h3 class="title">Archives</h3>
     <div class="entry">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">12</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">11</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
     </div>
   </div>
 
