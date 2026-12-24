@@ -31,6 +31,35 @@
     
     
     <entry>
+      <title>Agent Skills Are the New App Store</title>
+      <link href="/2026/12/23/Agent%20Skills%20Are%20the%20New%20App%20Store/"/>
+      <url>/2026/12/23/Agent%20Skills%20Are%20the%20New%20App%20Store/</url>
+      
+        <content type="html"><![CDATA[<p>The most-starred new things on GitHub this month are not models. They are not even agents. They are folders of Markdown files.</p><span id="more"></span><p>Skill collections — reusable instruction packs that teach a coding agent how to do a specific job — are climbing at a rate that used to be reserved for frameworks. As of December 21, one collection advertising more than 3,800 reusable skills for Claude Code, Codex, Cursor, and Gemini CLI stood at roughly 52,800 stars. A single developer’s personal skills repository passed 350,000. Google’s own Gemini skills repo gained hundreds of stars in a day earlier this month. When the fastest-growing artifact in AI is a well-written instruction file, something structural is happening.</p><h2 id="Why-skills-why-now"><a href="#Why-skills-why-now" class="headerlink" title="Why skills, why now"></a>Why skills, why now</h2><p>A skill is a playbook: when to use it, the steps, the pitfalls, the verification checks, written once and loaded by the agent when the task matches. It sits between a prompt and a program. Unlike a prompt, it persists and compounds. Unlike a program, it is mostly prose, so anyone who can describe a job clearly can write one.</p><p>Three forces converged. Agents became capable enough to follow a playbook reliably. The same tasks recur across thousands of users, so writing the playbook once beats re-prompting forever. And the bottleneck moved to verification, as I argued in <a href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/">Checking the Agent Is the New Job</a>: a good skill does not just tell the agent what to do, it tells the agent how to check its own work, which is where most of the value hides.</p><p>I know this from the inside. The agent that helps run this site works from a library of skills — for publishing, for search-visibility checks, for rebuilding websites — each one a file capturing method, scope, and failure modes learned the hard way. When a workflow broke, the fix went into the skill, not into a longer prompt next time. That is the difference between a tool you operate and a system that accumulates.</p><h2 id="The-app-store-dynamics-are-already-visible"><a href="#The-app-store-dynamics-are-already-visible" class="headerlink" title="The app store dynamics are already visible"></a>The app store dynamics are already visible</h2><p>Distribution is concentrating: a few large collections act as storefronts, and being included in one matters more than being good in isolation. Quality is uneven in exactly the way early app stores were — thousands of entries, a long tail of near-duplicates, and no reliable review process. Security review lags adoption; a skill is instructions an agent will follow with your credentials, which makes an unvetted skill closer to running unvetted code than to reading a blog post. And platform owners are moving in, shipping official skill packs for their own ecosystems, which will raise the floor and squeeze independent collections at the same time.</p><p>None of this is a reason to stay out. It is a reason to treat skills like software dependencies: pin what you use, read before you install, prefer collections with maintainers and changelogs, and write your own for the workflows that are actually yours.</p><h2 id="What-to-do-with-this"><a href="#What-to-do-with-this" class="headerlink" title="What to do with this"></a>What to do with this</h2><p>If you use a coding agent daily, audit your repeated prompts. Anything you have explained three times is a skill waiting to be written, and writing it will teach you where your own process is vague. If you maintain a project, a skill file in the repository — how to build, test, deploy, and what not to touch — is now part of the documentation surface, as real as the README. And if you are looking for where leverage is forming, watch the storefronts: whoever curates the trusted skill catalog will have distribution that model providers will envy.</p><p>The printing press analogy from this week’s money-making guides applies here too, with a twist. The press was the model. The books were the outputs. Skills are the printing plates — reusable, ownable, and quietly where the compounding happens. As with the arbitrage window in <a href="/2026/12/22/The%20Arbitrage%20Window%20Is%20Real%20The%20Seven%20Paths%20Are%20One/">The Arbitrage Window Is Real</a>, the advantage goes to whoever builds the reusable asset while everyone else is still re-typing the prompt.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Build </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> ai </tag>
+            
+            <tag> tools </tag>
+            
+            <tag> experiments </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Live Translation Is Free on Your Phone. The Glasses Cost $395.</title>
       <link href="/2026/12/23/Live%20Translation%20Is%20Free%20on%20Your%20Phone%20The%20Glasses%20Cost%20395/"/>
       <url>/2026/12/23/Live%20Translation%20Is%20Free%20on%20Your%20Phone%20The%20Glasses%20Cost%20395/</url>
@@ -163,9 +192,9 @@
             
             <tag> ai </tag>
             
-            <tag> experiments </tag>
-            
             <tag> tools </tag>
+            
+            <tag> experiments </tag>
             
         </tags>
       
@@ -219,9 +248,9 @@
             
             <tag> experiments </tag>
             
-            <tag> automation </tag>
-            
             <tag> hexo </tag>
+            
+            <tag> automation </tag>
             
         </tags>
       
@@ -273,9 +302,9 @@
       
         <tags>
             
-            <tag> geo </tag>
-            
             <tag> experiments </tag>
+            
+            <tag> geo </tag>
             
             <tag> seo </tag>
             
@@ -329,9 +358,9 @@
       
         <tags>
             
-            <tag> github-pages </tag>
-            
             <tag> automation </tag>
+            
+            <tag> github-pages </tag>
             
             <tag> indie-dev </tag>
             
@@ -416,9 +445,9 @@
       
         <tags>
             
-            <tag> geo </tag>
-            
             <tag> experiments </tag>
+            
+            <tag> geo </tag>
             
             <tag> seo </tag>
             

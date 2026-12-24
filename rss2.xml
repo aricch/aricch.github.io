@@ -6,7 +6,7 @@
     <description>Building and traveling in the AI era</description>
     <language>en</language>
     <copyright>All rights reserved 2026, top tier human</copyright>
-    <lastBuildDate>Thu, 24 Dec 2026 01:50:19 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 02:18:47 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://tripdev.com/rss2.xml" rel="self" type="application/rss+xml"/>
     <item>
@@ -18,6 +18,17 @@
       <category domain="https://tripdev.com/tags/ai/">ai</category>
       <category domain="https://tripdev.com/tags/philosophy/">philosophy</category>
       <pubDate>Wed, 23 Dec 2026 17:10:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Agent Skills Are the New App Store</title>
+      <link>https://tripdev.com/2026/12/23/Agent%20Skills%20Are%20the%20New%20App%20Store/</link>
+      <description>The fastest-growing repositories on GitHub are not models or agents. They are skill packs: reusable instruction files that teach agents how to do specific jobs. That is an app store forming in public.</description>
+      <author>top tier human</author>
+      <category domain="https://tripdev.com/categories/build/">Build</category>
+      <category domain="https://tripdev.com/tags/ai/">ai</category>
+      <category domain="https://tripdev.com/tags/tools/">tools</category>
+      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
+      <pubDate>Wed, 23 Dec 2026 17:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Live Translation Is Free on Your Phone. The Glasses Cost $395.</title>
@@ -69,8 +80,8 @@
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
       <category domain="https://tripdev.com/tags/ai/">ai</category>
-      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
       <category domain="https://tripdev.com/tags/tools/">tools</category>
+      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
       <pubDate>Tue, 22 Dec 2026 17:00:00 GMT</pubDate>
     </item>
     <item>
@@ -90,8 +101,8 @@
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
       <category domain="https://tripdev.com/tags/experiments/">experiments</category>
-      <category domain="https://tripdev.com/tags/automation/">automation</category>
       <category domain="https://tripdev.com/tags/hexo/">hexo</category>
+      <category domain="https://tripdev.com/tags/automation/">automation</category>
       <pubDate>Mon, 21 Dec 2026 17:00:00 GMT</pubDate>
     </item>
     <item>
@@ -110,8 +121,8 @@
       <description>A first baseline test for TripDev: Google's AI Overview cited this small site before it ranked, then organic results swung to number one within minutes. The lesson is volatility, not victory.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
-      <category domain="https://tripdev.com/tags/geo/">geo</category>
       <category domain="https://tripdev.com/tags/experiments/">experiments</category>
+      <category domain="https://tripdev.com/tags/geo/">geo</category>
       <category domain="https://tripdev.com/tags/seo/">seo</category>
       <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
     </item>
@@ -131,8 +142,8 @@
       <description>How I turned an old Hexo blog on GitHub Pages into TripDev — a personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
-      <category domain="https://tripdev.com/tags/github-pages/">github-pages</category>
       <category domain="https://tripdev.com/tags/automation/">automation</category>
+      <category domain="https://tripdev.com/tags/github-pages/">github-pages</category>
       <category domain="https://tripdev.com/tags/indie-dev/">indie-dev</category>
       <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
     </item>
@@ -164,8 +175,8 @@
       <description>Generative Engine Optimization explained: how AI search engines choose sources to cite, and what small websites can do to be selected, quoted, and trusted.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
-      <category domain="https://tripdev.com/tags/geo/">geo</category>
       <category domain="https://tripdev.com/tags/experiments/">experiments</category>
+      <category domain="https://tripdev.com/tags/geo/">geo</category>
       <category domain="https://tripdev.com/tags/seo/">seo</category>
       <pubDate>Fri, 31 Oct 2025 10:50:49 GMT</pubDate>
     </item>
