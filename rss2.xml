@@ -6,9 +6,19 @@
     <description>Building and traveling in the AI era</description>
     <language>en</language>
     <copyright>All rights reserved 2026, top tier human</copyright>
-    <lastBuildDate>Thu, 24 Dec 2026 01:49:54 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 01:50:19 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://tripdev.com/rss2.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Checking the Agent Is the New Job</title>
+      <link>https://tripdev.com/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/</link>
+      <description>Agent tools are multiplying, but the scarce skill is not prompting or delegating. It is verification: knowing what to check, how deeply, and what a good result looks like before the agent starts.</description>
+      <author>top tier human</author>
+      <category domain="https://tripdev.com/categories/think/">Think</category>
+      <category domain="https://tripdev.com/tags/ai/">ai</category>
+      <category domain="https://tripdev.com/tags/philosophy/">philosophy</category>
+      <pubDate>Wed, 23 Dec 2026 17:10:00 GMT</pubDate>
+    </item>
     <item>
       <title>Live Translation Is Free on Your Phone. The Glasses Cost $395.</title>
       <link>https://tripdev.com/2026/12/23/Live%20Translation%20Is%20Free%20on%20Your%20Phone%20The%20Glasses%20Cost%20395/</link>
@@ -48,8 +58,8 @@
       <description>AI money-making guides list seven paths to a first thousand dollars. Strip the packaging and there is one path: sell deployment to businesses that have not started. The window is real; the income tables are advertising.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/think/">Think</category>
-      <category domain="https://tripdev.com/tags/future/">future</category>
       <category domain="https://tripdev.com/tags/ai/">ai</category>
+      <category domain="https://tripdev.com/tags/future/">future</category>
       <pubDate>Tue, 22 Dec 2026 17:10:00 GMT</pubDate>
     </item>
     <item>
@@ -58,8 +68,8 @@
       <description>Cloud labs are adding restrictions while local inference tools climb GitHub Trending. Without pretending to benchmark anything, here is how to decide whether a local model belongs in your stack.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
-      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
       <category domain="https://tripdev.com/tags/ai/">ai</category>
+      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
       <category domain="https://tripdev.com/tags/tools/">tools</category>
       <pubDate>Tue, 22 Dec 2026 17:00:00 GMT</pubDate>
     </item>
@@ -69,8 +79,8 @@
       <description>Most AI predictions for 2027 are guesses. A few are not: capability is compounding faster than understanding, deployment lags further behind, and agents are starting to make choices. Those are already observable.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/think/">Think</category>
-      <category domain="https://tripdev.com/tags/future/">future</category>
       <category domain="https://tripdev.com/tags/ai/">ai</category>
+      <category domain="https://tripdev.com/tags/future/">future</category>
       <pubDate>Mon, 21 Dec 2026 17:10:00 GMT</pubDate>
     </item>
     <item>
@@ -80,8 +90,8 @@
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
       <category domain="https://tripdev.com/tags/experiments/">experiments</category>
-      <category domain="https://tripdev.com/tags/hexo/">hexo</category>
       <category domain="https://tripdev.com/tags/automation/">automation</category>
+      <category domain="https://tripdev.com/tags/hexo/">hexo</category>
       <pubDate>Mon, 21 Dec 2026 17:00:00 GMT</pubDate>
     </item>
     <item>
@@ -90,8 +100,8 @@
       <description>Anthropic will block its next Opus model from helping anyone with LLM pretraining research, while its internal models stay unrestricted. The safety argument is real. So is the asymmetry.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/think/">Think</category>
-      <category domain="https://tripdev.com/tags/future/">future</category>
       <category domain="https://tripdev.com/tags/ai/">ai</category>
+      <category domain="https://tripdev.com/tags/future/">future</category>
       <pubDate>Mon, 21 Dec 2026 02:45:00 GMT</pubDate>
     </item>
     <item>
@@ -121,8 +131,8 @@
       <description>How I turned an old Hexo blog on GitHub Pages into TripDev — a personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
-      <category domain="https://tripdev.com/tags/automation/">automation</category>
       <category domain="https://tripdev.com/tags/github-pages/">github-pages</category>
+      <category domain="https://tripdev.com/tags/automation/">automation</category>
       <category domain="https://tripdev.com/tags/indie-dev/">indie-dev</category>
       <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
     </item>
@@ -132,9 +142,9 @@
       <description>AI answers may take the clicks, but they increase the value of a personal website as a stable, citable, first-hand record of what one person built, tested, and thinks.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/think/">Think</category>
+      <category domain="https://tripdev.com/tags/ai/">ai</category>
       <category domain="https://tripdev.com/tags/future/">future</category>
       <category domain="https://tripdev.com/tags/longform/">longform</category>
-      <category domain="https://tripdev.com/tags/ai/">ai</category>
       <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
@@ -143,9 +153,9 @@
       <description>A critical analysis of the simulation hypothesis, asking whether gravity could be evidence that our universe is an artifact — and what would change that conclusion.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/think/">Think</category>
-      <category domain="https://tripdev.com/tags/science/">science</category>
       <category domain="https://tripdev.com/tags/future/">future</category>
       <category domain="https://tripdev.com/tags/longform/">longform</category>
+      <category domain="https://tripdev.com/tags/science/">science</category>
       <pubDate>Tue, 04 Nov 2025 13:31:55 GMT</pubDate>
     </item>
     <item>
@@ -165,9 +175,9 @@
       <description>AI is neither simply a tool nor a mind like ours. This essay reframes it as an alien in the mirror — a system that reflects human cognition back at us, distorted.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/think/">Think</category>
+      <category domain="https://tripdev.com/tags/ai/">ai</category>
       <category domain="https://tripdev.com/tags/future/">future</category>
       <category domain="https://tripdev.com/tags/longform/">longform</category>
-      <category domain="https://tripdev.com/tags/ai/">ai</category>
       <pubDate>Thu, 30 Oct 2025 00:00:00 GMT</pubDate>
     </item>
     <item>

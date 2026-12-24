@@ -4,6 +4,33 @@
   
     
     <entry>
+      <title>Checking the Agent Is the New Job</title>
+      <link href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/"/>
+      <url>/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/</url>
+      
+        <content type="html"><![CDATA[<p>Look at what builders are shipping right now. Product Hunt’s daily charts fill with agent scaffolding: audit databases for agent compliance, simulated inboxes to test agents before they touch real ones, dashboards to supervise coding agents. GitHub’s fastest-growing repositories are constraint systems that make agents behave like cautious senior engineers. The market has quietly moved on from “look what the agent can do” to “how do we know it did it right.”</p><span id="more"></span><p>That shift matches what workers report. In a recent EY survey of 21,500 employees, a majority — 58% — said checking an agent’s work would take more effort than doing the task themselves. Whether or not that exact number survives scrutiny, the direction is familiar to anyone who has reviewed a fluent, confident, subtly wrong draft at midnight.</p><h2 id="Verification-is-a-skill-not-a-step"><a href="#Verification-is-a-skill-not-a-step" class="headerlink" title="Verification is a skill, not a step"></a>Verification is a skill, not a step</h2><p>We tend to treat checking as the cheap tail of delegation: the agent does the work, you glance at it, done. That model breaks for a simple reason. Generating plausible output is now nearly free; distinguishing correct output from plausible output is not. The cost did not disappear — it moved, from production to verification, and it landed on the person least able to scale: you.</p><p>Real verification has structure. It means knowing, before the agent starts, what a good result looks like; which parts can be checked mechanically (tests pass, links resolve, numbers reconcile) and which require judgment (is this true to my experience, is this the right thing to publish); and where the agent is most likely to be wrong, which is usually where it sounds most certain. That is a learnable skill, but it is not the skill the last three years of AI advice taught. Prompting was about getting output. Verification is about deserving to trust it.</p><h2 id="What-running-this-site-taught-me"><a href="#What-running-this-site-taught-me" class="headerlink" title="What running this site taught me"></a>What running this site taught me</h2><p>TripDev publishes two posts a day with heavy agent help, and the system that makes it work is mostly verification design. Nothing publishes without my approval. Practical posts require first-hand material, because invented experience is the failure mode no checker can catch after the fact. Deployment is verified against the live site, not assumed from a successful push — a lesson reinforced when an approval card expired and a morning post silently waited until afternoon. Search rankings are logged on a regular cadence with honest gaps, because an unverified day recorded as zero would corrupt the whole experiment, as I noted in <a href="/2026/12/20/GEO%20in%20Practice%20Can%20AI%20Search%20Cite%20a%20Small%20Website/">GEO in Practice</a>.</p><p>None of that is prompting skill. It is a set of decisions about where human attention buys the most safety. I called the approval gate “the product” in <a href="/2026/12/20/The%20Agent%20in%20the%20Mirror%20Personal%20AI%20and%20Human%20Agency/">The Agent in the Mirror</a>. The market is now building that gate as literal products, which suggests the insight generalizes: as agents take over execution, the human job concentrates into specification and verification — saying exactly what counts as done, then checking that it is.</p><h2 id="The-counterargument-and-its-limit"><a href="#The-counterargument-and-its-limit" class="headerlink" title="The counterargument, and its limit"></a>The counterargument, and its limit</h2><p>The obvious objection is that verification will also be automated: agents checking agents, formal methods proving code correct, audit trails by default. Some of that is arriving, and it will genuinely help — mechanical checks should be mechanical. But it pushes the problem up a level rather than dissolving it. Someone still specifies what the checker checks. Someone decides which failures matter. The judgment does not vanish; it concentrates into fewer, higher-leverage decisions, which is precisely why it gets more valuable and more tiring at the same time.</p><p>There is a career implication hiding here. The people who thrive with agents will not be the fastest prompters or the most aggressive delegators. They will be the ones with the clearest internal standard of good — taste, in the older word — and the discipline to check against it when checking is boring. That standard cannot be downloaded. It is built the slow way, by doing the work yourself often enough to know what right looks like, then refusing to let fluency talk you out of it.</p><p>The agent era did not eliminate the job. It moved the job to the end of the pipeline, where the signature goes.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Think </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> ai </tag>
+            
+            <tag> philosophy </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Live Translation Is Free on Your Phone. The Glasses Cost $395.</title>
       <link href="/2026/12/23/Live%20Translation%20Is%20Free%20on%20Your%20Phone%20The%20Glasses%20Cost%20395/"/>
       <url>/2026/12/23/Live%20Translation%20Is%20Free%20on%20Your%20Phone%20The%20Glasses%20Cost%20395/</url>
@@ -107,9 +134,9 @@
       
         <tags>
             
-            <tag> future </tag>
-            
             <tag> ai </tag>
+            
+            <tag> future </tag>
             
         </tags>
       
@@ -134,9 +161,9 @@
       
         <tags>
             
-            <tag> experiments </tag>
-            
             <tag> ai </tag>
+            
+            <tag> experiments </tag>
             
             <tag> tools </tag>
             
@@ -163,9 +190,9 @@
       
         <tags>
             
-            <tag> future </tag>
-            
             <tag> ai </tag>
+            
+            <tag> future </tag>
             
         </tags>
       
@@ -192,9 +219,9 @@
             
             <tag> experiments </tag>
             
-            <tag> hexo </tag>
-            
             <tag> automation </tag>
+            
+            <tag> hexo </tag>
             
         </tags>
       
@@ -219,9 +246,9 @@
       
         <tags>
             
-            <tag> future </tag>
-            
             <tag> ai </tag>
+            
+            <tag> future </tag>
             
         </tags>
       
@@ -302,9 +329,9 @@
       
         <tags>
             
-            <tag> automation </tag>
-            
             <tag> github-pages </tag>
+            
+            <tag> automation </tag>
             
             <tag> indie-dev </tag>
             
@@ -331,11 +358,11 @@
       
         <tags>
             
+            <tag> ai </tag>
+            
             <tag> future </tag>
             
             <tag> longform </tag>
-            
-            <tag> ai </tag>
             
         </tags>
       
@@ -360,11 +387,11 @@
       
         <tags>
             
-            <tag> science </tag>
-            
             <tag> future </tag>
             
             <tag> longform </tag>
+            
+            <tag> science </tag>
             
         </tags>
       
@@ -418,11 +445,11 @@
       
         <tags>
             
+            <tag> ai </tag>
+            
             <tag> future </tag>
             
             <tag> longform </tag>
-            
-            <tag> ai </tag>
             
         </tags>
       
