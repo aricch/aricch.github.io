@@ -6,9 +6,20 @@
     <description>Building and traveling in the AI era</description>
     <language>en</language>
     <copyright>All rights reserved 2026, top tier human</copyright>
-    <lastBuildDate>Fri, 25 Dec 2026 01:22:23 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 14:11:22 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://tripdev.com/rss2.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Three Doors Into China, and Americans Hold the Wrong Key</title>
+      <link>https://tripdev.com/2026/12/25/Three%20Doors%20Into%20China%20and%20Americans%20Hold%20the%20Wrong%20Key/</link>
+      <description>China now runs three overlapping visa-free routes — 49 countries for 30 days to 2028, 57 for 240-hour transit, 81 for Hainan only. The United States is on two lists and not the one that matters most.</description>
+      <author>top tier human</author>
+      <category domain="https://tripdev.com/categories/travel/">Travel</category>
+      <category domain="https://tripdev.com/tags/china/">china</category>
+      <category domain="https://tripdev.com/tags/visa/">visa</category>
+      <category domain="https://tripdev.com/tags/travel-policy/">travel-policy</category>
+      <pubDate>Fri, 25 Dec 2026 06:15:00 GMT</pubDate>
+    </item>
     <item>
       <title>Prototyping Is the New Moat</title>
       <link>https://tripdev.com/2026/12/24/Prototyping%20Is%20the%20New%20Moat/</link>
@@ -48,8 +59,8 @@
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
       <category domain="https://tripdev.com/tags/ai/">ai</category>
-      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
       <category domain="https://tripdev.com/tags/tools/">tools</category>
+      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
       <pubDate>Wed, 23 Dec 2026 17:00:00 GMT</pubDate>
     </item>
     <item>
@@ -102,8 +113,8 @@
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
       <category domain="https://tripdev.com/tags/ai/">ai</category>
-      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
       <category domain="https://tripdev.com/tags/tools/">tools</category>
+      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
       <pubDate>Tue, 22 Dec 2026 17:00:00 GMT</pubDate>
     </item>
     <item>
@@ -122,9 +133,9 @@
       <description>I replaced manual file copying with push-to-publish for this Hexo site. The setup is simple; the pitfalls are in what your old pipeline was silently preserving.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
+      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
       <category domain="https://tripdev.com/tags/hexo/">hexo</category>
       <category domain="https://tripdev.com/tags/automation/">automation</category>
-      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
       <pubDate>Mon, 21 Dec 2026 17:00:00 GMT</pubDate>
     </item>
     <item>
