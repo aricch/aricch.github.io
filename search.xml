@@ -33,6 +33,35 @@
     
     
     <entry>
+      <title>Video Is Just a Web Page Now: Rendering an MP4 from HTML with an Agent</title>
+      <link href="/2026/12/24/Video%20Is%20Just%20a%20Web%20Page%20Now%20Rendering%20an%20MP4%20from%20HTML%20with%20an%20Agent/"/>
+      <url>/2026/12/24/Video%20Is%20Just%20a%20Web%20Page%20Now%20Rendering%20an%20MP4%20from%20HTML%20with%20an%20Agent/</url>
+      
+        <content type="html"><![CDATA[<p>I rendered a 10-second, 1920×1080 MP4 from one HTML file, twice, and the two files were byte-identical. That is the promise of HyperFrames, HeyGen’s open-source framework for making video with code and AI agents: write HTML&#x2F;CSS&#x2F;JS, render MP4, deterministically. The render itself took under 30 seconds. Getting to the render took considerably longer, and that gap is the real story of agent tooling right now.</p><span id="more"></span><h2 id="What-I-did"><a href="#What-I-did" class="headerlink" title="What I did"></a>What I did</h2><p>HyperFrames had about 111,000 GitHub stars as of December 22, 2026, and version 0.10.63 was published the same day I tested it. Setup was genuinely fast: <code>npx hyperframes init</code> scaffolded a project in about two seconds, including agent skill files and starter prompts aimed at Claude Code or Cursor. The composition is a single <code>index.html</code>: a root div with <code>data-duration=&quot;10&quot;</code>, clips with start times and track indexes, and a GSAP timeline registered on <code>window.__timelines</code>. I changed the palette to TripDev’s pale-teal and navy, set the title, added a fade-and-rise entrance and a slow scale, and ran the render.</p><p>The output: a 128.3 KB MP4, 10.0 seconds, 30fps, rendered in 28.5 seconds on a small Linux VM with software GPU. The second render took 24.5 seconds and produced an identical MD5 hash. Determinism is not a marketing word here — same input, same bytes. For anyone generating video in a pipeline, that matters more than speed: you can diff, cache, and regression-test video the way you test code. It is the same property I argued for in <a href="/2026/12/24/Prototyping%20Is%20the%20New%20Moat/">Prototyping Is the New Moat</a>: when generation is cheap and repeatable, selection and verification become the job.</p><h2 id="What-actually-cost-time"><a href="#What-actually-cost-time" class="headerlink" title="What actually cost time"></a>What actually cost time</h2><p>Three failures before the first frame. First, the renderer refused to start because the temp directory had only 0.5 GB free — renders produce large intermediate files, and it checks before wasting your time, which is good design with a confusing first impression. Second, it could not find Chrome, and its managed-browser download refused to run because my home directory permissions were group-writable; the tool will not install or execute code from a directory another account could modify. That is a defensible security stance, but the error sends you to a command that fails for the same reason. Third, pointing it at the machine’s existing Chromium failed because that browser requires a platform policy to start headless. The fix was downloading a stock Chrome and setting <code>HYPERFRAMES_BROWSER_PATH</code> — an environment variable I found through search, not from the error message.</p><p>None of this is damning. It is the normal texture of a young, fast-moving tool: the core loop is polished, the environment edges are sharp. But it is worth stating plainly because agent demos never show this part. An agent writing the HTML is the easy 10 percent. The other 90 percent is browsers, permissions, temp space, GPU fallbacks — the deployment lag from <a href="/2026/12/21/What%20Is%20Already%20True%20About%20AI%20in%202027/">What Is Already True About AI in 2027</a>, in miniature, on one machine.</p><h2 id="Honest-limits-of-this-test"><a href="#Honest-limits-of-this-test" class="headerlink" title="Honest limits of this test"></a>Honest limits of this test</h2><p>My composition was trivial: one title, two tweens, no audio, no images, no video clips. The renderer itself warned that it fell back to screenshot capture because BeginFrame did not run without chrome-headless-shell, and that heavy compositions can stall on software GL. A real production piece — multiple tracks, media, captions, audio mixing — would stress exactly the parts I did not. I also did not test the Studio app (not open source), the component registry, or the share flow. And determinism held across two renders on the same machine and browser build; the project pins its Chrome version precisely because pixel output drifts across versions, so cross-machine identity is a weaker claim.</p><h2 id="Verdict"><a href="#Verdict" class="headerlink" title="Verdict"></a>Verdict</h2><p>For agent-generated motion graphics, explainers, and social clips, HTML-as-video is the right abstraction: agents already write HTML well, the format is diffable, and deterministic rendering makes it pipeline-safe. Budget your first session for environment setup, not creativity — set the browser path explicitly, give the renderer real temp space, and pin versions. After that, the loop from prompt to MP4 is as fast as advertised. The video is just a web page now. The work is everything around the page.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Build </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> ai </tag>
+            
+            <tag> video </tag>
+            
+            <tag> agents </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Checking the Agent Is the New Job</title>
       <link href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/"/>
       <url>/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/</url>
@@ -78,9 +107,9 @@
             
             <tag> ai </tag>
             
-            <tag> tools </tag>
-            
             <tag> experiments </tag>
+            
+            <tag> tools </tag>
             
         </tags>
       
@@ -221,9 +250,9 @@
             
             <tag> ai </tag>
             
-            <tag> tools </tag>
-            
             <tag> experiments </tag>
+            
+            <tag> tools </tag>
             
         </tags>
       
@@ -275,11 +304,11 @@
       
         <tags>
             
-            <tag> experiments </tag>
-            
             <tag> hexo </tag>
             
             <tag> automation </tag>
+            
+            <tag> experiments </tag>
             
         </tags>
       
