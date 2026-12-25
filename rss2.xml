@@ -6,9 +6,20 @@
     <description>Building and traveling in the AI era</description>
     <language>en</language>
     <copyright>All rights reserved 2026, top tier human</copyright>
-    <lastBuildDate>Thu, 24 Dec 2026 05:39:30 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 01:22:00 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://tripdev.com/rss2.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Prototyping Is the New Moat</title>
+      <link>https://tripdev.com/2026/12/24/Prototyping%20Is%20the%20New%20Moat/</link>
+      <description>OpenAI built two playable games in two weeks with its GPT-Ada model. The certain part is not that games got easy — it is that testing an idea got cheap, and choosing which idea deserves to exist became the scarce skill.</description>
+      <author>top tier human</author>
+      <category domain="https://tripdev.com/categories/think/">Think</category>
+      <category domain="https://tripdev.com/tags/ai/">ai</category>
+      <category domain="https://tripdev.com/tags/game-development/">game-development</category>
+      <category domain="https://tripdev.com/tags/prototyping/">prototyping</category>
+      <pubDate>Thu, 24 Dec 2026 17:10:00 GMT</pubDate>
+    </item>
     <item>
       <title>Checking the Agent Is the New Job</title>
       <link>https://tripdev.com/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/</link>
