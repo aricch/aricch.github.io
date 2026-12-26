@@ -1,0 +1,545 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <title>Schengen 90/180 Calculator: Days Used, Days Left, Earliest Entry | TripDev</title>
+  <meta name="author" content="top tier human">
+  
+  <meta name="description" content="Free Schengen 90/180 day calculator. Enter past trips to see days used in the rolling 180-day window, days remaining, and the earliest date you can enter for a planned stay. Entry and exit days both count.">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <meta property="og:title" content="Schengen 90/180 Calculator: Days Used, Days Left, Earliest Entry"/>
+  <meta property="og:site_name" content="TripDev"/>
+
+  
+    <meta property="og:image" content=""/>
+  
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/tripdev-logo.svg">
+  <meta name="theme-color" content="#eef6f5">
+  
+    <link rel="alternate" href="/atom.xml" title="TripDev" type="application/atom+xml"><link rel="alternate" href="/rss2.xml" title="TripDev" type="application/rss+xml">
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+
+<meta name="generator" content="Hexo 8.1.0">
+<style>
+.tripdev-ad-rail{display:none}
+@media (min-width:1520px){
+  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
+}
+@media (min-width:1760px){
+  .tripdev-ad-rail{width:160px}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
+}
+.tripdev-ad-rail ins{display:block;width:100%;height:600px}
+.tripdev-ad-bottom{margin:24px 0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>  <link rel="canonical" href="https://tripdev.com/schengen-calculator/">
+
+<style>
+:root{
+  --td-navy:#102a43;
+  --td-navy-2:#163a5c;
+  --td-teal:#0d9488;
+  --td-teal-dark:#0b7285;
+  --td-amber:#f59e0b;
+  --td-ink:#243b53;
+  --td-body:#334e68;
+  --td-muted:#627d98;
+  --td-border:#dbe4ea;
+  --td-card-shadow:0 10px 30px rgba(16,42,67,.08);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 420px at 15% -80px, rgba(13,148,136,.14), rgba(13,148,136,0) 60%),
+    radial-gradient(900px 420px at 85% -80px, rgba(16,42,67,.12), rgba(16,42,67,0) 60%),
+    linear-gradient(180deg,#e9eff3 0,#f3f5f7 460px);
+  color:var(--td-body);
+  font-size:15px;
+}
+::selection{background:rgba(13,148,136,.28)}
+a{color:var(--td-teal-dark)}
+a:hover{color:var(--td-teal);text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid rgba(245,158,11,.65);outline-offset:2px}
+
+/* ---- Brand header bar ---- */
+#header{
+  position:sticky;top:14px;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  box-sizing:border-box;
+  margin:22px auto 34px;padding:16px 22px;
+  background:linear-gradient(120deg,#ffffff 0%,#eef6f5 60%,#e7f0f4 130%);
+  border:1px solid #cfdee6;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(16,42,67,.13);
+  text-shadow:none;
+}
+#header .alignleft{float:none;display:flex;align-items:center;gap:14px;min-width:0}
+.tripdev-logo{flex:0 0 auto;line-height:0;border-radius:13px}
+.tripdev-logo img{width:52px;height:52px;border-radius:13px;box-shadow:0 6px 16px rgba(16,42,67,.25)}
+#header h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+#header h1 a{color:var(--td-navy)}
+#header h1 a:hover{color:var(--td-teal-dark);text-decoration:none}
+#header h2{margin-top:5px;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.02em}
+#header h2 a{color:#0f766e}
+#header h2 a:hover{color:var(--td-navy);text-decoration:none}
+#header #main-nav{float:none;font-family:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1}
+#header #main-nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+#header #main-nav li{float:none;margin:0}
+#header #main-nav a{
+  display:inline-block;padding:9px 14px;border-radius:999px;
+  color:#33566e;font-size:14.5px;font-weight:700;letter-spacing:.01em;
+  transition:background .15s ease,color .15s ease;
+}
+#header #main-nav a:hover{background:#e0eeeb;color:var(--td-navy);text-decoration:none}
+#header #main-nav a.tripdev-nav-active{background:var(--td-teal);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.35)}
+#header #main-nav a.tripdev-nav-active:hover{background:#0f766e;color:#fff}
+
+/* ---- Cards, articles, sidebar ---- */
+article,#sidebar .widget{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);
+}
+article header .title{font-weight:750;letter-spacing:-.01em}
+article header .title a{color:var(--td-navy)}
+article header .title a:hover{color:var(--td-teal-dark)}
+article header time{color:var(--td-teal);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.82em}
+article .entry{font-size:15.5px;line-height:1.75;color:var(--td-body)}
+article .entry h1,article .entry h2{color:var(--td-navy);font-weight:750;border-bottom:2px solid rgba(13,148,136,.25)}
+article .entry h3,article .entry h4{color:var(--td-navy);font-weight:700}
+article .entry blockquote{
+  border:none;border-left:4px solid var(--td-amber);background:#fffaf0;
+  padding:14px 22px;text-align:left;border-radius:0 12px 12px 0;
+}
+article footer{border-top:1px solid var(--td-border)}
+article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
+#sidebar .widget .title{
+  color:var(--td-navy);font-weight:750;font-size:1.02em;
+  border-bottom:1px solid var(--td-border);position:relative;padding-left:34px;
+}
+#sidebar .widget .title:before{
+  content:"";position:absolute;left:20px;top:50%;transform:translateY(-50%);
+  width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--td-teal),var(--td-amber));
+}
+#sidebar .widget .entry{font-size:.95em}
+#sidebar .search input{
+  border:1px solid var(--td-border);border-radius:12px;padding:12px 15px;
+  box-shadow:var(--td-card-shadow);color:var(--td-ink);
+}
+#sidebar .search input:focus{border-color:var(--td-teal);outline:none;box-shadow:0 0 0 3px rgba(13,148,136,.22)}
+#pagination a{border-radius:10px;background:#fff;border:1px solid var(--td-border);color:var(--td-navy);font-weight:700;box-shadow:var(--td-card-shadow)}
+#pagination a:hover{background:var(--td-navy);color:#fff}
+
+/* ---- Comments card (match article cards) ---- */
+#comment{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);padding:22px 26px;margin-bottom:34px;
+}
+#comment .title{color:var(--td-navy);font-weight:750;font-size:1.25em;margin-bottom:12px}
+
+/* ---- Footer ---- */
+#footer{
+  box-sizing:border-box;margin:8px auto 44px;padding:20px 24px;
+  background:linear-gradient(120deg,#eef6f5,#e7f0f4);
+  border:1px solid #cfdee6;
+  border-radius:16px;color:#486581;text-align:center;text-shadow:none;
+  box-shadow:0 10px 26px rgba(16,42,67,.10);
+}
+#footer a{color:var(--td-navy);font-weight:700}
+.tripdev-footer-main{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px;text-align:left;padding:6px 6px 18px}
+.tripdev-footer-brandline{display:flex;align-items:center;gap:10px;color:var(--td-navy);font-size:1.2em;font-weight:800}
+.tripdev-footer-brandline img{width:34px;height:34px;border-radius:9px}
+.tripdev-footer-tagline{margin-top:2px;color:var(--td-teal-dark);font-weight:650}
+.tripdev-footer-desc{margin:10px 0 0;color:var(--td-muted);line-height:1.6;max-width:42ch}
+.tripdev-footer-col h4{margin:2px 0 12px;font-size:.82em;letter-spacing:.12em;text-transform:uppercase;color:var(--td-muted)}
+.tripdev-footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.tripdev-footer-col a{color:var(--td-body);font-weight:600;text-decoration:none}
+.tripdev-footer-col a:hover{color:var(--td-teal);text-decoration:underline}
+.tripdev-footer-bottom{border-top:1px solid var(--td-border);padding:16px 6px 2px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;color:var(--td-muted);font-size:.92em;text-align:left}
+.tripdev-footer-bottom a{color:var(--td-teal-dark);font-weight:650;text-decoration:none}
+.tripdev-footer-bottom a:hover{text-decoration:underline}
+@media screen and (max-width:760px){
+  .tripdev-footer-main{grid-template-columns:1fr;gap:20px}
+  .tripdev-footer-bottom{flex-direction:column;gap:4px}
+}
+/* ---- Small screens ---- */
+@media screen and (max-width:760px){
+  #header{flex-direction:column;align-items:flex-start;gap:14px;padding:16px 18px;top:8px;border-radius:16px}
+  #header h1{font-size:29px}
+  .tripdev-logo img{width:44px;height:44px}
+  #header #main-nav a{padding:8px 11px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #header #main-nav a{transition:none}
+}
+</style>
+</head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft"><a class="tripdev-logo" href="/" aria-label="TripDev home"><img src="/images/tripdev-logo.svg" alt="TripDev logo" width="52" height="52"></a>
+  <h1><a href="/">TripDev</a></h1>
+  <h2><a href="/">Building and traveling in the AI era</a></h2>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/">Home</a></li>
+    
+      
+    
+      <li><a href="/build/">Build</a></li>
+    
+      <li><a href="/travel/">Travel</a></li>
+    
+      <li><a href="/think/">Think</a></li>
+    
+      <li><a href="/about/">About</a></li>
+    
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div id="content" class="inner">
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="page-" class="h-entry page" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">Schengen 90/180 Calculator: Days Used, Days Left, Earliest Entry</h1>
+  
+
+    </header>
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p>Visa-free visitors may stay in the Schengen area <strong>at most 90 days in any rolling 180-day period</strong>. It is not a fixed six-month block that resets: every day, officials look back 180 days and count your days of presence. <strong>Entry and exit days both count as full days.</strong> This calculator does that rolling count for you, entirely in your browser — nothing you enter is sent anywhere.</p>
+<div id="schengen-calc" style="margin:1.5rem 0;padding:1.25rem 1.5rem;border:1px solid #cfe3e0;border-radius:12px;background:#f4faf9;">
+<p style="margin:0 0 .75rem;font-weight:700;color:#123a4d;">Your past and current trips</p>
+<div id="sc-trips"></div>
+<button type="button" id="sc-add" style="margin:.5rem 0 1rem;padding:.45rem .9rem;border:1px solid #0e7c86;border-radius:8px;background:#fff;color:#0e7c86;cursor:pointer;">+ Add a trip</button>
+<p style="margin:0 0 .5rem;"><label>Check date <input type="date" id="sc-check" style="padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label></p>
+<div id="sc-result" style="margin:1rem 0;padding:1rem;border-radius:8px;background:#fff;border:1px solid #dcebe8;"></div>
+<p style="margin:1rem 0 .5rem;font-weight:700;color:#123a4d;">Planning a trip?</p>
+<p style="margin:0 0 .5rem;"><label>Planned entry <input type="date" id="sc-entry" style="padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="margin-left:1rem;">Stay length (days) <input type="number" id="sc-length" min="1" max="90" value="30" style="width:5rem;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label></p>
+<div id="sc-plan" style="margin:1rem 0 0;padding:1rem;border-radius:8px;background:#fff;border:1px solid #dcebe8;"></div>
+</div>
+
+<script>
+(function () {
+  var DAY = 86400000;
+  function parse(v) { if (!v) return null; var p = v.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(t) { return new Date(t).toISOString().slice(0, 10); }
+  function presenceSet(trips) {
+    var set = {};
+    trips.forEach(function (tr) {
+      if (tr[0] === null || tr[1] === null || tr[1] < tr[0]) return;
+      for (var t = tr[0]; t <= tr[1]; t += DAY) set[t] = true;
+    });
+    return set;
+  }
+  function usedInWindow(set, end) {
+    var n = 0;
+    for (var t = end - 179 * DAY; t <= end; t += DAY) if (set[t]) n++;
+    return n;
+  }
+  function maxWindowDuring(set, start, length) {
+    var worst = 0, worstDay = null;
+    for (var i = 0; i < length; i++) {
+      var day = start + i * DAY;
+      var merged = {};
+      for (var k in set) merged[k] = true;
+      for (var j = 0; j <= i; j++) merged[start + j * DAY] = true;
+      var used = usedInWindow(merged, day);
+      if (used > worst) { worst = used; worstDay = day; }
+    }
+    return { worst: worst, worstDay: worstDay };
+  }
+  function earliestEntry(set, from, length) {
+    for (var i = 0; i < 730; i++) {
+      var start = from + i * DAY;
+      if (maxWindowDuring(set, start, length).worst <= 90) return start;
+    }
+    return null;
+  }
+  window.__schengen = { parse: parse, fmt: fmt, presenceSet: presenceSet, usedInWindow: usedInWindow, maxWindowDuring: maxWindowDuring, earliestEntry: earliestEntry, DAY: DAY };
+
+  var tripsEl = document.getElementById('sc-trips');
+  if (!tripsEl) return;
+  function addRow(entry, exit) {
+    var row = document.createElement('p');
+    row.style.margin = '0 0 .5rem';
+    row.innerHTML = '<label>Entry <input type="date" class="sc-in" style="padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>' +
+      '<label style="margin-left:1rem;">Exit <input type="date" class="sc-out" style="padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>' +
+      '<button type="button" class="sc-del" style="margin-left:1rem;padding:.35rem .7rem;border:1px solid #c9c9c9;border-radius:8px;background:#fff;cursor:pointer;">Remove</button>';
+    if (entry) row.querySelector('.sc-in').value = entry;
+    if (exit) row.querySelector('.sc-out').value = exit;
+    row.querySelector('.sc-del').addEventListener('click', function () { row.remove(); update(); });
+    row.addEventListener('change', update);
+    tripsEl.appendChild(row);
+  }
+  function readTrips() {
+    var trips = [];
+    tripsEl.querySelectorAll('p').forEach(function (row) {
+      trips.push([parse(row.querySelector('.sc-in').value), parse(row.querySelector('.sc-out').value)]);
+    });
+    return trips;
+  }
+  function update() {
+    var set = presenceSet(readTrips());
+    var check = parse(document.getElementById('sc-check').value) || parse(fmt(Date.now()));
+    var used = usedInWindow(set, check);
+    var left = 90 - used;
+    var res = document.getElementById('sc-result');
+    if (used > 90) {
+      res.innerHTML = '<strong style="color:#b3261e;">Overstay:</strong> ' + used + ' days of presence in the 180 days ending ' + fmt(check) + ' — ' + (used - 90) + ' day(s) over the 90-day limit.';
+    } else {
+      res.innerHTML = 'In the 180 days ending <strong>' + fmt(check) + '</strong> you have used <strong>' + used + ' of 90 days</strong>. You have <strong>' + left + ' day(s) left</strong> on that date.';
+    }
+    var entry = parse(document.getElementById('sc-entry').value);
+    var length = Math.max(1, Math.min(90, +document.getElementById('sc-length').value || 1));
+    var plan = document.getElementById('sc-plan');
+    if (!entry) { plan.textContent = 'Pick a planned entry date to check a future stay.'; return; }
+    var r = maxWindowDuring(set, entry, length);
+    if (r.worst <= 90) {
+      plan.innerHTML = 'A <strong>' + length + '-day</strong> stay starting <strong>' + fmt(entry) + '</strong> (exit ' + fmt(entry + (length - 1) * DAY) + ') fits: the fullest 180-day window reaches ' + r.worst + ' of 90 days.';
+    } else {
+      var earliest = earliestEntry(set, entry, length);
+      plan.innerHTML = '<strong style="color:#b3261e;">Does not fit:</strong> that stay would reach ' + r.worst + ' days in a 180-day window (on ' + fmt(r.worstDay) + ').' +
+        (earliest ? ' The earliest entry date for a ' + length + '-day stay is <strong>' + fmt(earliest) + '</strong>.' : '');
+    }
+  }
+  document.getElementById('sc-add').addEventListener('click', function () { addRow(); });
+  document.getElementById('sc-check').value = fmt(Date.now());
+  document.getElementById('sc-check').addEventListener('change', update);
+  document.getElementById('sc-entry').addEventListener('change', update);
+  document.getElementById('sc-length').addEventListener('change', update);
+  addRow();
+  update();
+})();
+</script>
+
+<h2 id="How-the-90-180-rule-actually-works"><a href="#How-the-90-180-rule-actually-works" class="headerlink" title="How the 90&#x2F;180 rule actually works"></a>How the 90&#x2F;180 rule actually works</h2><ul>
+<li><strong>Rolling window.</strong> There is no fixed period and no reset date. For any day you are in the Schengen area, count your presence over that day plus the previous 179 days. The total must never exceed 90.</li>
+<li><strong>Both endpoints count.</strong> The day you enter and the day you leave each count as a full day of presence, even if you arrive at 23:55.</li>
+<li><strong>Leaving does not pause anything.</strong> Days outside Schengen simply stop adding to the count; old days drop out of the window one by one as they pass 180 days old. That is why the “earliest entry” above is often sooner than a naive “wait 90 days” guess.</li>
+<li><strong>One area, one count.</strong> The limit covers the Schengen area as a whole, not 90 days per country. Moving between member states does not restart anything.</li>
+<li><strong>Residence permits and long-stay visas are different.</strong> Days spent in a country under its residence permit or long-stay (type D) visa generally do not count toward the 90&#x2F;180 limit for other Schengen states, but the rules are country-specific — check before relying on this.</li>
+</ul>
+<h2 id="EES-the-count-is-becoming-automatic"><a href="#EES-the-count-is-becoming-automatic" class="headerlink" title="EES: the count is becoming automatic"></a>EES: the count is becoming automatic</h2><p>The EU’s Entry&#x2F;Exit System (EES) replaces passport stamps with digital entry and exit records for non-EU short-stay visitors, and it calculates remaining authorised stay from those records. As EES phases in, “the border guard didn’t stamp me” stops being a counting strategy: the system knows your entry and exit dates even if your passport shows nothing. Keep your own record anyway — if an exit scan is missed, your boarding passes and bookings are how you prove you left.</p>
+<p>ETIAS, the travel authorisation many visa-free visitors will also need, is separate from the 90&#x2F;180 count: it does not add days. Our <a href="/travel/">Travel column</a> tracks the fine print as these systems roll out.</p>
+<h2 id="Worked-example"><a href="#Worked-example" class="headerlink" title="Worked example"></a>Worked example</h2><p>Suppose you entered on 1 March and left on 29 May — that is 90 days exactly. You cannot re-enter the next day for even one night: the window ending 30 May still contains all 90 days. Days start freeing up on 28 August, when 1 March becomes 181 days old. From then, each passing day returns one day of allowance — which is why a second long stay needs either a long gap or a shorter first stay. Enter those dates above and watch the “earliest entry” date move as you change the stay length.</p>
+<h2 id="Limits-of-this-calculator"><a href="#Limits-of-this-calculator" class="headerlink" title="Limits of this calculator"></a>Limits of this calculator</h2><p>This page is a planning aid, not legal advice, and it only models the standard visa-free 90&#x2F;180 rule. It does not know about bilateral visa-waiver agreements some countries hold with individual member states, residence permits, or overstays already on your record. For an authoritative check, the European Commission publishes an official <a target="_blank" rel="noopener" href="https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/border-crossing/short-stay-calculator_en">short-stay calculator</a>, and border authorities make the final decision.</p>
+<p><em>Built as part of TripDev’s travel fine-print toolkit. One weekly email with hands-on tests and rules worth knowing: <a target="_blank" rel="noopener" href="https://buttondown.com/tripdev">subscribe here</a>.</em></p>
+
+      
+    </div>
+    <footer>
+      
+        
+        
+      
+      <div class="clearfix"></div>
+    </footer>
+  </div>
+</article>
+
+
+<section id="comment">
+  <h1 class="title">Comments</h1>
+
+  
+      <div id="fb-root"></div>
+<script>
+  (function(d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s); js.id = id;
+    js.src = "//connect.facebook.net/en_US/all.js#xfbml=1&appId=";
+    fjs.parentNode.insertBefore(js, fjs);
+  }(document, 'script', 'facebook-jssdk'));
+</script>
+
+<div class="fb-comments" data-href="https://tripdev.com/schengen-calculator/index.html" data-num-posts="5" data-width="840" data-colorscheme="light"></div>
+      
+  
+</section>
+<div class="tripdev-ad-bottom">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+  <div class="search">
+  <form action="//google.com/search" method="get" accept-charset="utf-8">
+    <input type="search" name="q" results="0" placeholder="Search">
+    <input type="hidden" name="as_sitesearch" value="tripdev.com">
+  </form>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Categories</h3>
+  <ul class="entry">
+  
+    <li><a href="/build/">Build</a><small>9</small></li>
+    <li><a href="/travel/">Travel</a><small>4</small></li>
+    <li><a href="/think/">Think</a><small>11</small></li>
+  
+    
+  
+    
+  
+  </ul>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Tags</h3>
+  <ul class="entry">
+  
+    <li><a href="/tags/3d/">3d</a><small>1</small></li>
+  
+    <li><a href="/tags/agents/">agents</a><small>2</small></li>
+  
+    <li><a href="/tags/ai/">ai</a><small>14</small></li>
+  
+    <li><a href="/tags/automation/">automation</a><small>2</small></li>
+  
+    <li><a href="/tags/china/">china</a><small>1</small></li>
+  
+    <li><a href="/tags/esim/">esim</a><small>1</small></li>
+  
+    <li><a href="/tags/experiments/">experiments</a><small>5</small></li>
+  
+    <li><a href="/tags/future/">future</a><small>6</small></li>
+  
+    <li><a href="/tags/game-development/">game-development</a><small>1</small></li>
+  
+    <li><a href="/tags/gemini/">gemini</a><small>1</small></li>
+  
+    <li><a href="/tags/geo/">geo</a><small>2</small></li>
+  
+    <li><a href="/tags/github-pages/">github-pages</a><small>1</small></li>
+  
+    <li><a href="/tags/hexo/">hexo</a><small>1</small></li>
+  
+    <li><a href="/tags/indie-dev/">indie-dev</a><small>1</small></li>
+  
+    <li><a href="/tags/longform/">longform</a><small>4</small></li>
+  
+    <li><a href="/tags/philosophy/">philosophy</a><small>2</small></li>
+  
+    <li><a href="/tags/pricing/">pricing</a><small>1</small></li>
+  
+    <li><a href="/tags/programming-languages/">programming-languages</a><small>1</small></li>
+  
+    <li><a href="/tags/prototyping/">prototyping</a><small>1</small></li>
+  
+    <li><a href="/tags/science/">science</a><small>1</small></li>
+  
+    <li><a href="/tags/seo/">seo</a><small>2</small></li>
+  
+    <li><a href="/tags/tokyo/">tokyo</a><small>1</small></li>
+  
+    <li><a href="/tags/tools/">tools</a><small>2</small></li>
+  
+    <li><a href="/tags/translation/">translation</a><small>1</small></li>
+  
+    <li><a href="/tags/travel-policy/">travel-policy</a><small>1</small></li>
+  
+    <li><a href="/tags/travel-tech/">travel-tech</a><small>2</small></li>
+  
+    <li><a href="/tags/trip-planning/">trip-planning</a><small>1</small></li>
+  
+    <li><a href="/tags/verification/">verification</a><small>1</small></li>
+  
+    <li><a href="/tags/video/">video</a><small>1</small></li>
+  
+    <li><a href="/tags/visa/">visa</a><small>1</small></li>
+  
+    <li><a href="/tags/workflow/">workflow</a><small>1</small></li>
+  
+  </ul>
+</div>
+
+
+  
+  <div class="widget widget-archives">
+    <h3 class="title">Archives</h3>
+    <div class="entry">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">19</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="tripdev-footer-main"><div><div class="tripdev-footer-brandline"><img src="/images/tripdev-logo.svg" alt="TripDev logo"/>TripDev</div><div class="tripdev-footer-tagline">Building and traveling in the AI era</div><p class="tripdev-footer-desc">A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</p></div><div class="tripdev-footer-col"><h4>Explore</h4><ul><li><a href="/build/">Build</a></li><li><a href="/travel/">Travel</a></li><li><a href="/think/">Think</a></li><li><a href="/about/">About</a></li></ul></div><div class="tripdev-footer-col"><h4>Follow</h4><ul><li><a href="/atom.xml">Atom feed</a></li><li><a href="/rss2.xml">RSS feed</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/archives/">Archives</a></li></ul></div></div><div class="tripdev-footer-bottom"><span>&copy; 2026 TripDev &middot; top tier human. All rights reserved.</span><span>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &middot; Hosted on <a href="https://www.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a></span></div></footer>
+  
+<script src="/js/jquery-3.4.1.min.js"></script>
+
+
+<script src="/js/jquery.imagesloaded.min.js"></script>
+
+
+<script src="/js/gallery.js"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+<script>
+(function($){
+  $('.fancybox').fancybox();
+})(jQuery);
+</script>
+
+
+<div class="tripdev-ad-rail tripdev-ad-rail-left" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="tripdev-ad-rail tripdev-ad-rail-right" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div></body>
+</html>
