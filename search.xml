@@ -33,6 +33,35 @@
     
     
     <entry>
+      <title>I Replaced Headless Blender with a Small Rust Binary and Let an Agent Model a Part</title>
+      <link href="/2026/12/25/I%20Replaced%20Headless%20Blender%20with%20a%20Small%20Rust%20Binary%20and%20Let%20an%20Agent%20Model%20a%20Part/"/>
+      <url>/2026/12/25/I%20Replaced%20Headless%20Blender%20with%20a%20Small%20Rust%20Binary%20and%20Let%20an%20Agent%20Model%20a%20Part/</url>
+      
+        <content type="html"><![CDATA[<p>Four lines of declarative script, 12 milliseconds, one watertight GLB. That was my first test of Sculta, a pure-Rust headless 3D modeling engine built for AI agents that had about 36,000 GitHub stars as of December 22, 2026, twenty days after the repository was created. It aims to replace the 953 MB headless Blender stack and its brittle Python scripting with a small binary, a pipe language, and an MCP server. The core claim held up in my test. The size claim needs an asterisk.</p><span id="more"></span><h2 id="The-test"><a href="#The-test" class="headerlink" title="The test"></a>The test</h2><p>I downloaded the v0.4.7 Linux release, extracted it, and modeled a simple mechanical part: a 60×60×8 mm plate with beveled vertical edges and a 12 mm center hole.</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">units(&quot;mm&quot;)</span><br><span class="line">base = box(60, 60, 8) | bevel(vertical, 2)</span><br><span class="line">hole = cyl(r=6, h=20)</span><br><span class="line">part = base | cut(hole)</span><br></pre></td></tr></table></figure><p>My first attempt failed — I wrote <code>box(60mm, 60mm, 8mm)</code> and the parser rejected the unit suffixes. The built-in <code>spec</code> command printed the whole language reference in one screen, which is exactly what an agent needs: no docs site, no guessing. After fixing the script, evaluation plus GLB export plus a studio-preview PNG took 12 milliseconds wall-clock, 3.2 milliseconds by the tool’s own timer. The JSON report confirmed what matters for a part you might print or machine: watertight, consistent winding, zero non-manifold edges, zero boundary edges, genus 1 (the hole is real), volume 27,837 mm³, bounding box exactly 60×60×8.</p><p>That report is the product. An agent does not need a viewport; it needs to know whether the geometry is valid, what it measures, and what changed. Sculta’s semantic selectors — <code>vertical</code>, <code>top_rim</code>, <code>outer_rim</code> — mean the script says “bevel the vertical edges” instead of naming vertex indices that break when anything changes. This is the same design lesson as <a href="/2026/12/23/Agent%20Skills%20Are%20the%20New%20App%20Store/">Agent Skills Are the New App Store</a>: tools that agents can actually operate are written as small, inspectable, declarative surfaces.</p><h2 id="The-asterisk"><a href="#The-asterisk" class="headerlink" title="The asterisk"></a>The asterisk</h2><p>The README advertises a ~1.7 MB native binary. The release I downloaded is 4.0 MB for the CLI plus 3.9 MB for the MCP server, in a 3.7 MB tarball. That is still roughly 240 times smaller than the Blender stack it compares against, and the speed difference is real, but the headline number does not match the shipped artifact — possibly a stripped or differently-built variant. The README’s other benchmarks (77–89× faster cold-start than headless Blender, 3.49× fewer completion tokens across 12 models, 95.5–100% pass rate) are self-reported with no third-party reproduction I could find. Treat them as claims, not measurements. My own numbers are the ones above: 12 ms, watertight, exact dimensions.</p><h2 id="Why-this-matters-beyond-3D"><a href="#Why-this-matters-beyond-3D" class="headerlink" title="Why this matters beyond 3D"></a>Why this matters beyond 3D</h2><p>Sculta is the open-source echo of the story in <a href="/2026/12/24/Prototyping%20Is%20the%20New%20Moat/">Prototyping Is the New Moat</a>: when a frontier lab shows a model building game assets, the community answer is a small, fast, verifiable tool that any agent can drive. The pattern to watch is not 3D specifically. It is the replacement of GUI-era tools — huge, stateful, scripted as an afterthought — with headless, deterministic, agent-first equivalents that report their own correctness. Video went through the same transition in <a href="/2026/12/24/Video%20Is%20Just%20a%20Web%20Page%20Now%20Rendering%20an%20MP4%20from%20HTML%20with%20an%20Agent/">Video Is Just a Web Page Now</a>. Expect it in CAD, audio, spreadsheets, and every other domain where the real user is increasingly a program.</p><h2 id="Verdict"><a href="#Verdict" class="headerlink" title="Verdict"></a>Verdict</h2><p>For agent-driven part modeling, prototyping, and print preparation, Sculta is already usable: one binary, a spec an agent can read in one screen, strict manifold checks by default, and output you can verify numerically. Check the size claim against your own download, and do not cite the benchmark table without reproducing it. The engine earned its stars. The marketing rounded in its own favor.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Build </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> ai </tag>
+            
+            <tag> 3d </tag>
+            
+            <tag> agents </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Three Doors Into China, and Americans Hold the Wrong Key</title>
       <link href="/2026/12/25/Three%20Doors%20Into%20China%20and%20Americans%20Hold%20the%20Wrong%20Key/"/>
       <url>/2026/12/25/Three%20Doors%20Into%20China%20and%20Americans%20Hold%20the%20Wrong%20Key/</url>
@@ -109,9 +138,9 @@
             
             <tag> ai </tag>
             
-            <tag> video </tag>
-            
             <tag> agents </tag>
+            
+            <tag> video </tag>
             
         </tags>
       

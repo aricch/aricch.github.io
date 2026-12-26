@@ -6,7 +6,7 @@
     <description>Building and traveling in the AI era</description>
     <language>en</language>
     <copyright>All rights reserved 2026, top tier human</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 01:57:28 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 01:58:06 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://tripdev.com/rss2.xml" rel="self" type="application/rss+xml"/>
     <item>
@@ -19,6 +19,17 @@
       <category domain="https://tripdev.com/tags/verification/">verification</category>
       <category domain="https://tripdev.com/tags/programming-languages/">programming-languages</category>
       <pubDate>Fri, 25 Dec 2026 17:10:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>I Replaced Headless Blender with a Small Rust Binary and Let an Agent Model a Part</title>
+      <link>https://tripdev.com/2026/12/25/I%20Replaced%20Headless%20Blender%20with%20a%20Small%20Rust%20Binary%20and%20Let%20an%20Agent%20Model%20a%20Part/</link>
+      <description>Sculta is a pure-Rust headless 3D modeling engine built for AI agents. I downloaded the release binary, modeled a beveled flange with a center hole in four lines, and got a watertight GLB in 12 milliseconds. The headline size claim needs an asterisk.</description>
+      <author>top tier human</author>
+      <category domain="https://tripdev.com/categories/build/">Build</category>
+      <category domain="https://tripdev.com/tags/ai/">ai</category>
+      <category domain="https://tripdev.com/tags/3d/">3d</category>
+      <category domain="https://tripdev.com/tags/agents/">agents</category>
+      <pubDate>Fri, 25 Dec 2026 17:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Three Doors Into China, and Americans Hold the Wrong Key</title>
@@ -49,8 +60,8 @@
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
       <category domain="https://tripdev.com/tags/ai/">ai</category>
-      <category domain="https://tripdev.com/tags/video/">video</category>
       <category domain="https://tripdev.com/tags/agents/">agents</category>
+      <category domain="https://tripdev.com/tags/video/">video</category>
       <pubDate>Thu, 24 Dec 2026 17:00:00 GMT</pubDate>
     </item>
     <item>
