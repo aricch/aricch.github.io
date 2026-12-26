@@ -6,9 +6,20 @@
     <description>Building and traveling in the AI era</description>
     <language>en</language>
     <copyright>All rights reserved 2026, top tier human</copyright>
-    <lastBuildDate>Fri, 25 Dec 2026 14:11:22 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 01:57:28 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://tripdev.com/rss2.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>When LLMs Write the Code, Proof Becomes the Product</title>
+      <link>https://tripdev.com/2026/12/25/When%20LLMs%20Write%20the%20Code%20Proof%20Becomes%20the%20Product/</link>
+      <description>Anthropic's Rattle is a Rust-like language whose programs carry machine-checked proofs down to the executable bytes. It is a research preview with honest holes — and a clear signal of where value moves when generation is cheap.</description>
+      <author>top tier human</author>
+      <category domain="https://tripdev.com/categories/think/">Think</category>
+      <category domain="https://tripdev.com/tags/ai/">ai</category>
+      <category domain="https://tripdev.com/tags/verification/">verification</category>
+      <category domain="https://tripdev.com/tags/programming-languages/">programming-languages</category>
+      <pubDate>Fri, 25 Dec 2026 17:10:00 GMT</pubDate>
+    </item>
     <item>
       <title>Three Doors Into China, and Americans Hold the Wrong Key</title>
       <link>https://tripdev.com/2026/12/25/Three%20Doors%20Into%20China%20and%20Americans%20Hold%20the%20Wrong%20Key/</link>

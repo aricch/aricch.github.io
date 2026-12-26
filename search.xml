@@ -4,6 +4,35 @@
   
     
     <entry>
+      <title>When LLMs Write the Code, Proof Becomes the Product</title>
+      <link href="/2026/12/25/When%20LLMs%20Write%20the%20Code%20Proof%20Becomes%20the%20Product/"/>
+      <url>/2026/12/25/When%20LLMs%20Write%20the%20Code%20Proof%20Becomes%20the%20Product/</url>
+      
+        <content type="html"><![CDATA[<p>On December 17, 2026, Anthropic open-sourced Rattle: a Rust-like, dependently typed language in which functions carry contracts — what they require, what they ensure — and the compiler proves those contracts all the way down to the x86 executable bytes. It is explicitly a research preview: not maintained, not accepting contributions, not to be used in production. Read it anyway. Rattle is the clearest signal yet of where value moves when LLMs write most of the code: from generation to proof.</p><span id="more"></span><h2 id="What-Rattle-actually-is"><a href="#What-Rattle-actually-is" class="headerlink" title="What Rattle actually is"></a>What Rattle actually is</h2><p>Three artifacts ship in one repository. The language itself, with a self-hosted verified optimizing backend Anthropic describes as competitive with LLVM O3. AnTT, a new proof assistant built for large-scale verification codebases authored primarily by AI agents. And a formal model of x86 processors and Linux, against which the backend proves that compilation preserves meaning.</p><p>The headline demo is a verified zlib: three implementations, including one with proved inline AVX-512 assembly, all proven equivalent to a single roughly 500-line reference specification. In Anthropic’s preliminary benchmark on one AMD Zen 5 server processor, it decompressed about 1.5 times faster than libdeflate, the fastest unproved library in their comparison. The proof checker also re-checked nearly all of Lean’s Mathlib — all but 88 of 230,940 theorems — and a 1.4 GB translation of a Lean proof of the Generalized Riemann Hypothesis, which Anthropic itself notes is not new mathematics and not peer reviewed.</p><p>The design intent is stated plainly: make code checkable “when LLMs write most code,” and scale “with increasing model intelligence, where smarter models can assist with mechanizing the proofs.” Even <code>unsafe</code> blocks are verified. The repository ships Agent Skills files for pairing the language with AI models.</p><h2 id="The-honest-holes"><a href="#The-honest-holes" class="headerlink" title="The honest holes"></a>The honest holes</h2><p>Anthropic’s own threat model is unusually candid, and any honest account has to carry it. The proofs cover the program after the compiler front end translates it to an intermediate form. The front end is trusted, not proved — the language has no formal semantics yet — and the README admits it “silently miscompiles some programs,” which can still verify because the proof describes the translated form, not the source as you read it. The proof checker and the processor model are likewise trusted or tested rather than proved. The speed figure is preliminary, single-machine, self-reported. Building the compiler reportedly takes hours and tens of gigabytes of memory, so this is not a tool anyone adopts this quarter.</p><p>None of that makes Rattle a stunt. It makes it a map of the trusted base: exactly which links in the chain are proved, which are tested, and which are assumed. That map is the product idea.</p><h2 id="Why-proof-is-the-product"><a href="#Why-proof-is-the-product" class="headerlink" title="Why proof is the product"></a>Why proof is the product</h2><p>This is the endpoint of the argument in <a href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/">Checking the Agent Is the New Job</a>. Generation got cheap; verification became the bottleneck; most teams responded with review, tests, and approval buttons. Rattle asks what happens if verification is not a human activity at all, but a property the artifact carries with it — checkable by anyone, forever, without trusting the author, human or model.</p><p>That reframing matters because the economics invert. Writing proofs by hand was always too expensive for ordinary software. Writing proofs with agents is a compute bill. If smarter models mechanize more of the proof work each year, the cost curve falls while the value of certainty rises — every agent-written system in production increases the demand for guarantees that do not depend on reading the code. The scarce asset stops being code and becomes the specification: the contract that says what the code must do, stated precisely enough to prove against. Whoever writes the contracts owns the system; whoever merely generates implementations is interchangeable. It is the selection-capacity argument from <a href="/2026/12/24/Prototyping%20Is%20the%20New%20Moat/">Prototyping Is the New Moat</a>, one level down.</p><h2 id="What-would-change-my-mind"><a href="#What-would-change-my-mind" class="headerlink" title="What would change my mind"></a>What would change my mind</h2><p>Three observations would upgrade Rattle from signal to shift. First, a maintained successor — by Anthropic or anyone — that real projects can depend on, with the front-end trust hole closed or formally bounded. Second, independent reproduction of the performance claims on hardware Anthropic did not choose. Third, evidence that agent-written proofs survive contact with changing requirements: the hard part of verification was never the first proof, it is the hundredth edit.</p><p>Until then, the practical takeaway is directional. Invest in specifications, contracts, and checkable artifacts — tests that encode intent, types that rule out states, invariants an agent must satisfy rather than prose it can rationalize. When generation is nearly free, proof is the part worth paying for.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Think </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> ai </tag>
+            
+            <tag> verification </tag>
+            
+            <tag> programming-languages </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Three Doors Into China, and Americans Hold the Wrong Key</title>
       <link href="/2026/12/25/Three%20Doors%20Into%20China%20and%20Americans%20Hold%20the%20Wrong%20Key/"/>
       <url>/2026/12/25/Three%20Doors%20Into%20China%20and%20Americans%20Hold%20the%20Wrong%20Key/</url>
