@@ -6,7 +6,7 @@
     <description>Building and traveling in the AI era</description>
     <language>en</language>
     <copyright>All rights reserved 2026, top tier human</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 01:58:06 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 03:26:57 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://tripdev.com/rss2.xml" rel="self" type="application/rss+xml"/>
     <item>
@@ -247,9 +247,9 @@
       <pubDate>Thu, 30 Oct 2025 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>ASCII code lookup table</title>
+      <title>ASCII Code Table: Hex, Decimal and Character Lookup</title>
       <link>https://tripdev.com/2019/04/19/ASCII%20code%20lookup%20table/</link>
-      <description>A quick ASCII code lookup table for printable characters, kept as a small developer reference on TripDev.</description>
+      <description>ASCII code table with decimal, hex (0x00-0x7F) and character for all 128 codes. Look up 0x41 = A, 0x25 = %, 0x20 = space, plus control character names.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
       <category domain="https://tripdev.com/tags/workflow/">workflow</category>
