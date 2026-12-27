@@ -10,7 +10,23 @@
   <rights>All rights reserved 2026, top tier human</rights>
   <subtitle>Building and traveling in the AI era</subtitle>
   <title>TripDev</title>
-  <updated>2026-12-26T17:00:00.000Z</updated>
+  <updated>2026-12-26T17:20:00.000Z</updated>
+  <entry>
+    <author>
+      <name>top tier human</name>
+    </author>
+    <category term="Travel" scheme="https://tripdev.com/categories/travel/"/>
+    <category term="airlines" scheme="https://tripdev.com/tags/airlines/"/>
+    <category term="wifi" scheme="https://tripdev.com/tags/wifi/"/>
+    <category term="starlink" scheme="https://tripdev.com/tags/starlink/"/>
+    <category term="travel-policy" scheme="https://tripdev.com/tags/travel-policy/"/>
+    <id>https://tripdev.com/2026/12/26/Free%20Airline%20Wi-Fi%20Has%20an%20Asterisk%20The%20Membership%20Is%20the%20Price/</id>
+    <link href="https://tripdev.com/2026/12/26/Free%20Airline%20Wi-Fi%20Has%20an%20Asterisk%20The%20Membership%20Is%20the%20Price/"/>
+    <published>2026-12-26T17:20:00.000Z</published>
+    <summary>Free in-flight Wi-Fi is now standard on most big US airlines — for members of a free loyalty program, on equipped aircraft. The asterisk is not money. It is your account, and sometimes your tail number.</summary>
+    <title>Free Airline Wi-Fi Has an Asterisk: The Membership Is the Price</title>
+    <updated>2026-12-26T17:20:00.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>top tier human</name>
@@ -62,9 +78,9 @@
       <name>top tier human</name>
     </author>
     <category term="Travel" scheme="https://tripdev.com/categories/travel/"/>
+    <category term="travel-policy" scheme="https://tripdev.com/tags/travel-policy/"/>
     <category term="china" scheme="https://tripdev.com/tags/china/"/>
     <category term="visa" scheme="https://tripdev.com/tags/visa/"/>
-    <category term="travel-policy" scheme="https://tripdev.com/tags/travel-policy/"/>
     <id>https://tripdev.com/2026/12/25/Three%20Doors%20Into%20China%20and%20Americans%20Hold%20the%20Wrong%20Key/</id>
     <link href="https://tripdev.com/2026/12/25/Three%20Doors%20Into%20China%20and%20Americans%20Hold%20the%20Wrong%20Key/"/>
     <published>2026-12-25T06:15:00.000Z</published>
