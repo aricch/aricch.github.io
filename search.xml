@@ -4,6 +4,37 @@
   
     
     <entry>
+      <title>You Can Copy the SAG2 Framework. You Can&#39;t Copy Its Judge</title>
+      <link href="/2026/12/26/You%20Can%20Copy%20the%20SAG2%20Framework.%20You%20Can&#39;t%20Copy%20Its%20Judge/"/>
+      <url>/2026/12/26/You%20Can%20Copy%20the%20SAG2%20Framework.%20You%20Can&#39;t%20Copy%20Its%20Judge/</url>
+      
+        <content type="html"><![CDATA[<p>I rebuilt the SAG2 retrieval framework — BM25 candidates, seed selection, term activation, two rounds of expansion — and ran it three times with three different models judging the evidence. With an open-source reranker as the judge, multi-hop Recall@10 collapsed to 28.3%, far below plain BM25 at 51.7%. With the official Zev-1 it recovered to 43.3%, still below BM25. With Jev-1.16 it jumped to 70.0% and won every category. Same corpus, same questions, same expansion logic. The only variable was the judge — and the judge turned out to be the entire product.</p><span id="more"></span><h2 id="The-setup"><a href="#The-setup" class="headerlink" title="The setup"></a>The setup</h2><p>The corpus was 971 Chinese documents: 96 hand-written gold documents built around fictional entities, plus 875 programmatically generated distractors with the same structure and sentence patterns but different entities — for example, 45 parallel “company → founder → alma mater → city” chains. The 24 questions came in three kinds: 10 multi-hop (each needing two or three gold documents), 7 synonym rewrites, and 7 exact-identifier lookups.</p><p>My SAG2 implementation followed the paper’s algorithm without using official code: a candidate pool of 60, 10 seeds, 20 activation terms, two expansion rounds. It is deliberately conservative — only new candidates get scored, plus a final top-40 rescoring, and the shared context comes from the top-1 seed only. That makes these numbers a floor for the approach, not the official ceiling. The baselines were BM25 (jieba tokenization), embeddings (bge-small-zh-v1.5), hybrid BM25+embedding with reranking, and BM25+rerank as a no-expansion ablation.</p><h2 id="Three-judges-three-different-systems"><a href="#Three-judges-three-different-systems" class="headerlink" title="Three judges, three different systems"></a>Three judges, three different systems</h2><table><thead><tr><th>Method</th><th>R@5</th><th>R@10</th><th>All evidence@10</th><th>MRR</th><th>Multi-hop R@10</th><th>Rewrite R@10</th><th>Exact R@10</th></tr></thead><tbody><tr><td><strong>SAG2 + Jev-1.16</strong></td><td><strong>77.1</strong></td><td><strong>83.3</strong></td><td><strong>70.8</strong></td><td><strong>0.828</strong></td><td><strong>70.0</strong></td><td>85.7</td><td>100</td></tr><tr><td>SAG2 + Zev-1</td><td>70.8</td><td>72.2</td><td>58.3</td><td>0.755</td><td>43.3</td><td>85.7</td><td>100</td></tr><tr><td>Hybrid + Rerank</td><td>56.3</td><td>67.4</td><td>54.2</td><td>0.644</td><td>41.7</td><td>85.7</td><td>85.7</td></tr><tr><td>BM25</td><td>63.2</td><td>63.2</td><td>50.0</td><td>0.762</td><td>51.7</td><td>57.1</td><td>85.7</td></tr><tr><td>Embedding</td><td>50.7</td><td>63.2</td><td>45.8</td><td>0.622</td><td>51.7</td><td>71.4</td><td>71.4</td></tr><tr><td>SAG2-local (reranker judge)</td><td>56.3</td><td>61.8</td><td>50.0</td><td>0.653</td><td>28.3</td><td>71.4</td><td>100</td></tr></tbody></table><p>The reranker version is the interesting failure. A reranker scores topical relevance: does this document look like it is about the question? A multi-hop bridge document often does not — it contains the middle fact of the answer chain, not the question’s keywords. In one question, “In which city is the alma mater of Xingqiao Semiconductor’s founder?”, expansion correctly followed the founder’s name to the alma-mater document, but dozens of templated “some founder graduated from some university” distractors all scored higher on topical similarity, and the real bridge evidence never reached the top ten. Jev-style judging asks a different question: is this document a necessary fact in the answer chain, with matching entities? That is exactly the hole the reranker cannot fill.</p><p>Calibration turned out to be the mechanism. On the same question, Jev scored gold documents at 0.56 &#x2F; 0.13 &#x2F; 0.02 and distractors at 0.0. Zev-1 scored gold at 0.03–0.10 and distractors at 0.006–0.008 — the ranking was often right, but the separation was thin, so seed selection was noisier, and noisy seeds send expansion in the wrong direction. Three of Zev-1’s ten multi-hop questions lost every gold document that way. Discrimination determines seed quality, and seed quality determines where expansion goes. This is the retrieval version of the argument in <a href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/">Checking the Agent Is the New Job</a>: generation is cheap, judgment is the scarce part.</p><p>It is also worth saying plainly: the claim that Zev-1 is uniformly better than Jev did not hold in this test. On Chinese multi-hop questions, Jev-1.16 beat Zev-1 by 26.7 points of Recall@10, found at least one gold document on all ten multi-hop questions, and completed the full evidence set on three of them.</p><h2 id="What-still-breaks"><a href="#What-still-breaks" class="headerlink" title="What still breaks"></a>What still breaks</h2><p>One question defeated every SAG2 variant: a rewrite asking why an electric car’s winter range shrinks, where the gold document used entirely different wording. With zero lexical overlap, BM25 never put the gold document in the candidate pool, and no judge, however good, can score a document it never sees. Embedding and hybrid retrieval ranked it first. A lexical entry point needs a semantic safety net — the paper’s own reported 1.9% unreachable supporting passages are the same failure.</p><p>The reranker also actively hurt elsewhere: on a farm seed-selection question, BM25 and embeddings both found all three gold documents, while hybrid+rerank and SAG2-local kept only one, because reranking promoted topically similar distractors. And exact identifiers remain lexical home turf: SAG2 variants went 7-for-7 on exact questions, including a meeting-room number every other method missed, while embeddings managed 5-for-7. Part numbers, batch codes, and room numbers are where BM25 earns its keep.</p><h2 id="Cost-and-latency"><a href="#Cost-and-latency" class="headerlink" title="Cost and latency"></a>Cost and latency</h2><p>The economics are friendlier than the architecture suggests. Jev-1.16 needed 2,788 calls and 1.66 million input tokens for 24 questions — about 3.5 cents at the half-price rate of $0.021 per million tokens, 7 cents at list. At four-way concurrency it finished in 5.5 minutes, roughly 14 seconds per question, with no rate limiting. Zev-1, in its free period, took 28.5 minutes at two-way concurrency after eight-way triggered 429s — about 71 seconds per question and roughly five times slower; paid-tier limits are unknown, so confirm rate limits and pricing before building on it. The local reranker version cost nothing per query but took about 6.1 seconds per question on CPU with roughly 84 reranker scorings each, for the worst multi-hop result in the table. Indexing is where SAG2’s structural advantage is real: BM25 indexed the corpus in 0.92 seconds, while embedding ingestion took 22.0 seconds on CPU — a gap that widens with corpus size.</p><h2 id="How-to-read-this-and-what-I-would-ship"><a href="#How-to-read-this-and-what-I-would-ship" class="headerlink" title="How to read this, and what I would ship"></a>How to read this, and what I would ship</h2><p>The caveats matter. The corpus is synthetic and the distractors are extremely templated — near-duplicate documents in bulk — which depresses every method’s absolute scores below what a real knowledge base would produce. Twenty-four questions is a small sample. Read the direction and the failure modes, not the decimal points. And this tests my conservative reimplementation, not the official SAG-Wiki system, which is likely better.</p><p>Within those limits, the selection guidance is clear. Substituting an open reranker for the decision model does not work; the framework without the judge is worse than the BM25 it starts from. Zev-1 is usable, but its judgment quality trails Jev by a generation in this test, leaving domestic payment and Chinese support as its remaining advantages. SAG2 plus Jev was the only combination that won multi-hop, rewrite, and exact questions at the same time.</p><p>For production, I would not choose one entry point. Use BM25 plus embeddings as dual recall so paraphrases cannot fall out of the pool, SAG2 expansion with Jev judging for multi-hop questions, and plain lexical matching for exact identifiers. You can copy the framework in an afternoon. The judge is what you are actually buying.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Build </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> ai </tag>
+            
+            <tag> rag </tag>
+            
+            <tag> search </tag>
+            
+            <tag> retrieval </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>When LLMs Write the Code, Proof Becomes the Product</title>
       <link href="/2026/12/25/When%20LLMs%20Write%20the%20Code%20Proof%20Becomes%20the%20Product/"/>
       <url>/2026/12/25/When%20LLMs%20Write%20the%20Code%20Proof%20Becomes%20the%20Product/</url>
@@ -561,11 +592,11 @@
       
         <tags>
             
+            <tag> science </tag>
+            
             <tag> future </tag>
             
             <tag> longform </tag>
-            
-            <tag> science </tag>
             
         </tags>
       

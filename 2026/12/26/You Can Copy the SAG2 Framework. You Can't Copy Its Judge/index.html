@@ -1,0 +1,535 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <title>You Can Copy the SAG2 Framework. You Can&#39;t Copy Its Judge | TripDev</title>
+  <meta name="author" content="top tier human">
+  
+  <meta name="description" content="I rebuilt SAG2&#39;s BM25-plus-expansion retrieval framework and ran it with three different evidence judges — an open-source reranker, Zev-1, and Jev-1.16 — on the same 971-document Chinese corpus. The framework is easy to copy. The judge is the whole product.">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <meta property="og:title" content="You Can Copy the SAG2 Framework. You Can&#39;t Copy Its Judge"/>
+  <meta property="og:site_name" content="TripDev"/>
+
+  
+    <meta property="og:image" content=""/>
+  
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/tripdev-logo.svg">
+  <meta name="theme-color" content="#eef6f5">
+  
+    <link rel="alternate" href="/atom.xml" title="TripDev" type="application/atom+xml"><link rel="alternate" href="/rss2.xml" title="TripDev" type="application/rss+xml">
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+
+<meta name="generator" content="Hexo 8.1.0">
+<style>
+.tripdev-ad-rail{display:none}
+@media (min-width:1520px){
+  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
+}
+@media (min-width:1760px){
+  .tripdev-ad-rail{width:160px}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
+}
+.tripdev-ad-rail ins{display:block;width:100%;height:600px}
+.tripdev-ad-bottom{margin:24px 0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>  <link rel="canonical" href="https://tripdev.com/2026/12/26/You%20Can%20Copy%20the%20SAG2%20Framework.%20You%20Can't%20Copy%20Its%20Judge/">
+
+<style>
+:root{
+  --td-navy:#102a43;
+  --td-navy-2:#163a5c;
+  --td-teal:#0d9488;
+  --td-teal-dark:#0b7285;
+  --td-amber:#f59e0b;
+  --td-ink:#243b53;
+  --td-body:#334e68;
+  --td-muted:#627d98;
+  --td-border:#dbe4ea;
+  --td-card-shadow:0 10px 30px rgba(16,42,67,.08);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 420px at 15% -80px, rgba(13,148,136,.14), rgba(13,148,136,0) 60%),
+    radial-gradient(900px 420px at 85% -80px, rgba(16,42,67,.12), rgba(16,42,67,0) 60%),
+    linear-gradient(180deg,#e9eff3 0,#f3f5f7 460px);
+  color:var(--td-body);
+  font-size:15px;
+}
+::selection{background:rgba(13,148,136,.28)}
+a{color:var(--td-teal-dark)}
+a:hover{color:var(--td-teal);text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid rgba(245,158,11,.65);outline-offset:2px}
+
+/* ---- Brand header bar ---- */
+#header{
+  position:static;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  box-sizing:border-box;
+  margin:22px auto 34px;padding:16px 22px;
+  background:linear-gradient(120deg,#ffffff 0%,#eef6f5 60%,#e7f0f4 130%);
+  border:1px solid #cfdee6;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(16,42,67,.13);
+  text-shadow:none;
+}
+#header .alignleft{float:none;display:flex;align-items:center;gap:14px;min-width:0}
+.tripdev-logo{flex:0 0 auto;line-height:0;border-radius:13px}
+.tripdev-logo img{width:52px;height:52px;border-radius:13px;box-shadow:0 6px 16px rgba(16,42,67,.25)}
+#header h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+#header h1 a{color:var(--td-navy)}
+#header h1 a:hover{color:var(--td-teal-dark);text-decoration:none}
+#header h2{margin-top:5px;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.02em}
+#header h2 a{color:#0f766e}
+#header h2 a:hover{color:var(--td-navy);text-decoration:none}
+#header #main-nav{float:none;font-family:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1}
+#header #main-nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+#header #main-nav li{float:none;margin:0}
+#header #main-nav a{
+  display:inline-block;padding:9px 14px;border-radius:999px;
+  color:#33566e;font-size:14.5px;font-weight:700;letter-spacing:.01em;
+  transition:background .15s ease,color .15s ease;
+}
+#header #main-nav a:hover{background:#e0eeeb;color:var(--td-navy);text-decoration:none}
+#header #main-nav a.tripdev-nav-active{background:var(--td-teal);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.35)}
+#header #main-nav a.tripdev-nav-active:hover{background:#0f766e;color:#fff}
+
+/* ---- Cards, articles, sidebar ---- */
+article,#sidebar .widget{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);
+}
+article header .title{font-weight:750;letter-spacing:-.01em}
+article header .title a{color:var(--td-navy)}
+article header .title a:hover{color:var(--td-teal-dark)}
+article header time{color:var(--td-teal);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.82em}
+article .entry{font-size:15.5px;line-height:1.75;color:var(--td-body)}
+article .entry h1,article .entry h2{color:var(--td-navy);font-weight:750;border-bottom:2px solid rgba(13,148,136,.25)}
+article .entry h3,article .entry h4{color:var(--td-navy);font-weight:700}
+article .entry blockquote{
+  border:none;border-left:4px solid var(--td-amber);background:#fffaf0;
+  padding:14px 22px;text-align:left;border-radius:0 12px 12px 0;
+}
+article footer{border-top:1px solid var(--td-border)}
+article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
+#sidebar .widget .title{
+  color:var(--td-navy);font-weight:750;font-size:1.02em;
+  border-bottom:1px solid var(--td-border);position:relative;padding-left:34px;
+}
+#sidebar .widget .title:before{
+  content:"";position:absolute;left:20px;top:50%;transform:translateY(-50%);
+  width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--td-teal),var(--td-amber));
+}
+#sidebar .widget .entry{font-size:.95em}
+#sidebar .search input{
+  border:1px solid var(--td-border);border-radius:12px;padding:12px 15px;
+  box-shadow:var(--td-card-shadow);color:var(--td-ink);
+}
+#sidebar .search input:focus{border-color:var(--td-teal);outline:none;box-shadow:0 0 0 3px rgba(13,148,136,.22)}
+#pagination a{border-radius:10px;background:#fff;border:1px solid var(--td-border);color:var(--td-navy);font-weight:700;box-shadow:var(--td-card-shadow)}
+#pagination a:hover{background:var(--td-navy);color:#fff}
+
+/* ---- Comments card (match article cards) ---- */
+#comment{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);padding:22px 26px;margin-bottom:34px;
+}
+#comment .title{color:var(--td-navy);font-weight:750;font-size:1.25em;margin-bottom:12px}
+
+/* ---- Footer ---- */
+#footer{
+  box-sizing:border-box;margin:8px auto 44px;padding:20px 24px;
+  background:linear-gradient(120deg,#eef6f5,#e7f0f4);
+  border:1px solid #cfdee6;
+  border-radius:16px;color:#486581;text-align:center;text-shadow:none;
+  box-shadow:0 10px 26px rgba(16,42,67,.10);
+}
+#footer a{color:var(--td-navy);font-weight:700}
+.tripdev-footer-main{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px;text-align:left;padding:6px 6px 18px}
+.tripdev-footer-brandline{display:flex;align-items:center;gap:10px;color:var(--td-navy);font-size:1.2em;font-weight:800}
+.tripdev-footer-brandline img{width:34px;height:34px;border-radius:9px}
+.tripdev-footer-tagline{margin-top:2px;color:var(--td-teal-dark);font-weight:650}
+.tripdev-footer-desc{margin:10px 0 0;color:var(--td-muted);line-height:1.6;max-width:42ch}
+.tripdev-footer-col h4{margin:2px 0 12px;font-size:.82em;letter-spacing:.12em;text-transform:uppercase;color:var(--td-muted)}
+.tripdev-footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.tripdev-footer-col a{color:var(--td-body);font-weight:600;text-decoration:none}
+.tripdev-footer-col a:hover{color:var(--td-teal);text-decoration:underline}
+.tripdev-footer-bottom{border-top:1px solid var(--td-border);padding:16px 6px 2px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;color:var(--td-muted);font-size:.92em;text-align:left}
+.tripdev-footer-bottom a{color:var(--td-teal-dark);font-weight:650;text-decoration:none}
+.tripdev-footer-bottom a:hover{text-decoration:underline}
+@media screen and (max-width:760px){
+  .tripdev-footer-main{grid-template-columns:1fr;gap:20px}
+  .tripdev-footer-bottom{flex-direction:column;gap:4px}
+}
+/* ---- Small screens ---- */
+@media screen and (max-width:760px){
+  #header{flex-direction:column;align-items:flex-start;gap:14px;padding:16px 18px;top:8px;border-radius:16px}
+  #header h1{font-size:29px}
+  .tripdev-logo img{width:44px;height:44px}
+  #header #main-nav a{padding:8px 11px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #header #main-nav a{transition:none}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tripdev.com/#organization","name":"TripDev","url":"https://tripdev.com/","logo":{"@type":"ImageObject","url":"https://tripdev.com/images/tripdev-logo.svg"}},{"@type":"WebSite","@id":"https://tripdev.com/#website","name":"TripDev","alternateName":["tripdev.com","TripDev — Building and traveling in the AI era"],"url":"https://tripdev.com/","description":"A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.","publisher":{"@id":"https://tripdev.com/#organization"},"inLanguage":"en"},{"@type":"BlogPosting","@id":"https://tripdev.com/2026/12/26/You%20Can%20Copy%20the%20SAG2%20Framework.%20You%20Can't%20Copy%20Its%20Judge/#article","headline":"You Can Copy the SAG2 Framework. You Can't Copy Its Judge","description":"I rebuilt SAG2's BM25-plus-expansion retrieval framework and ran it with three different evidence judges — an open-source reranker, Zev-1, and Jev-1.16 — on the same 971-document Chinese corpus. The framework is easy to copy. The judge is the whole product.","datePublished":"2026-12-26","author":{"@type":"Person","name":"top tier human"},"publisher":{"@id":"https://tripdev.com/#organization"},"isPartOf":{"@id":"https://tripdev.com/#website"},"mainEntityOfPage":"https://tripdev.com/2026/12/26/You%20Can%20Copy%20the%20SAG2%20Framework.%20You%20Can't%20Copy%20Its%20Judge/","inLanguage":"en"}]}</script></head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft"><a class="tripdev-logo" href="/" aria-label="TripDev home"><img src="/images/tripdev-logo.svg" alt="TripDev logo" width="52" height="52"></a>
+  <h1><a href="/">TripDev</a></h1>
+  <h2><a href="/">Building and traveling in the AI era</a></h2>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/">Home</a></li>
+    
+      
+    
+      <li><a href="/build/">Build</a></li>
+    
+      <li><a href="/travel/">Travel</a></li>
+    
+      <li><a href="/think/">Think</a></li>
+    
+      <li><a href="/tools/">Tools</a></li>
+    
+      <li><a href="/about/">About</a></li>
+    
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div id="content" class="inner">
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="post-You Can Copy the SAG2 Framework. You Can&#39;t Copy Its Judge" class="h-entry post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+        <div class="icon"></div>
+        <time class="dt-published" datetime="2026-12-26T17:00:00.000Z"><a href="/2026/12/26/You%20Can%20Copy%20the%20SAG2%20Framework.%20You%20Can't%20Copy%20Its%20Judge/">2026-12-26</a></time>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">You Can Copy the SAG2 Framework. You Can&#39;t Copy Its Judge</h1>
+  
+
+    </header>
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p>I rebuilt the SAG2 retrieval framework — BM25 candidates, seed selection, term activation, two rounds of expansion — and ran it three times with three different models judging the evidence. With an open-source reranker as the judge, multi-hop Recall@10 collapsed to 28.3%, far below plain BM25 at 51.7%. With the official Zev-1 it recovered to 43.3%, still below BM25. With Jev-1.16 it jumped to 70.0% and won every category. Same corpus, same questions, same expansion logic. The only variable was the judge — and the judge turned out to be the entire product.</p>
+<span id="more"></span>
+
+<h2 id="The-setup"><a href="#The-setup" class="headerlink" title="The setup"></a>The setup</h2><p>The corpus was 971 Chinese documents: 96 hand-written gold documents built around fictional entities, plus 875 programmatically generated distractors with the same structure and sentence patterns but different entities — for example, 45 parallel “company → founder → alma mater → city” chains. The 24 questions came in three kinds: 10 multi-hop (each needing two or three gold documents), 7 synonym rewrites, and 7 exact-identifier lookups.</p>
+<p>My SAG2 implementation followed the paper’s algorithm without using official code: a candidate pool of 60, 10 seeds, 20 activation terms, two expansion rounds. It is deliberately conservative — only new candidates get scored, plus a final top-40 rescoring, and the shared context comes from the top-1 seed only. That makes these numbers a floor for the approach, not the official ceiling. The baselines were BM25 (jieba tokenization), embeddings (bge-small-zh-v1.5), hybrid BM25+embedding with reranking, and BM25+rerank as a no-expansion ablation.</p>
+<h2 id="Three-judges-three-different-systems"><a href="#Three-judges-three-different-systems" class="headerlink" title="Three judges, three different systems"></a>Three judges, three different systems</h2><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>R@5</th>
+<th>R@10</th>
+<th>All evidence@10</th>
+<th>MRR</th>
+<th>Multi-hop R@10</th>
+<th>Rewrite R@10</th>
+<th>Exact R@10</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SAG2 + Jev-1.16</strong></td>
+<td><strong>77.1</strong></td>
+<td><strong>83.3</strong></td>
+<td><strong>70.8</strong></td>
+<td><strong>0.828</strong></td>
+<td><strong>70.0</strong></td>
+<td>85.7</td>
+<td>100</td>
+</tr>
+<tr>
+<td>SAG2 + Zev-1</td>
+<td>70.8</td>
+<td>72.2</td>
+<td>58.3</td>
+<td>0.755</td>
+<td>43.3</td>
+<td>85.7</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Hybrid + Rerank</td>
+<td>56.3</td>
+<td>67.4</td>
+<td>54.2</td>
+<td>0.644</td>
+<td>41.7</td>
+<td>85.7</td>
+<td>85.7</td>
+</tr>
+<tr>
+<td>BM25</td>
+<td>63.2</td>
+<td>63.2</td>
+<td>50.0</td>
+<td>0.762</td>
+<td>51.7</td>
+<td>57.1</td>
+<td>85.7</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td>50.7</td>
+<td>63.2</td>
+<td>45.8</td>
+<td>0.622</td>
+<td>51.7</td>
+<td>71.4</td>
+<td>71.4</td>
+</tr>
+<tr>
+<td>SAG2-local (reranker judge)</td>
+<td>56.3</td>
+<td>61.8</td>
+<td>50.0</td>
+<td>0.653</td>
+<td>28.3</td>
+<td>71.4</td>
+<td>100</td>
+</tr>
+</tbody></table>
+<p>The reranker version is the interesting failure. A reranker scores topical relevance: does this document look like it is about the question? A multi-hop bridge document often does not — it contains the middle fact of the answer chain, not the question’s keywords. In one question, “In which city is the alma mater of Xingqiao Semiconductor’s founder?”, expansion correctly followed the founder’s name to the alma-mater document, but dozens of templated “some founder graduated from some university” distractors all scored higher on topical similarity, and the real bridge evidence never reached the top ten. Jev-style judging asks a different question: is this document a necessary fact in the answer chain, with matching entities? That is exactly the hole the reranker cannot fill.</p>
+<p>Calibration turned out to be the mechanism. On the same question, Jev scored gold documents at 0.56 &#x2F; 0.13 &#x2F; 0.02 and distractors at 0.0. Zev-1 scored gold at 0.03–0.10 and distractors at 0.006–0.008 — the ranking was often right, but the separation was thin, so seed selection was noisier, and noisy seeds send expansion in the wrong direction. Three of Zev-1’s ten multi-hop questions lost every gold document that way. Discrimination determines seed quality, and seed quality determines where expansion goes. This is the retrieval version of the argument in <a href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/">Checking the Agent Is the New Job</a>: generation is cheap, judgment is the scarce part.</p>
+<p>It is also worth saying plainly: the claim that Zev-1 is uniformly better than Jev did not hold in this test. On Chinese multi-hop questions, Jev-1.16 beat Zev-1 by 26.7 points of Recall@10, found at least one gold document on all ten multi-hop questions, and completed the full evidence set on three of them.</p>
+<h2 id="What-still-breaks"><a href="#What-still-breaks" class="headerlink" title="What still breaks"></a>What still breaks</h2><p>One question defeated every SAG2 variant: a rewrite asking why an electric car’s winter range shrinks, where the gold document used entirely different wording. With zero lexical overlap, BM25 never put the gold document in the candidate pool, and no judge, however good, can score a document it never sees. Embedding and hybrid retrieval ranked it first. A lexical entry point needs a semantic safety net — the paper’s own reported 1.9% unreachable supporting passages are the same failure.</p>
+<p>The reranker also actively hurt elsewhere: on a farm seed-selection question, BM25 and embeddings both found all three gold documents, while hybrid+rerank and SAG2-local kept only one, because reranking promoted topically similar distractors. And exact identifiers remain lexical home turf: SAG2 variants went 7-for-7 on exact questions, including a meeting-room number every other method missed, while embeddings managed 5-for-7. Part numbers, batch codes, and room numbers are where BM25 earns its keep.</p>
+<h2 id="Cost-and-latency"><a href="#Cost-and-latency" class="headerlink" title="Cost and latency"></a>Cost and latency</h2><p>The economics are friendlier than the architecture suggests. Jev-1.16 needed 2,788 calls and 1.66 million input tokens for 24 questions — about 3.5 cents at the half-price rate of $0.021 per million tokens, 7 cents at list. At four-way concurrency it finished in 5.5 minutes, roughly 14 seconds per question, with no rate limiting. Zev-1, in its free period, took 28.5 minutes at two-way concurrency after eight-way triggered 429s — about 71 seconds per question and roughly five times slower; paid-tier limits are unknown, so confirm rate limits and pricing before building on it. The local reranker version cost nothing per query but took about 6.1 seconds per question on CPU with roughly 84 reranker scorings each, for the worst multi-hop result in the table. Indexing is where SAG2’s structural advantage is real: BM25 indexed the corpus in 0.92 seconds, while embedding ingestion took 22.0 seconds on CPU — a gap that widens with corpus size.</p>
+<h2 id="How-to-read-this-and-what-I-would-ship"><a href="#How-to-read-this-and-what-I-would-ship" class="headerlink" title="How to read this, and what I would ship"></a>How to read this, and what I would ship</h2><p>The caveats matter. The corpus is synthetic and the distractors are extremely templated — near-duplicate documents in bulk — which depresses every method’s absolute scores below what a real knowledge base would produce. Twenty-four questions is a small sample. Read the direction and the failure modes, not the decimal points. And this tests my conservative reimplementation, not the official SAG-Wiki system, which is likely better.</p>
+<p>Within those limits, the selection guidance is clear. Substituting an open reranker for the decision model does not work; the framework without the judge is worse than the BM25 it starts from. Zev-1 is usable, but its judgment quality trails Jev by a generation in this test, leaving domestic payment and Chinese support as its remaining advantages. SAG2 plus Jev was the only combination that won multi-hop, rewrite, and exact questions at the same time.</p>
+<p>For production, I would not choose one entry point. Use BM25 plus embeddings as dual recall so paraphrases cannot fall out of the pool, SAG2 expansion with Jev judging for multi-hop questions, and plain lexical matching for exact identifiers. You can copy the framework in an afternoon. The judge is what you are actually buying.</p>
+
+      
+    </div>
+    <footer>
+      
+        
+  
+  <div class="categories">
+    <a href="/build/">Build</a>
+  </div>
+
+        
+  
+  <div class="tags">
+    <a href="/tags/ai/">ai</a>, <a href="/tags/rag/">rag</a>, <a href="/tags/search/">search</a>, <a href="/tags/retrieval/">retrieval</a>
+  </div>
+
+      
+      <div class="clearfix"></div>
+    </footer>
+  </div>
+
+<aside class="tripdev-newsletter" style="margin:2rem 0;padding:1.25rem 1.5rem;border:1px solid #cfe3e0;border-radius:12px;background:#f4faf9;">
+  <p style="margin:0 0 .35rem;font-weight:700;color:#123a4d;">The TripDev weekly</p>
+  <p style="margin:0 0 .9rem;color:#3d5a66;">One email a week: hands-on AI tool tests, travel fine print worth knowing, and one essay worth your time. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/tripdev" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/tripdev','popupwindow')" style="display:flex;gap:.5rem;flex-wrap:wrap;">
+    <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 220px;padding:.55rem .8rem;border:1px solid #b9d4d0;border-radius:8px;font:inherit;">
+    <button type="submit" style="padding:.55rem 1.1rem;border:0;border-radius:8px;background:#0f766e;color:#fff;font:inherit;font-weight:600;cursor:pointer;">Subscribe</button>
+  </form>
+</aside>
+</article>
+
+
+<section id="comment">
+  <h1 class="title">Comments</h1>
+
+  
+      
+
+<script src="https://giscus.app/client.js" data-repo="aricch/aricch.github.io" data-repo-id="MDEwOlJlcG9zaXRvcnkxNzgyMDM5NTQ=" data-category="Announcements" data-category-id="DIC_kwDOCp8tMs4DOa4J" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="light" data-lang="en" crossorigin="anonymous" async></script>
+      
+  
+</section>
+<div class="tripdev-ad-bottom">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+  <div class="search">
+  <form action="//google.com/search" method="get" accept-charset="utf-8">
+    <input type="search" name="q" results="0" placeholder="Search">
+    <input type="hidden" name="as_sitesearch" value="tripdev.com">
+  </form>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Categories</h3>
+  <ul class="entry">
+  
+    <li><a href="/build/">Build</a><small>10</small></li>
+    <li><a href="/travel/">Travel</a><small>4</small></li>
+    <li><a href="/think/">Think</a><small>11</small></li>
+  
+    
+  
+    
+  
+  </ul>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Tags</h3>
+  <ul class="entry">
+  
+    <li><a href="/tags/3d/">3d</a><small>1</small></li>
+  
+    <li><a href="/tags/agents/">agents</a><small>2</small></li>
+  
+    <li><a href="/tags/ai/">ai</a><small>15</small></li>
+  
+    <li><a href="/tags/automation/">automation</a><small>2</small></li>
+  
+    <li><a href="/tags/china/">china</a><small>1</small></li>
+  
+    <li><a href="/tags/esim/">esim</a><small>1</small></li>
+  
+    <li><a href="/tags/experiments/">experiments</a><small>5</small></li>
+  
+    <li><a href="/tags/future/">future</a><small>6</small></li>
+  
+    <li><a href="/tags/game-development/">game-development</a><small>1</small></li>
+  
+    <li><a href="/tags/gemini/">gemini</a><small>1</small></li>
+  
+    <li><a href="/tags/geo/">geo</a><small>2</small></li>
+  
+    <li><a href="/tags/github-pages/">github-pages</a><small>1</small></li>
+  
+    <li><a href="/tags/hexo/">hexo</a><small>1</small></li>
+  
+    <li><a href="/tags/indie-dev/">indie-dev</a><small>1</small></li>
+  
+    <li><a href="/tags/longform/">longform</a><small>4</small></li>
+  
+    <li><a href="/tags/philosophy/">philosophy</a><small>2</small></li>
+  
+    <li><a href="/tags/pricing/">pricing</a><small>1</small></li>
+  
+    <li><a href="/tags/programming-languages/">programming-languages</a><small>1</small></li>
+  
+    <li><a href="/tags/prototyping/">prototyping</a><small>1</small></li>
+  
+    <li><a href="/tags/rag/">rag</a><small>1</small></li>
+  
+    <li><a href="/tags/retrieval/">retrieval</a><small>1</small></li>
+  
+    <li><a href="/tags/science/">science</a><small>1</small></li>
+  
+    <li><a href="/tags/search/">search</a><small>1</small></li>
+  
+    <li><a href="/tags/seo/">seo</a><small>2</small></li>
+  
+    <li><a href="/tags/tokyo/">tokyo</a><small>1</small></li>
+  
+    <li><a href="/tags/tools/">tools</a><small>2</small></li>
+  
+    <li><a href="/tags/translation/">translation</a><small>1</small></li>
+  
+    <li><a href="/tags/travel-policy/">travel-policy</a><small>1</small></li>
+  
+    <li><a href="/tags/travel-tech/">travel-tech</a><small>2</small></li>
+  
+    <li><a href="/tags/trip-planning/">trip-planning</a><small>1</small></li>
+  
+    <li><a href="/tags/verification/">verification</a><small>1</small></li>
+  
+    <li><a href="/tags/video/">video</a><small>1</small></li>
+  
+    <li><a href="/tags/visa/">visa</a><small>1</small></li>
+  
+    <li><a href="/tags/workflow/">workflow</a><small>1</small></li>
+  
+  </ul>
+</div>
+
+
+  
+  <div class="widget widget-archives">
+    <h3 class="title">Archives</h3>
+    <div class="entry">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">20</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="tripdev-footer-main"><div><div class="tripdev-footer-brandline"><img src="/images/tripdev-logo.svg" alt="TripDev logo"/>TripDev</div><div class="tripdev-footer-tagline">Building and traveling in the AI era</div><p class="tripdev-footer-desc">A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</p></div><div class="tripdev-footer-col"><h4>Explore</h4><ul><li><a href="/build/">Build</a></li><li><a href="/travel/">Travel</a></li><li><a href="/think/">Think</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about/">About</a></li></ul></div><div class="tripdev-footer-col"><h4>Follow</h4><ul><li><a href="/atom.xml">Atom feed</a></li><li><a href="/rss2.xml">RSS feed</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/archives/">Archives</a></li></ul></div></div><div class="tripdev-footer-bottom"><span>&copy; 2026 TripDev &middot; top tier human. All rights reserved.</span><span>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &middot; Hosted on <a href="https://www.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a></span></div></footer>
+  
+<script src="/js/jquery-3.4.1.min.js"></script>
+
+
+<script src="/js/jquery.imagesloaded.min.js"></script>
+
+
+<script src="/js/gallery.js"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+<script>
+(function($){
+  $('.fancybox').fancybox();
+})(jQuery);
+</script>
+
+
+<div class="tripdev-ad-rail tripdev-ad-rail-left" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="tripdev-ad-rail tripdev-ad-rail-right" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div></body>
+</html>

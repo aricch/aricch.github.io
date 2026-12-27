@@ -10,7 +10,23 @@
   <rights>All rights reserved 2026, top tier human</rights>
   <subtitle>Building and traveling in the AI era</subtitle>
   <title>TripDev</title>
-  <updated>2026-12-25T17:10:00.000Z</updated>
+  <updated>2026-12-26T17:00:00.000Z</updated>
+  <entry>
+    <author>
+      <name>top tier human</name>
+    </author>
+    <category term="Build" scheme="https://tripdev.com/categories/build/"/>
+    <category term="ai" scheme="https://tripdev.com/tags/ai/"/>
+    <category term="rag" scheme="https://tripdev.com/tags/rag/"/>
+    <category term="search" scheme="https://tripdev.com/tags/search/"/>
+    <category term="retrieval" scheme="https://tripdev.com/tags/retrieval/"/>
+    <id>https://tripdev.com/2026/12/26/You%20Can%20Copy%20the%20SAG2%20Framework.%20You%20Can't%20Copy%20Its%20Judge/</id>
+    <link href="https://tripdev.com/2026/12/26/You%20Can%20Copy%20the%20SAG2%20Framework.%20You%20Can't%20Copy%20Its%20Judge/"/>
+    <published>2026-12-26T17:00:00.000Z</published>
+    <summary>I rebuilt SAG2's BM25-plus-expansion retrieval framework and ran it with three different evidence judges — an open-source reranker, Zev-1, and Jev-1.16 — on the same 971-document Chinese corpus. The framework is easy to copy. The judge is the whole product.</summary>
+    <title>You Can Copy the SAG2 Framework. You Can't Copy Its Judge</title>
+    <updated>2026-12-26T17:00:00.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>top tier human</name>
@@ -296,9 +312,9 @@
       <name>top tier human</name>
     </author>
     <category term="Think" scheme="https://tripdev.com/categories/think/"/>
+    <category term="science" scheme="https://tripdev.com/tags/science/"/>
     <category term="future" scheme="https://tripdev.com/tags/future/"/>
     <category term="longform" scheme="https://tripdev.com/tags/longform/"/>
-    <category term="science" scheme="https://tripdev.com/tags/science/"/>
     <id>https://tripdev.com/2025/11/04/Gravity%20as%20Artifact/</id>
     <link href="https://tripdev.com/2025/11/04/Gravity%20as%20Artifact/"/>
     <published>2025-11-04T13:31:55.000Z</published>
