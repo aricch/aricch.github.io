@@ -4,6 +4,95 @@
   
     
     <entry>
+      <title>Four Tools in One Night: Why This Site Now Ships Calculators, Not Just Articles</title>
+      <link href="/2026/12/27/Four%20Tools%20in%20One%20Night%20Why%20This%20Site%20Now%20Ships%20Calculators%20Not%20Just%20Articles/"/>
+      <url>/2026/12/27/Four%20Tools%20in%20One%20Night%20Why%20This%20Site%20Now%20Ships%20Calculators%20Not%20Just%20Articles/</url>
+      
+        <content type="html"><![CDATA[<p>Overnight into December 26, 2026, this site changed shape. It started the night as articles only — Build, Travel, Think — and ended it with a <a href="/tools/">Tools page</a> holding four working calculators and one reference table. No backend, no sign-up, no data collected: every tool is static HTML and JavaScript that runs entirely in your browser. That was not a redesign for its own sake. It was a bet about what a small website is for when AI answers can summarize almost anything it publishes.</p><span id="more"></span><h2 id="The-problem-with-only-publishing-articles"><a href="#The-problem-with-only-publishing-articles" class="headerlink" title="The problem with only publishing articles"></a>The problem with only publishing articles</h2><p>An article is easy to summarize. If I write 800 words explaining the Schengen 90&#x2F;180 rule, an AI overview can compress it into three sentences and the reader never visits. That is not a complaint — the summary is genuinely useful — but it means the article alone no longer earns the click.</p><p>A calculator is different. The rule can be summarized; <em>your</em> count cannot. How many days you have used in a rolling 180-day window depends on your trips, your dates, and whether entry and exit days both count (they do). Nobody can precompute that answer for you. The same logic holds for the other three: your emoji’s code point, your trip’s data needs, your passport’s entry requirement. Each tool answers a question that is only finished when a specific person supplies specific inputs.</p><p>So the rule for what got built was narrow: one question per tool, an answer in under a minute, and fine print stated on the page instead of hidden under it.</p><h2 id="What-shipped"><a href="#What-shipped" class="headerlink" title="What shipped"></a>What shipped</h2><table><thead><tr><th>Tool</th><th>The one question it answers</th></tr></thead><tbody><tr><td><a href="/schengen-calculator/">Schengen 90&#x2F;180 Calculator</a></td><td>How many days have I used, how many are left, and when is the earliest I can enter for a planned stay?</td></tr><tr><td><a href="/unicode-lookup/">Unicode and Emoji Code Point Lookup</a></td><td>What is this character’s code point, UTF-8&#x2F;UTF-16 bytes, and HTML&#x2F;CSS&#x2F;JS escapes — or which character is this code point?</td></tr><tr><td><a href="/esim-data-calculator/">eSIM Data Calculator</a></td><td>How many gigabytes does my trip actually need, and what plan size should I buy?</td></tr><tr><td><a href="/entry-requirements/">UK ETA vs ETIAS vs ESTA Checker</a></td><td>Which travel authorisation do I need, what does it cost, and where is the only official place to apply?</td></tr></tbody></table><p>Under them sits one reference table, the <a href="/2019/04/19/ASCII%20code%20lookup%20table/">ASCII code table</a> — a 2019 page that turned out to be this site’s only verified non-brand search asset, still drawing impressions years later. That old page is the evidence behind the whole bet: people search for lookup tables and calculators in a way they no longer search for essays, and a correct table keeps working while articles age.</p><h2 id="Tools-are-not-resources-and-neither-is-a-column"><a href="#Tools-are-not-resources-and-neither-is-a-column" class="headerlink" title="Tools are not resources, and neither is a column"></a>Tools are not resources, and neither is a column</h2><p>The first calculator shipped without any entry point — live, correct, and unreachable from the homepage. That mistake forced the taxonomy question. Is an ASCII table a tool? No: you look at it, you do not operate it. Is “Resources” a fourth column next to Build, Travel and Think? No again: those are topics, and a reference table about character codes belongs to Build while one about entry requirements belongs to Travel.</p><p>The answer was one Tools page with two sections — interactive tools you operate, reference tables you check — acting purely as an index. The articles stay in their columns; the page just makes the useful objects findable. Shipping the page is not shipping its entry point, and a tool nobody can navigate to might as well not exist.</p><h2 id="The-fine-print-is-part-of-the-tool"><a href="#The-fine-print-is-part-of-the-tool" class="headerlink" title="The fine print is part of the tool"></a>The fine print is part of the tool</h2><p>Each page states its limits where the answer appears, not in a footer nobody reads. The eSIM calculator’s per-activity rates are labeled planning estimates, not measurements, and it adds a buffer before naming a plan size. The entry-requirements checker carries a checked date, because fees move — UK ETA £20, ESTA $40.62, and ETIAS €20 but not open yet, planned for 2027 — and a stale fee table is worse than none. The Schengen calculator flags overstays and links the official EU calculator, because a rolling-window count is arithmetic, not legal advice.</p><p>That honesty is also the maintenance contract. A tool with a date on it can be rechecked; a tool pretending to be timeless quietly rots.</p><h2 id="What-this-does-not-prove-yet"><a href="#What-this-does-not-prove-yet" class="headerlink" title="What this does not prove yet"></a>What this does not prove yet</h2><p>None of this has traffic data behind it yet. The tools are days old, the site’s search baseline is small, and a calculator nobody finds is just a page. The honest claim is narrower: articles explain, tools finish a job, and reference tables get looked up for years. A small site that only explains is competing with every AI summary on the internet. A small site that also computes has a reason to be visited.</p><p>More tools will follow the same rule — one question, under a minute, fine print on the page. If there is a calculation you keep redoing by hand before a trip or in a terminal, that is exactly the kind of thing this page now exists for.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Build </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> tools </tag>
+            
+            <tag> indie-dev </tag>
+            
+            <tag> seo </tag>
+            
+            <tag> static-sites </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>A Permit That Does Not Exist Yet Already Has 150 Fake Websites</title>
+      <link href="/2026/12/27/A%20Permit%20That%20Does%20Not%20Exist%20Yet%20Already%20Has%20150%20Fake%20Websites/"/>
+      <url>/2026/12/27/A%20Permit%20That%20Does%20Not%20Exist%20Yet%20Already%20Has%20150%20Fake%20Websites/</url>
+      
+        <content type="html"><![CDATA[<p>ETIAS does not exist yet, in the only sense that matters to a traveller: you cannot apply for one. The European Union’s official ETIAS page says so in plain language — the system “is currently not in operation and no applications for travel authorisations are collected at this point,” and the EU will announce the start date several months before launch. The latest Commission plan, in a document dated December 1, 2026, puts entry into operations in the second quarter of 2027. That is a plan, not a date.</p><p>None of this has stopped the market. In October 2026 the UK travel association ABTA warned that European authorities had identified more than 150 websites offering ETIAS applications. Reported charges run from €50 to €178. The real fee, when the system opens, will be €20 — free for travellers under 18 or over 70. Every euro above that, paid today, buys an application to a system that has never accepted one.</p><span id="more"></span><h2 id="How-a-delay-becomes-a-storefront"><a href="#How-a-delay-becomes-a-storefront" class="headerlink" title="How a delay becomes a storefront"></a>How a delay becomes a storefront</h2><p>ETIAS — the European Travel Information and Authorisation System — is Europe’s version of the US ESTA: a short online authorisation for visa-exempt visitors to 30 European countries, checked against security databases before departure. It has been postponed repeatedly. The most recent target, the last quarter of 2026, disappeared from the official EU website in July 2026, and no replacement date has been announced. The authorisation is meant to sit on top of the Entry&#x2F;Exit System, the biometric border register that became fully operational in April 2026, and ABTA’s position is that ETIAS should not start until that system is working properly.</p><p>A long delay with a well-publicised name creates a specific kind of vacuum. Millions of travellers have heard they will need something called ETIAS. Search engines know they are looking. And the one page that can actually help them says, in effect: nothing to do here, come back in several months. That is honest, and it is also an invitation. Frontex, the EU border agency, warns that unofficial sites mimic the official site’s layout, use domain names designed to look official, and reuse copyrighted EU materials. An EU flag on the page proves nothing; the only official address is travel-europe.europa.eu&#x2F;etias, under the europa.eu domain, plus an official app that is not yet available.</p><p>The harm is not only the markup. An ETIAS application, when it exists, will ask for passport details, address, and occupation — exactly the bundle an identity thief wants. ABTA’s warning puts it bluntly: use one of these sites and “not only will you lose money, you are also putting your personal data at risk as well.” Some of the 150-plus sites may be would-be intermediaries planning to submit later; commercial intermediaries will be allowed to apply on a traveller’s behalf once ETIAS opens, for an extra fee the EU says should be reasonable. But an intermediary cannot file into a system that is not collecting applications, and taking passport data and payment now, against an unannounced launch, is not a service. It is a loan of your identity, with no receipt that matters.</p><h2 id="The-verification-problem-again"><a href="#The-verification-problem-again" class="headerlink" title="The verification problem, again"></a>The verification problem, again</h2><p>This is the same shape as a problem I keep meeting in travel tech. Earlier today I published <a href="/2026/12/27/A%20Fourth%20AI%20Trip%20Planner%20Promises%20Verified%20Places%20It%20Asked%20for%20My%20Email%20First/">a test of an AI trip planner</a> that markets “verified places” and showed no verifiable place before demanding an account. ETIAS is the governmental mirror image: a real system, honestly labelled as not yet open, surrounded by 150 storefronts wearing its uniform. In both cases the traveller’s task is identical and unreasonable — distinguish the claim of authority from authority itself, using nothing but a domain name and a date.</p><p>Governments are not blameless here. Every postponement announced without a firm new date, every stale page still saying “last quarter of 2026” — some official-adjacent pages still do — widens the gap the fake sites live in. The EU’s promise to announce the start several months ahead is the right policy, but a promise is not a presence. Until launch, the official page is a sign on an empty building, and the street around it is full of people selling tickets.</p><p>What would actually close the gap is boring: one canonical address, repeated everywhere; search platforms treating “apply for ETIAS” ads as fraudulent by definition while no application exists; and launch communication that leads with the fee and the domain, not the acronym. The UK government already states the rule plainly: “Any website selling ETIAS at this time is doing so fraudulently.”</p><h2 id="What-to-do-which-is-nothing"><a href="#What-to-do-which-is-nothing" class="headerlink" title="What to do, which is nothing"></a>What to do, which is nothing</h2><p>For a traveller planning a European trip in early 2027, the correct action today is no action. There is no application to file, no fee to pay, and no January 1 deadline, whatever a countdown clock on a commercial site says. When ETIAS opens — currently planned for the second quarter of 2027, with months of notice promised — it will cost €20 on the official site or app and last three years or until your passport expires. If you have already paid a site, dispute the charge with your card issuer and treat the passport details you handed over as exposed.</p><p>The deeper lesson is about timing. A permit that does not exist yet already has a fraud economy, because the announcement travelled faster than the system. In travel, as in AI products, the claim arrives first and the verification limps behind. The traveller who learns to ask “show me the official address, and show me that it is open” will be fine. Everyone else is shopping in a street of empty buildings.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Think </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> travel </tag>
+            
+            <tag> etias </tag>
+            
+            <tag> trust </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>A Fourth AI Trip Planner Promises Verified Places. It Asked for My Email First.</title>
+      <link href="/2026/12/27/A%20Fourth%20AI%20Trip%20Planner%20Promises%20Verified%20Places%20It%20Asked%20for%20My%20Email%20First/"/>
+      <url>/2026/12/27/A%20Fourth%20AI%20Trip%20Planner%20Promises%20Verified%20Places%20It%20Asked%20for%20My%20Email%20First/</url>
+      
+        <content type="html"><![CDATA[<p>Saferni, an AI trip planner that launched on Product Hunt on December 20, 2026, makes the exact promise my <a href="/2026/12/22/I%20Gave%20Three%20AI%20Trip%20Planners%20the%20Same%20Brief%20The%20Budget%20Math%20Failed%20First/">first planner comparison</a> found missing: “Every place verified, every price an honest estimate, every visa checked.” So I gave it the same brief — four days in Tokyo in March 2027, two adults, $1,500 for activities and food, ramen and architecture, one day trip, land at Haneda at 3pm, fly out at 6pm — as a guest, without registering. It produced no itinerary. Every route ended at an account wall, and the routes themselves revealed more than the marketing.</p><span id="more"></span><h2 id="Three-doors-all-locked"><a href="#Three-doors-all-locked" class="headerlink" title="Three doors, all locked"></a>Three doors, all locked</h2><p>The free-text box misparsed the brief in a way that would be funny if it were not the product’s core job: it took the destination to be “6pm on day 4,” while correctly extracting four days, March, and a budget tier. The result page offered no sample day and asked for a free account. The structured form did better on destination but has no fields for interests, a numeric budget, flight times, or a day trip — only destination, dates, travelers, and a Budget&#x2F;Comfort&#x2F;Luxury tier. It labeled March 10–13 as five days; it is four. Its entry-rules panel defaulted to a United Arab Emirates passport, presumably because the company is Dubai-based — reasonable for its home market, silent about everyone else until you register.</p><p>The on-site concierge chat parsed the brief best, restating the ramen, architecture, day trip, and $1,500 budget, and promising to verify visa, opening hours, and safety — though it dropped the Haneda arrival and departure times. Then, after two free questions, it required sign-in to keep talking. Even browsing ready-made journeys was rationed: opening the first Tokyo journey triggered “You’ve seen your 3 free packages for today,” on the first package I opened. Several Tokyo cards had no photo, just a green placeholder, and prices were single per-person totals in dirhams, excluding flights, labeled “Estimate — confirm before booking,” with no line items.</p><h2 id="The-pricing-is-honest-the-verification-is-a-slogan"><a href="#The-pricing-is-honest-the-verification-is-a-slogan" class="headerlink" title="The pricing is honest; the verification is a slogan"></a>The pricing is honest; the verification is a slogan</h2><p>To be fair, the pricing page is clearer than most. The free Wanderer plan needs no card and gives 50 AI credits a month — enough for about six quick plans or one full plan at 40 credits, with exports, edits, and visa checks priced per action. Paid tiers are 39 and 99 dirhams a month, and the annual-discount math on the page checks out. If you register, the free tier likely covers one real trip plan.</p><p>But “verified places” in guest view is marketing copy, not evidence. Journey cards show a photo (sometimes missing), place names, nights, a sight count, a price, and a visa tag. No verification badge, no source, no address, no rating, no last-checked date on any place I could reach. Opening hours — the thing verification would most usefully prove — appeared nowhere except in the concierge’s promise to check them later, behind the wall.</p><h2 id="What-the-fourth-planner-teaches"><a href="#What-the-fourth-planner-teaches" class="headerlink" title="What the fourth planner teaches"></a>What the fourth planner teaches</h2><p>The first three planners failed on arithmetic, access, and unpriced polish. Saferni fails earlier, at the door, while claiming to fix the exact weaknesses the others showed. That ordering matters: a planner that will not show one verified place, one opening hour, or one itemized price before registration is asking for trust in precisely the currency it advertises. Wonderplan at least showed day one. Wanderlog and Mindtrip generated full plans as guests. The cheapest test of a verification claim is a sample, and Saferni would not give one.</p><p>None of this proves the registered product is bad; the free tier costs nothing but an email, and the concierge’s parsing was the best of the four. It proves the claim is currently unverifiable from outside — which, for a product named after safety and sold on verification, is the one result it could not afford. The same lesson as <a href="/2026/12/23/Unlimited%20Has%20an%20Asterisk%20Pricing%20Travel%20eSIMs%20Across%20Three%20Providers/">the eSIM asterisks</a>: read what the fine print actually shows, not what the headline promises. Here, the fine print showed a locked door.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Travel </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> ai </tag>
+            
+            <tag> travel-tech </tag>
+            
+            <tag> trip-planning </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Free Airline Wi-Fi Has an Asterisk: The Membership Is the Price</title>
       <link href="/2026/12/26/Free%20Airline%20Wi-Fi%20Has%20an%20Asterisk%20The%20Membership%20Is%20the%20Price/"/>
       <url>/2026/12/26/Free%20Airline%20Wi-Fi%20Has%20an%20Asterisk%20The%20Membership%20Is%20the%20Price/</url>
@@ -20,13 +109,13 @@
       
         <tags>
             
-            <tag> travel-policy </tag>
-            
             <tag> airlines </tag>
             
             <tag> wifi </tag>
             
             <tag> starlink </tag>
+            
+            <tag> travel-policy </tag>
             
         </tags>
       
@@ -169,11 +258,11 @@
       
         <tags>
             
+            <tag> travel-policy </tag>
+            
             <tag> china </tag>
             
             <tag> visa </tag>
-            
-            <tag> travel-policy </tag>
             
         </tags>
       
@@ -312,9 +401,9 @@
       
         <tags>
             
-            <tag> translation </tag>
-            
             <tag> travel-tech </tag>
+            
+            <tag> translation </tag>
             
             <tag> gemini </tag>
             
@@ -341,9 +430,9 @@
       
         <tags>
             
-            <tag> pricing </tag>
-            
             <tag> travel-tech </tag>
+            
+            <tag> pricing </tag>
             
             <tag> esim </tag>
             
@@ -540,9 +629,9 @@
             
             <tag> experiments </tag>
             
-            <tag> geo </tag>
-            
             <tag> seo </tag>
+            
+            <tag> geo </tag>
             
         </tags>
       
@@ -594,11 +683,11 @@
       
         <tags>
             
+            <tag> indie-dev </tag>
+            
             <tag> automation </tag>
             
             <tag> github-pages </tag>
-            
-            <tag> indie-dev </tag>
             
         </tags>
       
@@ -683,9 +772,9 @@
             
             <tag> experiments </tag>
             
-            <tag> geo </tag>
-            
             <tag> seo </tag>
+            
+            <tag> geo </tag>
             
         </tags>
       
