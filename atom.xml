@@ -10,7 +10,22 @@
   <rights>All rights reserved 2026, top tier human</rights>
   <subtitle>Building and traveling in the AI era</subtitle>
   <title>TripDev</title>
-  <updated>2026-12-27T17:20:00.000Z</updated>
+  <updated>2026-12-28T17:10:00.000Z</updated>
+  <entry>
+    <author>
+      <name>top tier human</name>
+    </author>
+    <category term="Think" scheme="https://tripdev.com/categories/think/"/>
+    <category term="travel" scheme="https://tripdev.com/tags/travel/"/>
+    <category term="trust" scheme="https://tripdev.com/tags/trust/"/>
+    <category term="ai-agents" scheme="https://tripdev.com/tags/ai-agents/"/>
+    <id>https://tripdev.com/2026/12/28/AI%20Plans%20the%20Trip%20Nobody%20Lets%20It%20Pay/</id>
+    <link href="https://tripdev.com/2026/12/28/AI%20Plans%20the%20Trip%20Nobody%20Lets%20It%20Pay/"/>
+    <published>2026-12-28T17:10:00.000Z</published>
+    <summary>Phocuswright says 52% of U.S. travelers used AI to plan a trip in the past year and about 2% booked through an AI platform. The gap is not a technology lag. Checkout is where liability changes hands, and travelers know it.</summary>
+    <title>AI Plans the Trip. Nobody Lets It Pay.</title>
+    <updated>2026-12-28T17:10:00.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>top tier human</name>
@@ -78,8 +93,8 @@
       <name>top tier human</name>
     </author>
     <category term="Think" scheme="https://tripdev.com/categories/think/"/>
-    <category term="ai" scheme="https://tripdev.com/tags/ai/"/>
     <category term="travel" scheme="https://tripdev.com/tags/travel/"/>
+    <category term="ai" scheme="https://tripdev.com/tags/ai/"/>
     <category term="pricing" scheme="https://tripdev.com/tags/pricing/"/>
     <id>https://tripdev.com/2026/12/26/Airlines%20Let%20AI%20Set%20the%20Fare%20Early%20Bookers%20May%20Pay%20More/</id>
     <link href="https://tripdev.com/2026/12/26/Airlines%20Let%20AI%20Set%20the%20Fare%20Early%20Bookers%20May%20Pay%20More/"/>
