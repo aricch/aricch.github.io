@@ -21,6 +21,17 @@
       <pubDate>Mon, 28 Dec 2026 17:10:00 GMT</pubDate>
     </item>
     <item>
+      <title>The Scanner That Kept the Page Numbers: Nine Versions of a Local Document Pipeline</title>
+      <link>https://tripdev.com/2026/12/28/The%20Scanner%20That%20Kept%20the%20Page%20Numbers%20Nine%20Versions%20of%20a%20Local%20Document%20Pipeline/</link>
+      <description>A local photo-to-scan pipeline went through nine versions, from pure OpenCV to UVDoc and GeoTr. The commercial reference cropped the margins; the winning setup kept question numbers, page numbers, and geometry labels at half a second a page.</description>
+      <author>top tier human</author>
+      <category domain="https://tripdev.com/categories/build/">Build</category>
+      <category domain="https://tripdev.com/tags/computer-vision/">computer-vision</category>
+      <category domain="https://tripdev.com/tags/local-ai/">local-ai</category>
+      <category domain="https://tripdev.com/tags/engineering/">engineering</category>
+      <pubDate>Mon, 28 Dec 2026 17:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Four Tools in One Night: Why This Site Now Ships Calculators, Not Just Articles</title>
       <link>https://tripdev.com/2026/12/27/Four%20Tools%20in%20One%20Night%20Why%20This%20Site%20Now%20Ships%20Calculators%20Not%20Just%20Articles/</link>
       <description>In one night TripDev went from articles only to four free browser tools and a reference table. The reason is simple — an AI answer can summarize an article, but it cannot run your numbers for you.</description>
@@ -72,8 +83,8 @@
       <description>Airline AI pricing is overturning the oldest rule in airfare — book early, pay less. The evidence is real but narrower than the headline, and the fight now is over who sets the corridor the algorithm prices inside.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/think/">Think</category>
-      <category domain="https://tripdev.com/tags/travel/">travel</category>
       <category domain="https://tripdev.com/tags/ai/">ai</category>
+      <category domain="https://tripdev.com/tags/travel/">travel</category>
       <category domain="https://tripdev.com/tags/pricing/">pricing</category>
       <pubDate>Sat, 26 Dec 2026 17:10:00 GMT</pubDate>
     </item>

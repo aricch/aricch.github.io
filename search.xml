@@ -33,6 +33,35 @@
     
     
     <entry>
+      <title>The Scanner That Kept the Page Numbers: Nine Versions of a Local Document Pipeline</title>
+      <link href="/2026/12/28/The%20Scanner%20That%20Kept%20the%20Page%20Numbers%20Nine%20Versions%20of%20a%20Local%20Document%20Pipeline/"/>
+      <url>/2026/12/28/The%20Scanner%20That%20Kept%20the%20Page%20Numbers%20Nine%20Versions%20of%20a%20Local%20Document%20Pipeline/</url>
+      
+        <content type="html"><![CDATA[<p>The commercial reference scan looked cleaner than mine and was worse. It had white backgrounds, black text, no show-through from the reverse side of the page — and it had cropped the right parenthesis, the angle notation ∠BOD, and the E and A labels on a geometry figure. That failure set the actual goal for nine versions of a local document-scanning pipeline: flatten a photographed workbook spread, remove the ghost text bleeding through thin paper, and keep every margin character the reference threw away. The winner was not the biggest model. It was UVDoc with a deskew step and two tuned numbers, at about half a second a page on a consumer GPU — twice as fast as GeoTr, with text straightness the eye could not tell apart.</p><span id="more"></span><h2 id="The-test-page-was-designed-to-be-unfair"><a href="#The-test-page-was-designed-to-be-unfair" class="headerlink" title="The test page was designed to be unfair"></a>The test page was designed to be unfair</h2><p>The benchmark was a slanted phone photo of an open workbook: two pages of white paper against white paper, fingers on the edge, a dark vertical gutter fold, paper arching away from the spine, uneven indoor light, and heavy show-through — reverse-side print and pencil marks ghosting through thin stock. Five separate problems, each of which breaks a different naive approach. Color thresholding cannot find the page boundary when both sides are white. A four-corner perspective transform cannot flatten a curve. Global binarization turns lighting gradients into black blotches. And the gutter fold looks, to a local threshold, exactly like ink.</p><p>The pipeline was built as a small workbench rather than a script — FastAPI backend, Vue front end, PDF export — with one decision that paid for itself repeatedly: the scan endpoint returns diagnostic headers naming the actual flattening backend, the deskew angle, and the elapsed time. Every parameter change could be verified against what really ran, instead of what the UI claimed. When a model weight was missing or failed to load, the pipeline degraded to a working baseline instead of dying. Both choices sound mundane. Both prevented hours of tuning against a cached or silently fallen-back path.</p><h2 id="What-nine-versions-taught"><a href="#What-nine-versions-taught" class="headerlink" title="What nine versions taught"></a>What nine versions taught</h2><p>Version one was pure CPU: background division to flatten the lighting, then Sauvola local thresholding with a window of 31 and soft binarization. Show-through removal was surprisingly clean. Version two tested the obvious fix for the gutter shadow — widen the Sauvola window to 55 — and made it worse, amplifying the spine’s dark band into a black stain. Local darkness needs illumination normalization before thresholding, not a bigger window. That single negative result is worth more than most tuning folklore.</p><p>UVDoc brought real curve flattening at roughly half a second a page, and two traps. Dropping the Sauvola k value to 0.120 resurrected all the show-through; it took k back at 0.28, settling at 0.26, to bury it again. And with no pre-crop, the padding ratio silently did nothing — the sampling grid pulled content out of bounds and left a slight tilt. A parameter that exists but is disconnected is worse than no parameter, because you tune it and believe the result.</p><p>Versions five and six added grid expansion plus projection-variance deskew, overshot — a forced margin floor plus a generous UI slider dragged the neighboring page back into frame — then removed the floor and landed on padding 0.020. That was the first configuration that kept margins, killed show-through, and straightened text at once.</p><p>Versions seven through nine chased the sharp fold at the top title with GeoTr and a front segmentation model, and mostly produced engineering scar tissue: a constructor that needs num_attn_layers set explicitly to match pretrained weights, PyTorch 2.6 changing the weights_only default under torch.load, a weights download that returned an HTML redirect page and failed with “invalid load key ‘&lt;’”, checkpoint keys carrying a model. prefix, and a segmentation mask whose black background, fed into Sauvola, grew a jagged black frame around every page — fixed by white-fill plus two-stage edge cleanup. GeoTr worked, at about one second a page, and straightened no better than UVDoc. The segmentation front-end earned its place; the heavier flattener did not.</p><h2 id="The-boundary-is-physical-and-that-is-useful"><a href="#The-boundary-is-physical-and-that-is-useful" class="headerlink" title="The boundary is physical, and that is useful"></a>The boundary is physical, and that is useful</h2><p>The remaining flaw is honest: a sharp vertical crease near the top still bends slightly. The open models predict a deformation grid at 288 to 712 pixels, which handles broad arching beautifully and has a sampling ceiling for high-frequency folds. The fix is not a bigger network. It is a text-baseline local straightening pass after grid flattening — using the one signal that defines “straight” for a document, the lines of text themselves.</p><p>Five principles survived all nine versions. Build diagnostic headers before tuning anything. Tune by mechanism, not by widening windows. Fix the outer frame before deskewing, because out-of-bounds sampling corrupts the projection statistics the angle search depends on. Validate weight files by size and header bytes, and handle key prefixes and loader defaults explicitly. And never feed a black-background mask into adaptive binarization.</p><p>The reference scan is still cleaner. Mine keeps the page numbers. For a document pipeline, that is the whole argument: <a href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/">verification over polish</a>, and a result you can check character by character.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Build </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> computer-vision </tag>
+            
+            <tag> local-ai </tag>
+            
+            <tag> engineering </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Four Tools in One Night: Why This Site Now Ships Calculators, Not Just Articles</title>
       <link href="/2026/12/27/Four%20Tools%20in%20One%20Night%20Why%20This%20Site%20Now%20Ships%20Calculators%20Not%20Just%20Articles/"/>
       <url>/2026/12/27/Four%20Tools%20in%20One%20Night%20Why%20This%20Site%20Now%20Ships%20Calculators%20Not%20Just%20Articles/</url>
@@ -169,9 +198,9 @@
       
         <tags>
             
-            <tag> travel </tag>
-            
             <tag> ai </tag>
+            
+            <tag> travel </tag>
             
             <tag> pricing </tag>
             
