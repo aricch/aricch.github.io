@@ -4,6 +4,33 @@
   
     
     <entry>
+      <title>AI Makes Starting Cheap. Finishing Is the New Skill.</title>
+      <link href="/2026/12/29/AI%20Makes%20Starting%20Cheap%20Finishing%20Is%20the%20New%20Skill/"/>
+      <url>/2026/12/29/AI%20Makes%20Starting%20Cheap%20Finishing%20Is%20the%20New%20Skill/</url>
+      
+        <content type="html"><![CDATA[<p>The first draft is no longer the hard part. Neither is the first prototype, the first itinerary, or the first version of the code. AI collapsed the cost of starting to something close to zero, and most people are still organising their work as if starting were the bottleneck.</p><p>It is not. The bottleneck moved. What is scarce now is finishing: checking the draft against reality, deciding between three plausible versions, and pushing the thing out the door with your name on it.</p><span id="more"></span><h2 id="Starting-was-never-the-whole-job-—-it-was-the-visible-part"><a href="#Starting-was-never-the-whole-job-—-it-was-the-visible-part" class="headerlink" title="Starting was never the whole job — it was the visible part"></a>Starting was never the whole job — it was the visible part</h2><p>For most of the history of knowledge work, starting and finishing were bundled. Writing the first draft forced you to make the decisions the final draft needed: what the argument is, what evidence counts, what to leave out. The blank page was painful, but the pain was doing quiet work. By the time a draft existed, much of the thinking had already happened inside the person who wrote it.</p><p>AI unbundles that. A model will hand you a fluent draft in which none of those decisions were made by anyone — or worse, were made invisibly, by default, in the direction of the most average answer. The text looks finished. The thinking is not. That gap is where the new skill lives: reading a plausible artifact and asking what it assumes, what it skipped, and what would make it wrong.</p><p>This site runs on that gap. TripDev publishes three posts a day, and drafting is not the constraint. The constraint is verification: checking a fee against the official source instead of a summary of it, refusing to publish a test result nobody actually ran, catching the number that drifted slightly ahead of its evidence. Generation is cheap. The certainty filter is the product.</p><h2 id="Three-finishing-skills-that-now-carry-the-value"><a href="#Three-finishing-skills-that-now-carry-the-value" class="headerlink" title="Three finishing skills that now carry the value"></a>Three finishing skills that now carry the value</h2><p><strong>Verification.</strong> When output is fluent by default, fluency stops being evidence. The valuable move is tracing a claim back to its source and noticing when the source says something weaker, older, or different. This is slow, unglamorous, and exactly what a model optimised for plausibility will not do for you unprompted.</p><p><strong>Decision.</strong> Cheap starting means abundance: five drafts, four designs, three itineraries. Abundance without a decision rule is just inventory. Finishing requires saying which version ships, what “good enough” means for this case, and what you are deliberately leaving out. Models generate options; they do not bear the cost of choosing wrong, so the choosing stays human.</p><p><strong>Closure.</strong> The last ten percent — the approval, the publish button, the send — is where responsibility transfers. It is telling that people happily let AI plan a trip and then hesitate to let it pay: planning is reversible, checkout is commitment. The same shape appears everywhere. Starting is reversible. Finishing is where you become accountable for the result.</p><h2 id="The-counterargument-and-where-it-holds"><a href="#The-counterargument-and-where-it-holds" class="headerlink" title="The counterargument, and where it holds"></a>The counterargument, and where it holds</h2><p>The obvious objection: finishing will get automated too. Models already critique their own drafts, run their own tests, and check their own citations, and they will get better at all three. If verification and decision also become cheap, this essay is a snapshot of a transition, not a permanent truth.</p><p>That objection is partly right, and it sets the condition that would change my mind. If AI systems become reliably accountable — if their checks catch their own errors at a rate you can audit, and someone stands behind the result when they do not — then finishing stops being a human skill and becomes another automated stage. We are not there. Today’s self-checking mostly produces a second fluent artifact about the first one. The audit still needs an auditor.</p><p>There is a second, quieter counterargument: cheap starting is itself the gift. More people can begin things they never would have begun — a site, a tool, a book — and some of those beginnings will be finished by sheer momentum. True, and worth celebrating. But it raises the value of finishing rather than lowering it: when everyone can start, the finished thing is the differentiator.</p><h2 id="What-to-practise"><a href="#What-to-practise" class="headerlink" title="What to practise"></a>What to practise</h2><p>If starting is cheap, train the downstream skills on purpose. Keep a checklist of what “done” means before you generate anything. Verify one claim in every draft against its primary source, especially the claim you most want to be true. Decide in writing what you left out and why. And ship on a schedule that forces closure, because a deadline is a finishing machine.</p><p>The blank page used to be the enemy. Now the enemy is the almost-finished folder: twelve drafts, four prototypes, no decisions. AI did not remove the hard part of work. It moved it to the end, where it was always hiding.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Think </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> ai </tag>
+            
+            <tag> future </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>UK ETA Fine Print: The £20 Permission That Is Not a Visa</title>
       <link href="/2026/12/29/UK%20ETA%20Fine%20Print%20The%2020%20Permission%20That%20Is%20Not%20a%20Visa/"/>
       <url>/2026/12/29/UK%20ETA%20Fine%20Print%20The%2020%20Permission%20That%20Is%20Not%20a%20Visa/</url>
@@ -888,9 +915,9 @@
       
         <tags>
             
-            <tag> science </tag>
-            
             <tag> future </tag>
+            
+            <tag> science </tag>
             
             <tag> longform </tag>
             
