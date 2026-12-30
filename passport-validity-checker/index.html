@@ -1,0 +1,983 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <title>Passport Validity Checker: The 6-Month Rule by Destination | TripDev</title>
+  <meta name="author" content="top tier human">
+  
+  <meta name="description" content="Free passport validity checker and calculator. Pick a destination, enter your passport expiry and trip dates, and see pass or fail, how many days you are short, and the date your passport must be valid until. Rules checked against official sources on 30 December 2026.">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <meta property="og:title" content="Passport Validity Checker: The 6-Month Rule by Destination"/>
+  <meta property="og:site_name" content="TripDev"/>
+
+  
+    <meta property="og:image" content=""/>
+  
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/tripdev-logo.svg">
+  <meta name="theme-color" content="#eef6f5">
+  
+    <link rel="alternate" href="/atom.xml" title="TripDev" type="application/atom+xml"><link rel="alternate" href="/rss2.xml" title="TripDev" type="application/rss+xml">
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+
+<meta name="generator" content="Hexo 8.1.0">  <link rel="canonical" href="https://tripdev.com/passport-validity-checker/">
+
+<style>
+.tripdev-ad-rail{display:none}
+@media (min-width:1520px){
+  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
+}
+@media (min-width:1760px){
+  .tripdev-ad-rail{width:160px}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
+}
+.tripdev-ad-rail ins{display:block;width:100%;height:600px}
+.tripdev-ad-bottom{margin:24px 0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<style>
+:root{
+  --td-navy:#102a43;
+  --td-navy-2:#163a5c;
+  --td-teal:#0d9488;
+  --td-teal-dark:#0b7285;
+  --td-amber:#f59e0b;
+  --td-ink:#243b53;
+  --td-body:#334e68;
+  --td-muted:#627d98;
+  --td-border:#dbe4ea;
+  --td-card-shadow:0 10px 30px rgba(16,42,67,.08);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 420px at 15% -80px, rgba(13,148,136,.14), rgba(13,148,136,0) 60%),
+    radial-gradient(900px 420px at 85% -80px, rgba(16,42,67,.12), rgba(16,42,67,0) 60%),
+    linear-gradient(180deg,#e9eff3 0,#f3f5f7 460px);
+  color:var(--td-body);
+  font-size:15px;
+}
+::selection{background:rgba(13,148,136,.28)}
+a{color:var(--td-teal-dark)}
+a:hover{color:var(--td-teal);text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid rgba(245,158,11,.65);outline-offset:2px}
+
+/* ---- Brand header bar ---- */
+#header{
+  position:static;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  box-sizing:border-box;
+  margin:22px auto 34px;padding:16px 22px;
+  background:linear-gradient(120deg,#ffffff 0%,#eef6f5 60%,#e7f0f4 130%);
+  border:1px solid #cfdee6;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(16,42,67,.13);
+  text-shadow:none;
+}
+#header .alignleft{float:none;display:flex;align-items:center;gap:14px;min-width:0}
+.tripdev-logo{flex:0 0 auto;line-height:0;border-radius:13px}
+.tripdev-logo img{width:52px;height:52px;border-radius:13px;box-shadow:0 6px 16px rgba(16,42,67,.25)}
+#header h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+#header h1 a{color:var(--td-navy)}
+#header h1 a:hover{color:var(--td-teal-dark);text-decoration:none}
+#header h2{margin-top:5px;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.02em}
+#header h2 a{color:#0f766e}
+#header h2 a:hover{color:var(--td-navy);text-decoration:none}
+#header #main-nav{float:none;font-family:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1}
+#header #main-nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+#header #main-nav li{float:none;margin:0}
+#header #main-nav a{
+  display:inline-block;padding:9px 14px;border-radius:999px;
+  color:#33566e;font-size:14.5px;font-weight:700;letter-spacing:.01em;
+  transition:background .15s ease,color .15s ease;
+}
+#header #main-nav a:hover{background:#e0eeeb;color:var(--td-navy);text-decoration:none}
+#header #main-nav a.tripdev-nav-active{background:var(--td-teal);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.35)}
+#header #main-nav a.tripdev-nav-active:hover{background:#0f766e;color:#fff}
+
+/* ---- Cards, articles, sidebar ---- */
+article,#sidebar .widget{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);
+}
+article header .title{font-weight:750;letter-spacing:-.01em}
+article header .title a{color:var(--td-navy)}
+article header .title a:hover{color:var(--td-teal-dark)}
+article header time{color:var(--td-teal);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.82em}
+article .entry{font-size:15.5px;line-height:1.75;color:var(--td-body)}
+article .entry h1,article .entry h2{color:var(--td-navy);font-weight:750;border-bottom:2px solid rgba(13,148,136,.25)}
+article .entry h3,article .entry h4{color:var(--td-navy);font-weight:700}
+article .entry blockquote{
+  border:none;border-left:4px solid var(--td-amber);background:#fffaf0;
+  padding:14px 22px;text-align:left;border-radius:0 12px 12px 0;
+}
+article footer{border-top:1px solid var(--td-border)}
+article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
+#sidebar .widget .title{
+  color:var(--td-navy);font-weight:750;font-size:1.02em;
+  border-bottom:1px solid var(--td-border);position:relative;padding-left:34px;
+}
+#sidebar .widget .title:before{
+  content:"";position:absolute;left:20px;top:50%;transform:translateY(-50%);
+  width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--td-teal),var(--td-amber));
+}
+#sidebar .widget .entry{font-size:.95em}
+#sidebar .search input{
+  border:1px solid var(--td-border);border-radius:12px;padding:12px 15px;
+  box-shadow:var(--td-card-shadow);color:var(--td-ink);
+}
+#sidebar .search input:focus{border-color:var(--td-teal);outline:none;box-shadow:0 0 0 3px rgba(13,148,136,.22)}
+#pagination a{border-radius:10px;background:#fff;border:1px solid var(--td-border);color:var(--td-navy);font-weight:700;box-shadow:var(--td-card-shadow)}
+#pagination a:hover{background:var(--td-navy);color:#fff}
+
+/* ---- Comments card (match article cards) ---- */
+#comment{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);padding:22px 26px;margin-bottom:34px;
+}
+#comment .title{color:var(--td-navy);font-weight:750;font-size:1.25em;margin-bottom:12px}
+
+/* ---- Footer ---- */
+#footer{
+  box-sizing:border-box;margin:8px auto 44px;padding:20px 24px;
+  background:linear-gradient(120deg,#eef6f5,#e7f0f4);
+  border:1px solid #cfdee6;
+  border-radius:16px;color:#486581;text-align:center;text-shadow:none;
+  box-shadow:0 10px 26px rgba(16,42,67,.10);
+}
+#footer a{color:var(--td-navy);font-weight:700}
+.tripdev-footer-main{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px;text-align:left;padding:6px 6px 18px}
+.tripdev-footer-brandline{display:flex;align-items:center;gap:10px;color:var(--td-navy);font-size:1.2em;font-weight:800}
+.tripdev-footer-brandline img{width:34px;height:34px;border-radius:9px}
+.tripdev-footer-tagline{margin-top:2px;color:var(--td-teal-dark);font-weight:650}
+.tripdev-footer-desc{margin:10px 0 0;color:var(--td-muted);line-height:1.6;max-width:42ch}
+.tripdev-footer-col h4{margin:2px 0 12px;font-size:.82em;letter-spacing:.12em;text-transform:uppercase;color:var(--td-muted)}
+.tripdev-footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.tripdev-footer-col a{color:var(--td-body);font-weight:600;text-decoration:none}
+.tripdev-footer-col a:hover{color:var(--td-teal);text-decoration:underline}
+.tripdev-footer-bottom{border-top:1px solid var(--td-border);padding:16px 6px 2px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;color:var(--td-muted);font-size:.92em;text-align:left}
+.tripdev-footer-bottom a{color:var(--td-teal-dark);font-weight:650;text-decoration:none}
+.tripdev-footer-bottom a:hover{text-decoration:underline}
+@media screen and (max-width:760px){
+  .tripdev-footer-main{grid-template-columns:1fr;gap:20px}
+  .tripdev-footer-bottom{flex-direction:column;gap:4px}
+}
+/* ---- Small screens ---- */
+@media screen and (max-width:760px){
+  #header{flex-direction:column;align-items:flex-start;gap:14px;padding:16px 18px;top:8px;border-radius:16px}
+  #header h1{font-size:29px}
+  .tripdev-logo img{width:44px;height:44px}
+  #header #main-nav a{padding:8px 11px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #header #main-nav a{transition:none}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tripdev.com/#organization","name":"TripDev","url":"https://tripdev.com/","logo":{"@type":"ImageObject","url":"https://tripdev.com/images/tripdev-logo.svg"}},{"@type":"WebSite","@id":"https://tripdev.com/#website","name":"TripDev","alternateName":["tripdev.com","TripDev — Building and traveling in the AI era"],"url":"https://tripdev.com/","description":"A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.","publisher":{"@id":"https://tripdev.com/#organization"},"inLanguage":"en"}]}</script></head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft"><a class="tripdev-logo" href="/" aria-label="TripDev home"><img src="/images/tripdev-logo.svg" alt="TripDev logo" width="52" height="52"></a>
+  <h1><a href="/">TripDev</a></h1>
+  <h2><a href="/">Building and traveling in the AI era</a></h2>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/">Home</a></li>
+    
+      
+    
+      <li><a href="/build/">Build</a></li>
+    
+      <li><a href="/travel/">Travel</a></li>
+    
+      <li><a href="/think/">Think</a></li>
+    
+      <li><a href="/tools/">Tools</a></li>
+    
+      <li><a href="/about/">About</a></li>
+    
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div id="content" class="inner">
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="page-" class="h-entry page" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">Passport Validity Checker: The 6-Month Rule by Destination</h1>
+  
+
+    </header>
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p>There is no single “6-month rule”. Depending on where you are going, your passport must be valid <strong>6 months after arrival, 6 months after you leave, 3 months after you leave (Schengen, plus issued within the last 10 years), or simply for your whole stay</strong>. This checker applies the rule for your destination to your dates and tells you pass or fail, by how many days, and the exact date your passport must be valid until. It runs entirely in your browser — no sign-up, and nothing you enter is sent anywhere. Rules checked against official sources on <strong>30 December 2026</strong>.</p>
+<div id="passport-checker" style="margin:1.5rem 0;padding:1.25rem 1.5rem;border:1px solid #cfe3e0;border-radius:12px;background:#f4faf9;">
+<p style="margin:0 0 .75rem;font-weight:700;color:#123a4d;">Check your passport against your trip</p>
+<p style="margin:0 0 .5rem;"><label>Destination
+<select id="pv-dest" style="padding:.45rem;border:1px solid #b9d4d0;border-radius:6px;max-width:100%;">
+<option value="schengen">Schengen Area (most of Europe)</option>
+<option value="uk">United Kingdom</option>
+<option value="ireland">Ireland</option>
+<option value="us">United States</option>
+<option value="canada">Canada</option>
+<option value="mexico">Mexico</option>
+<option value="brazil">Brazil</option>
+<option value="thailand">Thailand</option>
+<option value="singapore">Singapore</option>
+<option value="malaysia">Malaysia</option>
+<option value="indonesia">Indonesia</option>
+<option value="vietnam">Vietnam</option>
+<option value="philippines">Philippines</option>
+<option value="japan">Japan</option>
+<option value="south-korea">South Korea</option>
+<option value="china">China</option>
+<option value="india">India</option>
+<option value="uae">United Arab Emirates</option>
+<option value="qatar">Qatar</option>
+<option value="turkiye">Türkiye</option>
+<option value="egypt">Egypt</option>
+<option value="sri-lanka">Sri Lanka</option>
+<option value="australia">Australia</option>
+<option value="new-zealand">New Zealand</option>
+<option value="south-africa">South Africa</option>
+<option value="kenya">Kenya</option>
+<option value="nepal">Nepal</option>
+<option value="cambodia">Cambodia</option>
+<option value="laos">Laos</option>
+<option value="myanmar">Myanmar</option>
+</select></label></p>
+<p style="margin:0 0 .5rem;"><label>Passport issue date <input type="date" id="pv-issue" style="padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="margin-left:1rem;">Passport expiry date <input type="date" id="pv-expiry" style="padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label></p>
+<p style="margin:0 0 .5rem;"><label>Arrival date <input type="date" id="pv-arrival" style="padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="margin-left:1rem;">Departure date (you leave) <input type="date" id="pv-departure" style="padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label></p>
+<div id="pv-result" style="margin:1rem 0;padding:1rem;border-radius:8px;background:#fff;border:1px solid #dcebe8;"></div>
+<p style="margin:0;"><button type="button" id="pv-share" style="padding:.45rem .9rem;border:1px solid #0e7c86;border-radius:8px;background:#fff;color:#0e7c86;cursor:pointer;">Copy shareable result link</button>
+<span id="pv-share-note" style="margin-left:.5rem;color:#456;"></span></p>
+<p style="margin:.75rem 0 0;color:#456;font-size:.92em;">The share link carries only the destination and the four dates — never a name or passport number. This is a planning check, not a guarantee: the destination government and your airline make the final call, and airlines are sometimes stricter than the border rule.</p>
+</div>
+
+<h2 id="Travel-authorisation-expiry-ETA-ESTA-ETIAS-and-the-TDAC-window"><a href="#Travel-authorisation-expiry-ETA-ESTA-ETIAS-and-the-TDAC-window" class="headerlink" title="Travel authorisation expiry: ETA, ESTA, ETIAS and the TDAC window"></a>Travel authorisation expiry: ETA, ESTA, ETIAS and the TDAC window</h2><p>A UK ETA, an ESTA and (when it opens) an ETIAS are all tied to the passport you applied with. Each lasts its full term <strong>or until that passport expires, whichever comes first</strong> — renew the passport and the authorisation dies with it. Thailand’s TDAC is different: it is per trip, free, and submitted shortly before arrival.</p>
+<div id="auth-expiry" style="margin:1.5rem 0;padding:1.25rem 1.5rem;border:1px solid #cfe3e0;border-radius:12px;background:#f4faf9;">
+<p style="margin:0 0 .75rem;font-weight:700;color:#123a4d;">When does my authorisation actually expire?</p>
+<p style="margin:0 0 .5rem;"><label>Authorisation
+<select id="pv-auth" style="padding:.45rem;border:1px solid #b9d4d0;border-radius:6px;">
+<option value="eta">UK ETA — 2 years</option>
+<option value="esta">US ESTA — 2 years</option>
+<option value="etias">ETIAS — 3 years (not started yet)</option>
+</select></label>
+<label style="margin-left:1rem;">Approval date <input type="date" id="pv-auth-date" style="padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label></p>
+<div id="pv-auth-result" style="margin:1rem 0;padding:1rem;border-radius:8px;background:#fff;border:1px solid #dcebe8;"></div>
+<p style="margin:0 0 .5rem;font-weight:700;color:#123a4d;">Thailand TDAC window</p>
+<p style="margin:0 0 .5rem;"><label>Arrival in Thailand <input type="date" id="pv-tdac-arrival" style="padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label></p>
+<div id="pv-tdac-result" style="margin:1rem 0 0;padding:1rem;border-radius:8px;background:#fff;border:1px solid #dcebe8;"></div>
+</div>
+
+<p><strong>ETIAS has not started yet.</strong> As of December 2026 the EU system is not in operation and collects no applications; the EU says the start date will be announced several months in advance (reporting points to the second quarter of 2027). Do not apply — or pay — on any third-party site claiming to sell ETIAS today. The calculator above only shows how its 3-year validity would interact with your passport once it exists. Fees, validity and the only official application sites for all three systems are compared in our <a href="/entry-requirements/">UK ETA vs ETIAS vs ESTA checker</a>.</p>
+<h2 id="Passport-validity-rules-by-destination-checked-30-December-2026"><a href="#Passport-validity-rules-by-destination-checked-30-December-2026" class="headerlink" title="Passport validity rules by destination (checked 30 December 2026)"></a>Passport validity rules by destination (checked 30 December 2026)</h2><table>
+<thead>
+<tr>
+<th>Destination</th>
+<th>Passport must be valid</th>
+<th>Blank pages</th>
+<th>Official source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Schengen Area (most of Europe)</td>
+<td>3 months after you leave</td>
+<td>2 (visa applicants)</td>
+<td><a target="_blank" rel="noopener" href="https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm">Your Europe (EU)</a></td>
+</tr>
+<tr>
+<td>United Kingdom</td>
+<td>Valid for your whole stay</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://www.gov.uk/standard-visitor/print">GOV.UK Standard Visitor</a></td>
+</tr>
+<tr>
+<td>Ireland</td>
+<td>6 months after you leave</td>
+<td>2 (visa applicants)</td>
+<td><a target="_blank" rel="noopener" href="https://www.irishimmigration.ie/at-the-border/entry-for-non-eu-non-eea-non-swiss-and-non-uk-nationals/">Irish Immigration &#x2F; embassy checklist</a></td>
+</tr>
+<tr>
+<td>United States</td>
+<td>6 months after you leave</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://fam.state.gov/fam/09FAM/09FAM040309.html">US State Dept 9 FAM 403.9-3</a></td>
+</tr>
+<tr>
+<td>Canada</td>
+<td>Valid for your whole stay</td>
+<td>1 (visa-required)</td>
+<td><a target="_blank" rel="noopener" href="https://www.canada.ca/en/immigration-refugees-citizenship/services/passport-travel-document.html">IRCC (Canada)</a></td>
+</tr>
+<tr>
+<td>Mexico</td>
+<td>Valid for your whole stay</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://consulmex.sre.gob.mx/montreal/en/foreigners/visa/355-what-documents-do-i-need-to-enter-mexico">Mexican consulate (SRE)</a></td>
+</tr>
+<tr>
+<td>Brazil</td>
+<td>6 months after arrival</td>
+<td>2 (consular visa)</td>
+<td><a target="_blank" rel="noopener" href="https://www.gov.br/mre/pt-br/embaixada-atenas/visitor-visa-vivis-atualizado-pdf-junho-2026.pdf">gov.br visitor visa (VIVIS)</a></td>
+</tr>
+<tr>
+<td>Thailand</td>
+<td>6 months after arrival</td>
+<td>2 (tourist-visa checklists)</td>
+<td><a target="_blank" rel="noopener" href="https://image.mfa.go.th/mfa/0/zE6021nSnu/3_Types_of_Visa_Tourist_Visa.pdf">Thailand MFA tourist visa</a></td>
+</tr>
+<tr>
+<td>Singapore</td>
+<td>6 months after arrival</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/entry-requirements">ICA Singapore</a></td>
+</tr>
+<tr>
+<td>Malaysia</td>
+<td>6 months after arrival</td>
+<td>3 (eVISA)</td>
+<td><a target="_blank" rel="noopener" href="https://malaysiavisa.imi.gov.my/assets/faq/requirements.html">Malaysia Immigration eVISA</a></td>
+</tr>
+<tr>
+<td>Indonesia</td>
+<td>6 months after arrival</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://evisa.imigrasi.go.id/front/faqs/university">Indonesia Immigration eVisa</a></td>
+</tr>
+<tr>
+<td>Vietnam</td>
+<td>6 months after arrival</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://www.toaan.gov.vn/webcenter/portal/tttp/chi-tiet-dieu-uoc?dDocName=TOAAN016077">Vietnam Law 47&#x2F;2014&#x2F;QH13, Art. 20</a></td>
+</tr>
+<tr>
+<td>Philippines</td>
+<td>6 months after you leave</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://kuwaitpe.dfa.gov.ph/80-consular-services/751-visa-free-entry-countries">Philippines DFA visa-free entry</a></td>
+</tr>
+<tr>
+<td>Japan</td>
+<td>Valid for your whole stay</td>
+<td>1–1.5 (visa applicants)</td>
+<td><a target="_blank" rel="noopener" href="https://www.us.emb-japan.go.jp/itpr_en/visa-faq.html">Embassy of Japan FAQ</a></td>
+</tr>
+<tr>
+<td>South Korea</td>
+<td>Valid for your whole stay</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?page=1&seq=761486">Korean Embassy entry requirements</a></td>
+</tr>
+<tr>
+<td>China</td>
+<td>Valid for your whole stay</td>
+<td>2 (visa applicants)</td>
+<td><a target="_blank" rel="noopener" href="https://en.nia.gov.cn/n147418/n147463/c243408/content.html">China National Immigration Administration</a></td>
+</tr>
+<tr>
+<td>India</td>
+<td>6 months after arrival</td>
+<td>2</td>
+<td><a target="_blank" rel="noopener" href="https://www.indianembassybaku.gov.in/page/e-visa/">Embassy of India e-VISA</a></td>
+</tr>
+<tr>
+<td>United Arab Emirates</td>
+<td>6 months after arrival</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://www.mofa.gov.ae/en/Missions/Paris/UAE-Relationships/Visit-Country">UAE Ministry of Foreign Affairs</a></td>
+</tr>
+<tr>
+<td>Qatar</td>
+<td>6 months after arrival</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://portal.moi.gov.qa/qatarvisas/">Qatar Ministry of Interior</a></td>
+</tr>
+<tr>
+<td>Türkiye</td>
+<td>60 days beyond your permitted stay</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://www.mfa.gov.tr/passport-validity-requirements-while-entering-turkey-in-accordance-with-law-on-foreigners-and-international-protection.en.mfa">Türkiye MFA passport validity</a></td>
+</tr>
+<tr>
+<td>Egypt</td>
+<td>6 months after arrival</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://visa2egypt.gov.eg/eVisa/FAQ">Egypt e-Visa portal FAQ</a></td>
+</tr>
+<tr>
+<td>Sri Lanka</td>
+<td>6 months after arrival</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://www.eta.gov.lk/slvisa/visainfo/apply.jsp?locale=en_US">Sri Lanka ETA</a></td>
+</tr>
+<tr>
+<td>Australia</td>
+<td>Valid for your whole stay</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://immi.homeaffairs.gov.au/entering-and-leaving-australia/entering-australia/crossing-the-border">Australian Home Affairs</a></td>
+</tr>
+<tr>
+<td>New Zealand</td>
+<td>3 months after you leave</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/before-you-travel-to-new-zealand/">Immigration New Zealand</a></td>
+</tr>
+<tr>
+<td>South Africa</td>
+<td>30 days after you leave</td>
+<td>2 facing (see note)</td>
+<td><a target="_blank" rel="noopener" href="https://www.dha.gov.za/index.php/immigration-services/types-of-visas">South Africa Dept of Home Affairs</a></td>
+</tr>
+<tr>
+<td>Kenya</td>
+<td>6 months after arrival</td>
+<td>1</td>
+<td><a target="_blank" rel="noopener" href="https://evisa.go.ke/form/apply/how-to-apply">Kenya eTA official portal</a></td>
+</tr>
+<tr>
+<td>Nepal</td>
+<td>6 months after arrival</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://au.nepalembassy.gov.np/pages/3/">Embassy of Nepal visa page</a></td>
+</tr>
+<tr>
+<td>Cambodia</td>
+<td>6 months after you leave</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://www.cambodiaembassyuk.org/visa-cosular-services/">Royal Embassy of Cambodia</a></td>
+</tr>
+<tr>
+<td>Laos</td>
+<td>More than 180 days after arrival</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://www.laoevisa.gov.la/faq">Lao Official Online Visa FAQ</a></td>
+</tr>
+<tr>
+<td>Myanmar</td>
+<td>6 months after arrival</td>
+<td>—</td>
+<td><a target="_blank" rel="noopener" href="https://tourism.gov.mm/en/e-visa">Myanmar eVisa notice</a></td>
+</tr>
+</tbody></table>
+<p>“Valid for your whole stay” means the destination sets no extra months beyond your trip — but read the notes under the checker result for your destination, because visa applicants sometimes face a stricter rule than visa-exempt visitors, and an airline can still apply its own check at boarding. Blank-page figures are the official requirement where the destination states one; a dash means we found no official blank-page rule to cite, not that pages never matter.</p>
+<h2 id="Why-the-“6-month-rule”-misleads"><a href="#Why-the-“6-month-rule”-misleads" class="headerlink" title="Why the “6-month rule” misleads"></a>Why the “6-month rule” misleads</h2><ul>
+<li><strong>The start point moves.</strong> Thailand-style rules count 6 months from arrival; other destinations count from the day you leave. On a long trip that difference is the whole trip length, which is why generic advice fails exactly the people who need it.</li>
+<li><strong>Schengen is 3 months, plus a second test.</strong> Your passport must be valid at least 3 months after you leave the Schengen area <em>and</em> have been issued within the previous 10 years when you enter. A passport renewed early can carry an expiry more than 10 years after issue — that document fails the second test near the end of its life even with validity to spare. Days in the area are a separate limit: see our <a href="/schengen-calculator/">Schengen 90&#x2F;180 calculator</a>.</li>
+<li><strong>Some countries ask for nothing extra.</strong> The UK and Japan, for example, only require a passport valid for your stay. Renewing early “because of the 6-month rule” before such a trip wastes validity — and kills any ETA or ESTA tied to the old passport.</li>
+<li><strong>The US rule has a long exemption list.</strong> The general rule is validity 6 months beyond your stay, but passports from “Six-Month Club” countries only need to cover the stay itself. The checker uses the conservative 6-month rule and says so in the result; if your passport is on the official exemption list, the stay-only standard applies.</li>
+<li><strong>Visa rules are not entry rules.</strong> Several destinations demand 6 months from visa <em>applicants</em> while asking visa-exempt visitors for less. Where that split exists, the result note says which standard the checker applied.</li>
+<li><strong>Airlines are the strictest checkpoint.</strong> Check-in staff apply the destination rule from their own database and can deny boarding even if a border officer might have waved you through. A result within 30 days of the line is flagged as tight for this reason.</li>
+</ul>
+<h2 id="When-to-renew"><a href="#When-to-renew" class="headerlink" title="When to renew"></a>When to renew</h2><p>Renew before booking non-refundable travel if the checker says fail, or pass with under a month to spare. Three knock-on effects people miss: a new passport cancels your UK ETA and ESTA (reapply before you fly — see the <a href="/2026/12/29/UK%20ETA%20Fine%20Print%20The%2020%20Permission%20That%20Is%20Not%20a%20Visa/">UK ETA fine print</a>); visas in the old passport may or may not transfer, so carry both passports if your destination allows it; and processing times vary by country and season, so the renewal itself needs a buffer. If you pass comfortably, do nothing — early renewal mostly burns validity. Our <a href="/entry-requirements/">entry-requirements checker</a> covers which authorisation you need once the passport question is settled, and the <a href="/2026/12/27/A%20Permit%20That%20Does%20Not%20Exist%20Yet%20Already%20Has%20150%20Fake%20Websites/">ETIAS fine print</a> explains why that system cannot be bought yet. Travelling to China has its own overlapping visa-free routes, covered in <a href="/2026/12/25/Three%20Doors%20Into%20China%20and%20Americans%20Hold%20the%20Wrong%20Key/">Three Doors Into China</a>.</p>
+<h2 id="FAQ"><a href="#FAQ" class="headerlink" title="FAQ"></a>FAQ</h2><p><strong>My expiry date is exactly the required date. Do I pass?</strong><br>Yes — “valid at least 6 months after arrival” is met when expiry lands exactly on that date, and the checker counts it as a pass. It will still flag the result as tight, because a one-day itinerary change or a stricter airline reading flips it. Renew if you can.</p>
+<p><strong>How are months counted?</strong><br>Calendar months. Arrive 10 March and 6 months after arrival is 10 September. Month-end dates clamp to the last day of the target month: 31 August plus 6 months is 28 or 29 February, never 3 March.</p>
+<p><strong>Does the checker know my nationality?</strong><br>No, deliberately. It applies the destination’s general visitor rule. Nationality changes visa requirements and some exemptions (the US Six-Month Club is the big one), so the result note links the official source for your destination — check your exact case there before booking.</p>
+<p><strong>What about transit and cruises?</strong><br>Transit rules can differ from entry rules, and some cruise lines impose their own 6-month standard regardless of ports. If either applies, treat a tight pass as a fail and check the carrier’s terms.</p>
+<p><strong>Is my data sent anywhere?</strong><br>No. The calculation runs in your browser, and the share link contains only the destination and dates you entered.</p>
+<h2 id="Sources-and-limits"><a href="#Sources-and-limits" class="headerlink" title="Sources and limits"></a>Sources and limits</h2><p>Every rule in the table links its official source — destination governments, the European Commission, GOV.UK, the US State Department and CBP, and equivalent official pages — checked on 30 December 2026. Rules change, and this page is general information, not immigration advice. The destination government and your airline decide; if your result is fail or tight, confirm on the official source and renew early rather than arguing at check-in.</p>
+<p><em>More small tools and tables live on the <a href="/tools/">Tools page</a>. One weekly email with hands-on tests and travel fine print: <a target="_blank" rel="noopener" href="https://buttondown.com/tripdev">subscribe here</a>.</em></p>
+<script>
+// Passport validity core logic. Embedded verbatim into the tool page;
+// also required by tests/test-core.js. All dates are UTC calendar dates.
+(function (root) {
+  var DAY = 86400000;
+  function parse(v) {
+    if (!v || typeof v !== 'string') return null;
+    var p = v.split('-');
+    if (p.length !== 3) return null;
+    var y = +p[0], m = +p[1], d = +p[2];
+    if (!y || m < 1 || m > 12 || d < 1 || d > 31) return null;
+    var t = Date.UTC(y, m - 1, d);
+    var dt = new Date(t);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+    return t;
+  }
+  function fmt(t) { return new Date(t).toISOString().slice(0, 10); }
+  function fmtLong(t) {
+    var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var d = new Date(t);
+    return d.getUTCDate() + ' ' + months[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+  function daysInMonth(y, m) { return new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); }
+  // Add calendar months, clamping the day to the target month's last day
+  // (31 Jan + 1 month = 28/29 Feb). This is the conservative reading used
+  // by border-date arithmetic: the required date never rolls into the
+  // next month.
+  function addMonths(t, n) {
+    var d = new Date(t);
+    var y = d.getUTCFullYear(), m = d.getUTCMonth() + n, day = d.getUTCDate();
+    y += Math.floor(m / 12); m = ((m % 12) + 12) % 12;
+    day = Math.min(day, daysInMonth(y, m));
+    return Date.UTC(y, m, day);
+  }
+  function addDays(t, n) { return t + n * DAY; }
+  function diffDays(a, b) { return Math.round((a - b) / DAY); }
+
+  // dest: { months: number|null, days: number|null,
+  //         basis: 'arrival'|'departure'|'stay', schengen10: bool }
+  // basis 'stay' means the passport must be valid through the departure
+  // date itself (months/days ignored, treated as 0 after departure).
+  function requiredExpiry(dest, arrival, departure) {
+    if (dest.basis === 'stay') return departure;
+    var base = dest.basis === 'arrival' ? arrival : departure;
+    if (dest.months) return addMonths(base, dest.months);
+    if (dest.days) return addDays(base, dest.days);
+    return base;
+  }
+  // Latest date the traveller can still make the trip with this expiry.
+  // For departure/stay basis this is the latest departure date; for
+  // arrival basis it is the latest arrival date. Month subtraction uses
+  // the same clamping, then we step forward while the requirement for
+  // that date is still met, so clamping never understates by a day.
+  function latestTripDate(dest, expiry) {
+    if (dest.basis === 'stay') return expiry;
+    var t;
+    if (dest.months) {
+      t = addMonths(expiry, -dest.months);
+      var guard = 0;
+      while (guard++ < 40) {
+        var req = dest.basis === 'arrival' ? addMonths(addDays(t, 1), dest.months)
+                                           : addMonths(addDays(t, 1), dest.months);
+        if (req <= expiry) t = addDays(t, 1); else break;
+      }
+      return t;
+    }
+    if (dest.days) return addDays(expiry, -dest.days);
+    return expiry;
+  }
+
+  function check(dest, input) {
+    var issue = parse(input.issue), expiry = parse(input.expiry);
+    var arrival = parse(input.arrival), departure = parse(input.departure);
+    var errors = [];
+    if (!expiry) errors.push('Enter your passport expiry date.');
+    if (!arrival) errors.push('Enter your arrival date.');
+    if (!departure) errors.push('Enter your departure date (the day you leave the destination).');
+    if (arrival && departure && departure < arrival) errors.push('Departure is before arrival — check the two dates.');
+    if (issue && expiry && expiry <= issue) errors.push('Expiry is not after the issue date — check the two passport dates.');
+    if (errors.length) return { ok: false, errors: errors };
+
+    var required = requiredExpiry(dest, arrival, departure);
+    var margin = diffDays(expiry, required); // >=0 pass, <0 short by -margin
+    var result = {
+      ok: true,
+      pass: margin >= 0,
+      marginDays: margin,
+      shortDays: margin < 0 ? -margin : 0,
+      requiredExpiry: required,
+      latestTripDate: latestTripDate(dest, expiry),
+      latestIsArrival: dest.basis === 'arrival',
+      expiredBeforeArrival: expiry < arrival,
+      tight: margin >= 0 && margin < 30,
+      schengen10: null
+    };
+    if (dest.schengen10) {
+      if (!issue) {
+        result.schengen10 = { known: false };
+      } else {
+        var tenYearsAfterIssue = addMonths(issue, 120);
+        // Document must have been issued within the previous 10 years
+        // on the entry date: entry date must be before issue + 10 years.
+        result.schengen10 = {
+          known: true,
+          pass: arrival < tenYearsAfterIssue,
+          issueDate: issue,
+          tenthAnniversary: tenYearsAfterIssue,
+          daysToAnniversary: diffDays(tenYearsAfterIssue, arrival)
+        };
+        if (!result.schengen10.pass) result.pass = false;
+      }
+    }
+    return result;
+  }
+
+  // Travel authorisation expiry: min(approval + years, passport expiry).
+  function authorisationExpiry(years, approval, passportExpiry) {
+    var a = parse(approval), p = parse(passportExpiry);
+    if (!a) return null;
+    var byYears = addMonths(a, years * 12);
+    if (p && p < byYears) return { expiry: p, cappedByPassport: true, byYears: byYears };
+    return { expiry: byYears, cappedByPassport: false, byYears: byYears };
+  }
+  // TDAC: submit within 3 days (72 hours) before arrival.
+  function tdacWindow(arrival) {
+    var a = parse(arrival);
+    if (!a) return null;
+    return { earliest: addDays(a, -3), arrival: a };
+  }
+
+  var api = { parse: parse, fmt: fmt, fmtLong: fmtLong, addMonths: addMonths,
+    addDays: addDays, diffDays: diffDays, requiredExpiry: requiredExpiry,
+    latestTripDate: latestTripDate, check: check,
+    authorisationExpiry: authorisationExpiry, tdacWindow: tdacWindow, DAY: DAY };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.__passportCore = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function () {
+  var DESTS = [{"basis": "departure", "blankPages": "2 (visa applicants)", "id": "schengen", "months": 3, "name": "Schengen Area (most of Europe)", "note": "Two tests: expiry at least 3 months after you leave the Schengen area, and issued within the previous 10 years on your entry day. Schengen visa applicants also need at least 2 blank pages.", "schengen10": true, "sourceLabel": "Your Europe (EU)", "sourceUrl": "https://europa.eu/youreurope/citizens/travel/entry-exit/non-eu-nationals/index_en.htm"}, {"basis": "stay", "blankPages": "—", "id": "uk", "name": "United Kingdom", "note": "No extra months: the passport must be valid for the whole of your stay. Whether you need a visa or a UK ETA depends on nationality.", "sourceLabel": "GOV.UK Standard Visitor", "sourceUrl": "https://www.gov.uk/standard-visitor/print"}, {"basis": "departure", "blankPages": "2 (visa applicants)", "id": "ireland", "months": 6, "name": "Ireland", "note": "Conservative standard: Ireland's published 6-months-after-departure rule is the short-stay visa-applicant requirement (with 2 empty pages). Official pages state no extra-months figure for visa-exempt entry, so visa-exempt travellers may be admitted with less — confirm before renewing solely for Ireland.", "sourceLabel": "Irish Immigration / embassy checklist", "sourceUrl": "https://www.irishimmigration.ie/at-the-border/entry-for-non-eu-non-eea-non-swiss-and-non-uk-nationals/"}, {"basis": "departure", "blankPages": "—", "id": "us", "months": 6, "name": "United States", "note": "Conservative general rule: 6 months beyond your stay. Passports from Six-Month Club countries (including the UK, most of the EU, Japan, South Korea, Canada, Mexico and Brazil) only need to cover the stay itself — check the official list in the source before renewing.", "sourceLabel": "US State Dept 9 FAM 403.9-3", "sourceUrl": "https://fam.state.gov/fam/09FAM/09FAM040309.html"}, {"basis": "stay", "blankPages": "1 (visa-required)", "id": "canada", "name": "Canada", "note": "Entry requires a valid, unexpired passport, and your authorised stay cannot run past its expiry. Visitor-visa applicants are told the passport should be valid at least 6 months from the planned travel date, with 1 free page.", "sourceLabel": "IRCC (Canada)", "sourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/passport-travel-document.html"}, {"basis": "stay", "blankPages": "—", "id": "mexico", "name": "Mexico", "note": "No minimum validity for entry: valid during your stay is enough. Some consular visa sheets ask visa applicants for 6 months and 1 blank page — an application rule, not the entry rule.", "sourceLabel": "Mexican consulate (SRE)", "sourceUrl": "https://consulmex.sre.gob.mx/montreal/en/foreigners/visa/355-what-documents-do-i-need-to-enter-mexico"}, {"basis": "arrival", "blankPages": "2 (consular visa)", "id": "brazil", "months": 6, "name": "Brazil", "note": "Conservative standard: the consular visitor-visa rule is 6 months from arrival with 2 blank pages, while Brazil's official eVisa portal (US/Canada/Australia) states 1 month after arrival and warns airlines may not accept that. Six months satisfies every route and the airline check.", "sourceLabel": "gov.br visitor visa (VIVIS)", "sourceUrl": "https://www.gov.br/mre/pt-br/embaixada-atenas/visitor-visa-vivis-atualizado-pdf-junho-2026.pdf"}, {"basis": "arrival", "blankPages": "2 (tourist-visa checklists)", "id": "thailand", "months": 6, "name": "Thailand", "note": "Thailand's published official standard is the tourist-visa requirement: validity not less than 6 months (some post checklists anchor it to arrival and ask 2 blank pages). No Thai official page states a separate threshold for visa-exempt entry, so this checker applies the 6-month standard airlines commonly enforce.", "sourceLabel": "Thailand MFA tourist visa", "sourceUrl": "https://image.mfa.go.th/mfa/0/zE6021nSnu/3_Types_of_Visa_Tourist_Visa.pdf"}, {"basis": "arrival", "blankPages": "—", "id": "singapore", "months": 6, "name": "Singapore", "note": "At least 6 months from the date of arrival, stated explicitly by ICA.", "sourceLabel": "ICA Singapore", "sourceUrl": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/entry-requirements"}, {"basis": "arrival", "blankPages": "3 (eVISA)", "id": "malaysia", "months": 6, "name": "Malaysia", "note": "eVISA applicants need validity of more than 6 months from the travel date and 3 blank pages; at the entry point a minimum of 6 months is checked. Treat an exactly-6-months result as tight.", "sourceLabel": "Malaysia Immigration eVISA", "sourceUrl": "https://malaysiavisa.imi.gov.my/assets/faq/requirements.html"}, {"basis": "arrival", "blankPages": "—", "id": "indonesia", "months": 6, "name": "Indonesia", "note": "At least 6 months from the date of arrival; immigration states passports valid less than 6 months are not permitted to enter.", "sourceLabel": "Indonesia Immigration eVisa", "sourceUrl": "https://evisa.imigrasi.go.id/front/faqs/university"}, {"basis": "arrival", "blankPages": "—", "id": "vietnam", "months": 6, "name": "Vietnam", "note": "The 6-months-remaining rule is the statutory condition for unilateral visa-exempt entry. Visa and e-visa routes have their own document rules — confirm on the official portal if that is your route.", "sourceLabel": "Vietnam Law 47/2014/QH13, Art. 20", "sourceUrl": "https://www.toaan.gov.vn/webcenter/portal/tttp/chi-tiet-dieu-uoc?dDocName=TOAAN016077"}, {"basis": "departure", "blankPages": "—", "id": "philippines", "months": 6, "name": "Philippines", "note": "Stricter than most: 6 months beyond your intended departure, not arrival. An official exception list (Operations Order SBM-2015-026) admits some nationalities with less — check the source if that may be you.", "sourceLabel": "Philippines DFA visa-free entry", "sourceUrl": "https://kuwaitpe.dfa.gov.ph/80-consular-services/751-visa-free-entry-countries"}, {"basis": "stay", "blankPages": "1–1.5 (visa applicants)", "id": "japan", "name": "Japan", "note": "No 6-month rule: valid during your stay is enough. Visa applicants need blank pages for the visa and stamps (missions state 1 to 1.5 pages).", "sourceLabel": "Embassy of Japan FAQ", "sourceUrl": "https://www.us.emb-japan.go.jp/itpr_en/visa-faq.html"}, {"basis": "stay", "blankPages": "—", "id": "south-korea", "name": "South Korea", "note": "No minimum remaining validity for entry: valid throughout your stay is enough, per the Korean embassy entry-requirements page.", "sourceLabel": "Korean Embassy entry requirements", "sourceUrl": "https://overseas.mofa.go.kr/sg-en/brd/m_2444/view.do?page=1&seq=761486"}, {"basis": "stay", "blankPages": "2 (visa applicants)", "id": "china", "name": "China", "note": "Visa-free entry: an ordinary passport valid for at least the intended stay. Needing a visa is different: Chinese visa applicants need remaining validity of more than 6 months and at least 2 blank visa pages at application.", "sourceLabel": "China National Immigration Administration", "sourceUrl": "https://en.nia.gov.cn/n147418/n147463/c243408/content.html"}, {"basis": "arrival", "blankPages": "2", "id": "india", "months": 6, "name": "India", "note": "e-Visa travellers: at least 6 months from arrival and 2 blank pages for immigration stamping. Regular-visa missions frame it as 6 months at submission / beyond the visa period.", "sourceLabel": "Embassy of India e-VISA", "sourceUrl": "https://www.indianembassybaku.gov.in/page/e-visa/"}, {"basis": "arrival", "blankPages": "—", "id": "uae", "months": 6, "name": "United Arab Emirates", "note": "At least 6 months from the date of entry for visitors; UAE residence-permit holders need 3 months.", "sourceLabel": "UAE Ministry of Foreign Affairs", "sourceUrl": "https://www.mofa.gov.ae/en/Missions/Paris/UAE-Relationships/Visit-Country"}, {"basis": "arrival", "blankPages": "—", "id": "qatar", "months": 6, "name": "Qatar", "note": "Qatar's official MOI pages conflict: the visit-visas page states at least 3 months, the Passports directorate page states not less than 6 months. This checker uses 6 months, which satisfies both.", "sourceLabel": "Qatar Ministry of Interior", "sourceUrl": "https://portal.moi.gov.qa/qatarvisas/"}, {"basis": "departure", "blankPages": "—", "days": 60, "id": "turkiye", "label": "60 days beyond your permitted stay", "name": "Türkiye", "note": "Legal minimum: expiry at least 60 days beyond your permitted stay (visa, e-Visa or exemption length — not just your booked trip), so a 90-day exemption needs 150 days of validity at entry. The MFA advises 6 months from arrival; this checker uses your departure date, so add the difference if your permitted stay is longer than your trip.", "sourceLabel": "Türkiye MFA passport validity", "sourceUrl": "https://www.mfa.gov.tr/passport-validity-requirements-while-entering-turkey-in-accordance-with-law-on-foreigners-and-international-protection.en.mfa"}, {"basis": "arrival", "blankPages": "—", "id": "egypt", "months": 6, "name": "Egypt", "note": "At least 6 months from the arrival date, per the official e-Visa portal entry requirements.", "sourceLabel": "Egypt e-Visa portal FAQ", "sourceUrl": "https://visa2egypt.gov.eg/eVisa/FAQ"}, {"basis": "arrival", "blankPages": "—", "id": "sri-lanka", "months": 6, "name": "Sri Lanka", "note": "Not less than 6 months from the date of arrival at the port of entry; consulates state the rule is strictly applied.", "sourceLabel": "Sri Lanka ETA", "sourceUrl": "https://www.eta.gov.lk/slvisa/visainfo/apply.jsp?locale=en_US"}, {"basis": "stay", "blankPages": "—", "id": "australia", "name": "Australia", "note": "Australia has no mandatory 6-month rule: a valid passport and visa on entry is the requirement, 6 months is a recommendation, and some airlines enforce their own 6-month check. This checker asks validity through your departure as the practical standard.", "sourceLabel": "Australian Home Affairs", "sourceUrl": "https://immi.homeaffairs.gov.au/entering-and-leaving-australia/entering-australia/crossing-the-border"}, {"basis": "departure", "blankPages": "—", "id": "new-zealand", "months": 3, "name": "New Zealand", "note": "Must not expire until 3 months after the date you plan to leave. NZ/Australian citizens and NZ residents only need validity for travel to New Zealand.", "sourceLabel": "Immigration New Zealand", "sourceUrl": "https://www.immigration.govt.nz/visit/what-you-need-to-visit-new-zealand/before-you-travel-to-new-zealand/"}, {"basis": "departure", "blankPages": "2 facing (see note)", "days": 30, "id": "south-africa", "name": "South Africa", "note": "Valid no less than 30 days after your intended visit ends. Blank pages: DHA pages state both one unused page and two facing blank pages — carry two facing blank pages to satisfy both.", "sourceLabel": "South Africa Dept of Home Affairs", "sourceUrl": "https://www.dha.gov.za/index.php/immigration-services/types-of-visas"}, {"basis": "arrival", "blankPages": "1", "id": "kenya", "months": 6, "name": "Kenya", "note": "eTA applicants: valid at least 6 months after the planned arrival date, with at least 1 blank page.", "sourceLabel": "Kenya eTA official portal", "sourceUrl": "https://evisa.go.ke/form/apply/how-to-apply"}, {"basis": "arrival", "blankPages": "—", "id": "nepal", "months": 6, "name": "Nepal", "note": "Minimum 6-month validity at the time of entry for the tourist visa. One Nepalese mission phrases it from intended departure, so a tight pass deserves a buffer.", "sourceLabel": "Embassy of Nepal visa page", "sourceUrl": "https://au.nepalembassy.gov.np/pages/3/"}, {"basis": "departure", "blankPages": "—", "id": "cambodia", "months": 6, "name": "Cambodia", "note": "Conservative standard: the Cambodian embassy states 6 months after your return date, while other official advice anchors 6 months to arrival. Counting from departure satisfies both.", "sourceLabel": "Royal Embassy of Cambodia", "sourceUrl": "https://www.cambodiaembassyuk.org/visa-cosular-services/"}, {"basis": "arrival", "blankPages": "—", "days": 181, "id": "laos", "label": "More than 180 days after arrival", "name": "Laos", "note": "Official eVisa wording is strict: valid for more than 180 days from arrival — exactly 180 days is not enough, hence 181 in this checker.", "sourceLabel": "Lao Official Online Visa FAQ", "sourceUrl": "https://www.laoevisa.gov.la/faq"}, {"basis": "arrival", "blankPages": "—", "id": "myanmar", "months": 6, "name": "Myanmar", "note": "Tourist eVisa applicants need at least 6 months' passport validity; the official notice gives no anchor date, so this checker counts conservatively from arrival.", "sourceLabel": "Myanmar eVisa notice", "sourceUrl": "https://tourism.gov.mm/en/e-visa"}];
+  var C = window.__passportCore;
+  var byId = {};
+  DESTS.forEach(function (d) { byId[d.id] = d; });
+  var destEl = document.getElementById('pv-dest');
+  if (!destEl) return;
+  var issueEl = document.getElementById('pv-issue'), expiryEl = document.getElementById('pv-expiry');
+  var arrEl = document.getElementById('pv-arrival'), depEl = document.getElementById('pv-departure');
+  var resEl = document.getElementById('pv-result');
+
+  function ruleSentence(d) {
+    if (d.label) return d.name + ': passport must be valid ' + d.label.charAt(0).toLowerCase() + d.label.slice(1) + '.';
+    if (d.basis === 'stay') return d.name + ' requires a passport valid for your whole stay, with no extra months.';
+    var base = d.basis === 'arrival' ? 'after your arrival date' : 'after the day you leave';
+    if (d.days) return d.name + ' requires a passport valid at least ' + d.days + ' days ' + base + '.';
+    return d.name + ' requires a passport valid at least ' + d.months + ' month' + (d.months === 1 ? '' : 's') + ' ' + base + '.';
+  }
+
+  function update() {
+    var d = byId[destEl.value];
+    var r = C.check(d, { issue: issueEl.value, expiry: expiryEl.value, arrival: arrEl.value, departure: depEl.value });
+    var html = '<p style="margin:0 0 .5rem;">' + ruleSentence(d) + '</p>';
+    if (!r.ok) {
+      html += '<p style="margin:0;color:#456;">' + r.errors.join(' ') + '</p>';
+    } else {
+      var latestLabel = r.latestIsArrival ? 'latest arrival date' : 'latest departure date';
+      if (r.pass) {
+        html += '<p style="margin:0 0 .5rem;"><strong style="color:#0e7c86;">Pass.</strong> Your passport must be valid until <strong>' +
+          C.fmtLong(r.requiredExpiry) + '</strong>; yours expires ' + C.fmtLong(C.parse(expiryEl.value)) +
+          ', a margin of <strong>' + r.marginDays + ' day' + (r.marginDays === 1 ? '' : 's') + '</strong>.</p>';
+        if (r.tight) html += '<p style="margin:0 0 .5rem;"><strong style="color:#b3261e;">Tight:</strong> under 30 days of margin. An itinerary change or a stricter airline check can flip this — renewing first is the safe move.</p>';
+      } else if (r.schengen10 && r.schengen10.known && !r.schengen10.pass && r.marginDays >= 0) {
+        html += '<p style="margin:0 0 .5rem;"><strong style="color:#b3261e;">Fail — the 10-year rule.</strong> Your expiry clears the 3-month test (valid until ' +
+          C.fmtLong(r.requiredExpiry) + ' required), but Schengen also requires the passport to have been issued within the previous 10 years when you enter. Yours was issued ' +
+          C.fmtLong(r.schengen10.issueDate) + ', so it stops qualifying for Schengen entry on ' + C.fmtLong(r.schengen10.tenthAnniversary) + '. Renew before this trip.</p>';
+      } else {
+        html += '<p style="margin:0 0 .5rem;"><strong style="color:#b3261e;">Fail by ' + r.shortDays + ' day' + (r.shortDays === 1 ? '' : 's') + '.</strong> Your passport must be valid until <strong>' +
+          C.fmtLong(r.requiredExpiry) + '</strong>; yours expires ' + C.fmtLong(C.parse(expiryEl.value)) + '.</p>';
+      }
+      if (r.expiredBeforeArrival) html += '<p style="margin:0 0 .5rem;">Your passport expires before you even arrive.</p>';
+      if (d.schengen10 && r.schengen10 && r.schengen10.known && r.schengen10.pass) {
+        html += '<p style="margin:0 0 .5rem;">10-year rule: issued ' + C.fmtLong(r.schengen10.issueDate) + ', so it qualifies for Schengen entry until ' + C.fmtLong(r.schengen10.tenthAnniversary) + '.</p>';
+      }
+      if (d.schengen10 && r.schengen10 && !r.schengen10.known) {
+        html += '<p style="margin:0 0 .5rem;">Add your passport issue date to also check the Schengen 10-year rule.</p>';
+      }
+      html += '<p style="margin:0 0 .5rem;">With this passport, your ' + latestLabel + ' for ' + d.name + ' is <strong>' + C.fmtLong(r.latestTripDate) + '</strong>.</p>';
+    }
+    if (d.note) html += '<p style="margin:0 0 .5rem;">' + d.note + '</p>';
+    html += '<p style="margin:0;">Official source: <a href="' + d.sourceUrl + '">' + d.sourceLabel + '</a> (checked 30 December 2026). Your airline may apply a stricter check.</p>';
+    resEl.innerHTML = html;
+    var params = new URLSearchParams();
+    params.set('d', d.id);
+    if (issueEl.value) params.set('issue', issueEl.value);
+    if (expiryEl.value) params.set('expiry', expiryEl.value);
+    if (arrEl.value) params.set('arr', arrEl.value);
+    if (depEl.value) params.set('dep', depEl.value);
+    history.replaceState(null, '', location.pathname + '?' + params.toString());
+  }
+
+  [destEl, issueEl, expiryEl, arrEl, depEl].forEach(function (el) { el.addEventListener('change', update); });
+  document.getElementById('pv-share').addEventListener('click', function () {
+    var url = location.href;
+    var note = document.getElementById('pv-share-note');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { note.textContent = 'Link copied.'; },
+        function () { note.textContent = url; });
+    } else { note.textContent = url; }
+  });
+
+  var q = new URLSearchParams(location.search);
+  if (q.get('d') && byId[q.get('d')]) destEl.value = q.get('d');
+  if (q.get('issue')) issueEl.value = q.get('issue');
+  if (q.get('expiry')) expiryEl.value = q.get('expiry');
+  if (q.get('arr')) arrEl.value = q.get('arr');
+  if (q.get('dep')) depEl.value = q.get('dep');
+  update();
+
+  // Authorisation expiry + TDAC
+  var authEl = document.getElementById('pv-auth'), authDateEl = document.getElementById('pv-auth-date');
+  var authRes = document.getElementById('pv-auth-result');
+  var AUTH = { eta: { name: 'UK ETA', years: 2 }, esta: { name: 'US ESTA', years: 2 }, etias: { name: 'ETIAS', years: 3 } };
+  function updateAuth() {
+    var a = AUTH[authEl.value];
+    var warn = authEl.value === 'etias' ? '<p style="margin:0 0 .5rem;"><strong style="color:#b3261e;">ETIAS has not started yet</strong> — no applications are being collected, and any site selling it today is not official. This only models the planned 3-year validity.</p>' : '';
+    if (!authDateEl.value) { authRes.innerHTML = warn + '<p style="margin:0;color:#456;">Enter the approval date' + (expiryEl.value ? '' : ' and your passport expiry date above') + ' to see the real expiry.</p>'; return; }
+    var r = C.authorisationExpiry(a.years, authDateEl.value, expiryEl.value);
+    var html = warn + '<p style="margin:0;">Your ' + a.name + ' expires on <strong>' + C.fmtLong(r.expiry) + '</strong>';
+    html += r.cappedByPassport
+      ? ' — capped by your passport expiry, not the full ' + a.years + ' years (which would run to ' + C.fmtLong(r.byYears) + '). Renewing the passport means reapplying.'
+      : ' — the full ' + a.years + ' years from approval' + (expiryEl.value ? ', before your passport expires.' : '. Add your passport expiry date above to check the cap.');
+    html += '</p>';
+    authRes.innerHTML = html;
+  }
+  authEl.addEventListener('change', updateAuth);
+  authDateEl.addEventListener('change', updateAuth);
+  expiryEl.addEventListener('change', updateAuth);
+  updateAuth();
+
+  var tdacEl = document.getElementById('pv-tdac-arrival'), tdacRes = document.getElementById('pv-tdac-result');
+  function updateTdac() {
+    var w = C.tdacWindow(tdacEl.value);
+    if (!w) { tdacRes.innerHTML = '<p style="margin:0;color:#456;">Enter your Thailand arrival date to see the submission window.</p>'; return; }
+    tdacRes.innerHTML = '<p style="margin:0;">Submit the TDAC between <strong>' + C.fmtLong(w.earliest) + '</strong> and your arrival on <strong>' +
+      C.fmtLong(w.arrival) + '</strong> — within 3 days before arrival, including the arrival day (the official FAQ also phrases it as up to 72 hours before entry). It is <strong>free</strong> at the official site, ' +
+      '<a target="_blank" rel="noopener" href="https://tdac.immigration.go.th">tdac.immigration.go.th</a>; sites charging for it are middlemen.</p>';
+  }
+  tdacEl.addEventListener('change', updateTdac);
+  updateTdac();
+
+  window.__passport = { DESTS: DESTS, check: C.check };
+})();
+</script>
+
+      
+    </div>
+    <footer>
+      
+        
+        
+      
+      <div class="clearfix"></div>
+    </footer>
+  </div>
+</article>
+
+
+<section id="comment">
+  <h1 class="title">Comments</h1>
+
+  
+      
+
+<script src="https://giscus.app/client.js" data-repo="aricch/aricch.github.io" data-repo-id="MDEwOlJlcG9zaXRvcnkxNzgyMDM5NTQ=" data-category="Announcements" data-category-id="DIC_kwDOCp8tMs4DOa4J" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="light" data-lang="en" crossorigin="anonymous" async></script>
+      
+  
+</section>
+<div class="tripdev-ad-bottom">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+  <div class="search">
+  <form action="//google.com/search" method="get" accept-charset="utf-8">
+    <input type="search" name="q" results="0" placeholder="Search">
+    <input type="hidden" name="as_sitesearch" value="tripdev.com">
+  </form>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Categories</h3>
+  <ul class="entry">
+  
+    <li><a href="/build/">Build</a><small>13</small></li>
+    <li><a href="/travel/">Travel</a><small>8</small></li>
+    <li><a href="/think/">Think</a><small>15</small></li>
+  
+    
+  
+    
+  
+  </ul>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Tags</h3>
+  <ul class="entry">
+  
+    <li><a href="/tags/3d/">3d</a><small>1</small></li>
+  
+    <li><a href="/tags/agents/">agents</a><small>2</small></li>
+  
+    <li><a href="/tags/ai/">ai</a><small>18</small></li>
+  
+    <li><a href="/tags/ai-agents/">ai-agents</a><small>1</small></li>
+  
+    <li><a href="/tags/ai-tools/">ai-tools</a><small>1</small></li>
+  
+    <li><a href="/tags/airlines/">airlines</a><small>1</small></li>
+  
+    <li><a href="/tags/automation/">automation</a><small>2</small></li>
+  
+    <li><a href="/tags/china/">china</a><small>1</small></li>
+  
+    <li><a href="/tags/computer-vision/">computer-vision</a><small>1</small></li>
+  
+    <li><a href="/tags/engineering/">engineering</a><small>1</small></li>
+  
+    <li><a href="/tags/entry-requirements/">entry-requirements</a><small>1</small></li>
+  
+    <li><a href="/tags/esim/">esim</a><small>1</small></li>
+  
+    <li><a href="/tags/etias/">etias</a><small>1</small></li>
+  
+    <li><a href="/tags/experiments/">experiments</a><small>6</small></li>
+  
+    <li><a href="/tags/fare-prediction/">fare-prediction</a><small>1</small></li>
+  
+    <li><a href="/tags/flights/">flights</a><small>1</small></li>
+  
+    <li><a href="/tags/future/">future</a><small>7</small></li>
+  
+    <li><a href="/tags/game-development/">game-development</a><small>1</small></li>
+  
+    <li><a href="/tags/gemini/">gemini</a><small>1</small></li>
+  
+    <li><a href="/tags/geo/">geo</a><small>2</small></li>
+  
+    <li><a href="/tags/github-pages/">github-pages</a><small>1</small></li>
+  
+    <li><a href="/tags/hexo/">hexo</a><small>1</small></li>
+  
+    <li><a href="/tags/hopper/">hopper</a><small>1</small></li>
+  
+    <li><a href="/tags/indie-dev/">indie-dev</a><small>2</small></li>
+  
+    <li><a href="/tags/local-ai/">local-ai</a><small>1</small></li>
+  
+    <li><a href="/tags/longform/">longform</a><small>4</small></li>
+  
+    <li><a href="/tags/philosophy/">philosophy</a><small>2</small></li>
+  
+    <li><a href="/tags/pricing/">pricing</a><small>2</small></li>
+  
+    <li><a href="/tags/programming-languages/">programming-languages</a><small>1</small></li>
+  
+    <li><a href="/tags/prototyping/">prototyping</a><small>1</small></li>
+  
+    <li><a href="/tags/rag/">rag</a><small>1</small></li>
+  
+    <li><a href="/tags/retrieval/">retrieval</a><small>1</small></li>
+  
+    <li><a href="/tags/science/">science</a><small>1</small></li>
+  
+    <li><a href="/tags/search/">search</a><small>1</small></li>
+  
+    <li><a href="/tags/seo/">seo</a><small>3</small></li>
+  
+    <li><a href="/tags/starlink/">starlink</a><small>1</small></li>
+  
+    <li><a href="/tags/static-sites/">static-sites</a><small>1</small></li>
+  
+    <li><a href="/tags/tokyo/">tokyo</a><small>1</small></li>
+  
+    <li><a href="/tags/tools/">tools</a><small>3</small></li>
+  
+    <li><a href="/tags/translation/">translation</a><small>1</small></li>
+  
+    <li><a href="/tags/travel/">travel</a><small>3</small></li>
+  
+    <li><a href="/tags/travel-policy/">travel-policy</a><small>4</small></li>
+  
+    <li><a href="/tags/travel-tech/">travel-tech</a><small>3</small></li>
+  
+    <li><a href="/tags/trip-planning/">trip-planning</a><small>2</small></li>
+  
+    <li><a href="/tags/trust/">trust</a><small>2</small></li>
+  
+    <li><a href="/tags/uk-eta/">uk-eta</a><small>1</small></li>
+  
+    <li><a href="/tags/verification/">verification</a><small>1</small></li>
+  
+    <li><a href="/tags/video/">video</a><small>1</small></li>
+  
+    <li><a href="/tags/visa/">visa</a><small>1</small></li>
+  
+    <li><a href="/tags/wifi/">wifi</a><small>1</small></li>
+  
+    <li><a href="/tags/workflow/">workflow</a><small>2</small></li>
+  
+  </ul>
+</div>
+
+
+  
+  <div class="widget widget-archives">
+    <h3 class="title">Archives</h3>
+    <div class="entry">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">31</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="tripdev-footer-main"><div><div class="tripdev-footer-brandline"><img src="/images/tripdev-logo.svg" alt="TripDev logo"/>TripDev</div><div class="tripdev-footer-tagline">Building and traveling in the AI era</div><p class="tripdev-footer-desc">A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</p></div><div class="tripdev-footer-col"><h4>Explore</h4><ul><li><a href="/build/">Build</a></li><li><a href="/travel/">Travel</a></li><li><a href="/think/">Think</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about/">About</a></li></ul></div><div class="tripdev-footer-col"><h4>Follow</h4><ul><li><a href="/atom.xml">Atom feed</a></li><li><a href="/rss2.xml">RSS feed</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/archives/">Archives</a></li></ul></div></div><div class="tripdev-footer-bottom"><span>&copy; 2026 TripDev &middot; top tier human. All rights reserved.</span><span>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &middot; Hosted on <a href="https://www.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a></span></div></footer>
+  
+<script src="/js/jquery-3.4.1.min.js"></script>
+
+
+<script src="/js/jquery.imagesloaded.min.js"></script>
+
+
+<script src="/js/gallery.js"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+<script>
+(function($){
+  $('.fancybox').fancybox();
+})(jQuery);
+</script>
+
+
+<div class="tripdev-ad-rail tripdev-ad-rail-left" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="tripdev-ad-rail tripdev-ad-rail-right" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div></body>
+</html>

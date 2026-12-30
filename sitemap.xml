@@ -2,6 +2,33 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://tripdev.com/entry-requirements/</loc>
+    
+    <lastmod>2026-12-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/passport-validity-checker/</loc>
+    
+    <lastmod>2026-12-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/tools/</loc>
+    
+    <lastmod>2026-12-30</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://tripdev.com/2026/12/29/AI%20Makes%20Starting%20Cheap%20Finishing%20Is%20the%20New%20Skill/</loc>
     
     <lastmod>2026-12-29</lastmod>
@@ -102,24 +129,6 @@
   
   <url>
     <loc>https://tripdev.com/2026/12/26/You%20Can%20Copy%20the%20SAG2%20Framework.%20You%20Can't%20Copy%20Its%20Judge/</loc>
-    
-    <lastmod>2026-12-26</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/entry-requirements/</loc>
-    
-    <lastmod>2026-12-26</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://tripdev.com/tools/</loc>
     
     <lastmod>2026-12-26</lastmod>
     
