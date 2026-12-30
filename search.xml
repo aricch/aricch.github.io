@@ -33,6 +33,35 @@
     
     
     <entry>
+      <title>Voice Input on Windows: When Shortcuts Fight Each Other</title>
+      <link href="/2026/12/29/Voice%20Input%20on%20Windows%20When%20Shortcuts%20Fight%20Each%20Other/"/>
+      <url>/2026/12/29/Voice%20Input%20on%20Windows%20When%20Shortcuts%20Fight%20Each%20Other/</url>
+      
+        <content type="html"><![CDATA[<p>My voice input stopped working in exactly one place. Typeless, triggered with <strong>Ctrl+Alt+V</strong>, worked across Windows — and did nothing inside Quark browser. No error, no partial transcript, no flicker. The shortcut simply never arrived.</p><p>That pattern is worth more than the fix, because it is the shape of most “this tool is broken” reports on a modern desktop. The tool was fine. Something between my fingers and the tool was eating the keys.</p><span id="more"></span><h2 id="A-global-shortcut-is-a-negotiation-not-a-command"><a href="#A-global-shortcut-is-a-negotiation-not-a-command" class="headerlink" title="A global shortcut is a negotiation, not a command"></a>A global shortcut is a negotiation, not a command</h2><p>People talk about hotkeys as if the application owns them. On Windows, a global shortcut is closer to a queue of claimants. The operating system sees the key combination first. Then any app that registered that combination system-wide. Then the foreground application, which may interpret the same keys for its own features. Then browser extensions, text-selection helpers, AI sidebars, and whatever else has hooked the keyboard or the selection.</p><p>When a shortcut works in nine apps and fails in the tenth, the tenth app is not evidence that the tool is flaky. It is evidence that the tenth app has a claimant the other nine do not. The diagnostic question changes from “why is voice input broken?” to “what in this window wants Ctrl+Alt+V, or wants the text I am about to dictate into?”</p><p>In Quark’s case, the suspects were its built-in AI features: an AI assistant and AI text-selection. Both are exactly the kind of feature that listens for keyboard and selection events so it can offer help before you ask. Helpful, until it is standing in front of another tool doing the same job.</p><h2 id="The-fix-in-the-order-that-proves-something"><a href="#The-fix-in-the-order-that-proves-something" class="headerlink" title="The fix, in the order that proves something"></a>The fix, in the order that proves something</h2><p>I turned off Quark’s AI assistant and its AI text-selection features. Then — and this step matters — I fully exited Quark and restarted it, rather than just closing the window. After the restart, Ctrl+Alt+V triggered Typeless in Quark the same as everywhere else.</p><p>Two details in that sequence are easy to skip and expensive to skip. First, change one layer at a time if you can; I changed two related features together because they were the obvious pair, which means I know the family of the culprit, not the individual. Second, fully restart the host app. Browser features that hook input often load at startup, so toggling a setting in a running process can leave the hook in place and convince you the setting was innocent. A clean exit is what makes the test a test.</p><h2 id="A-checklist-for-the-next-silent-shortcut"><a href="#A-checklist-for-the-next-silent-shortcut" class="headerlink" title="A checklist for the next silent shortcut"></a>A checklist for the next silent shortcut</h2><p>When a global shortcut dies in one application, this order finds the culprit fastest:</p><ol><li><strong>Confirm the pattern.</strong> Does the shortcut work in a plain text editor and in another browser? If yes, stop debugging the tool.</li><li><strong>List the foreground app’s listeners.</strong> AI assistants, selection popups, translation overlays, password managers, and screenshot tools all hook keys or selections.</li><li><strong>Disable the listeners, then fully restart the app.</strong> Closing a window is not exiting; check the system tray.</li><li><strong>Retest before re-enabling anything.</strong> If it works, re-enable features one at a time only if you actually miss them. I did not miss either AI feature, so they stayed off.</li><li><strong>If it still fails, change the shortcut.</strong> Some combinations are claimed at a level you cannot configure. Moving to an unclaimed combination is not defeat; it is routing around a land dispute.</li></ol><p>The deeper point is about how many AI features now sit between you and your own input. Every app wants to be the assistant that notices first. Voice input, selection helpers, inline completion, smart paste — each one hooks the same narrow channel of keys and selections, and none of them coordinates with the others. The result is not a smarter desktop. It is a desktop where the tools negotiate, silently, and occasionally one of them loses without telling you.</p><p>The fix took minutes once I stopped treating it as a Typeless problem. Most “broken” input tools deserve the same suspicion: assume the tool works, find who intercepted it, and make the interceptor identify itself.</p><p><em>Based on a real setup: Typeless on Windows with Ctrl+Alt+V, failing only in Quark browser until its AI assistant and AI text-selection features were disabled and the browser fully restarted, December 2026. Your browser’s feature names and settings locations may differ.</em></p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Build </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> workflow </tag>
+            
+            <tag> experiments </tag>
+            
+            <tag> ai-tools </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Hopper Price Freeze Fine Print: The Lock Had a Cap</title>
       <link href="/2026/12/28/Hopper%20Price%20Freeze%20Fine%20Print%20The%20Lock%20Had%20a%20Cap/"/>
       <url>/2026/12/28/Hopper%20Price%20Freeze%20Fine%20Print%20The%20Lock%20Had%20a%20Cap/</url>
@@ -82,9 +111,9 @@
             
             <tag> travel </tag>
             
-            <tag> ai-agents </tag>
-            
             <tag> trust </tag>
+            
+            <tag> ai-agents </tag>
             
         </tags>
       
@@ -171,9 +200,9 @@
             
             <tag> travel </tag>
             
-            <tag> trust </tag>
-            
             <tag> etias </tag>
+            
+            <tag> trust </tag>
             
         </tags>
       

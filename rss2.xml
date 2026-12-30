@@ -21,6 +21,17 @@
       <pubDate>Tue, 29 Dec 2026 17:10:00 GMT</pubDate>
     </item>
     <item>
+      <title>Voice Input on Windows: When Shortcuts Fight Each Other</title>
+      <link>https://tripdev.com/2026/12/29/Voice%20Input%20on%20Windows%20When%20Shortcuts%20Fight%20Each%20Other/</link>
+      <description>A voice-input shortcut that works everywhere except one browser is rarely broken. It is usually being intercepted — and the fix is finding which layer grabbed the keys first.</description>
+      <author>top tier human</author>
+      <category domain="https://tripdev.com/categories/build/">Build</category>
+      <category domain="https://tripdev.com/tags/workflow/">workflow</category>
+      <category domain="https://tripdev.com/tags/experiments/">experiments</category>
+      <category domain="https://tripdev.com/tags/ai-tools/">ai-tools</category>
+      <pubDate>Tue, 29 Dec 2026 17:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Hopper Price Freeze Fine Print: The Lock Had a Cap</title>
       <link>https://tripdev.com/2026/12/28/Hopper%20Price%20Freeze%20Fine%20Print%20The%20Lock%20Had%20a%20Cap/</link>
       <description>Hopper tells you whether to buy now or wait, and sold a Price Freeze to lock the fare while you decided. The FTC says the lock only covered rises up to a cap, only while the booking stayed available — and Hopper paid $35 million to settle.</description>
@@ -39,8 +50,8 @@
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/think/">Think</category>
       <category domain="https://tripdev.com/tags/travel/">travel</category>
-      <category domain="https://tripdev.com/tags/ai-agents/">ai-agents</category>
       <category domain="https://tripdev.com/tags/trust/">trust</category>
+      <category domain="https://tripdev.com/tags/ai-agents/">ai-agents</category>
       <pubDate>Mon, 28 Dec 2026 17:10:00 GMT</pubDate>
     </item>
     <item>
@@ -73,8 +84,8 @@
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/think/">Think</category>
       <category domain="https://tripdev.com/tags/travel/">travel</category>
-      <category domain="https://tripdev.com/tags/trust/">trust</category>
       <category domain="https://tripdev.com/tags/etias/">etias</category>
+      <category domain="https://tripdev.com/tags/trust/">trust</category>
       <pubDate>Sun, 27 Dec 2026 17:10:00 GMT</pubDate>
     </item>
     <item>

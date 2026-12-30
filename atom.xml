@@ -30,6 +30,21 @@
     <author>
       <name>top tier human</name>
     </author>
+    <category term="Build" scheme="https://tripdev.com/categories/build/"/>
+    <category term="workflow" scheme="https://tripdev.com/tags/workflow/"/>
+    <category term="experiments" scheme="https://tripdev.com/tags/experiments/"/>
+    <category term="ai-tools" scheme="https://tripdev.com/tags/ai-tools/"/>
+    <id>https://tripdev.com/2026/12/29/Voice%20Input%20on%20Windows%20When%20Shortcuts%20Fight%20Each%20Other/</id>
+    <link href="https://tripdev.com/2026/12/29/Voice%20Input%20on%20Windows%20When%20Shortcuts%20Fight%20Each%20Other/"/>
+    <published>2026-12-29T17:00:00.000Z</published>
+    <summary>A voice-input shortcut that works everywhere except one browser is rarely broken. It is usually being intercepted — and the fix is finding which layer grabbed the keys first.</summary>
+    <title>Voice Input on Windows: When Shortcuts Fight Each Other</title>
+    <updated>2026-12-29T17:00:00.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>top tier human</name>
+    </author>
     <category term="Travel" scheme="https://tripdev.com/categories/travel/"/>
     <category term="travel-policy" scheme="https://tripdev.com/tags/travel-policy/"/>
     <category term="flights" scheme="https://tripdev.com/tags/flights/"/>
@@ -48,8 +63,8 @@
     </author>
     <category term="Think" scheme="https://tripdev.com/categories/think/"/>
     <category term="travel" scheme="https://tripdev.com/tags/travel/"/>
-    <category term="ai-agents" scheme="https://tripdev.com/tags/ai-agents/"/>
     <category term="trust" scheme="https://tripdev.com/tags/trust/"/>
+    <category term="ai-agents" scheme="https://tripdev.com/tags/ai-agents/"/>
     <id>https://tripdev.com/2026/12/28/AI%20Plans%20the%20Trip%20Nobody%20Lets%20It%20Pay/</id>
     <link href="https://tripdev.com/2026/12/28/AI%20Plans%20the%20Trip%20Nobody%20Lets%20It%20Pay/"/>
     <published>2026-12-28T17:10:00.000Z</published>
@@ -94,8 +109,8 @@
     </author>
     <category term="Think" scheme="https://tripdev.com/categories/think/"/>
     <category term="travel" scheme="https://tripdev.com/tags/travel/"/>
-    <category term="trust" scheme="https://tripdev.com/tags/trust/"/>
     <category term="etias" scheme="https://tripdev.com/tags/etias/"/>
+    <category term="trust" scheme="https://tripdev.com/tags/trust/"/>
     <id>https://tripdev.com/2026/12/27/A%20Permit%20That%20Does%20Not%20Exist%20Yet%20Already%20Has%20150%20Fake%20Websites/</id>
     <link href="https://tripdev.com/2026/12/27/A%20Permit%20That%20Does%20Not%20Exist%20Yet%20Already%20Has%20150%20Fake%20Websites/"/>
     <published>2026-12-27T17:10:00.000Z</published>
