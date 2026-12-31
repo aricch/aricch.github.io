@@ -90,8 +90,8 @@
       <name>top tier human</name>
     </author>
     <category term="Build" scheme="https://tripdev.com/categories/build/"/>
-    <category term="workflow" scheme="https://tripdev.com/tags/workflow/"/>
     <category term="experiments" scheme="https://tripdev.com/tags/experiments/"/>
+    <category term="workflow" scheme="https://tripdev.com/tags/workflow/"/>
     <category term="ai-tools" scheme="https://tripdev.com/tags/ai-tools/"/>
     <id>https://tripdev.com/2026/12/29/Voice%20Input%20on%20Windows%20When%20Shortcuts%20Fight%20Each%20Other/</id>
     <link href="https://tripdev.com/2026/12/29/Voice%20Input%20on%20Windows%20When%20Shortcuts%20Fight%20Each%20Other/"/>

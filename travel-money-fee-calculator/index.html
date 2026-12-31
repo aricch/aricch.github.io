@@ -1,0 +1,845 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <title>Currency Exchange Fee Calculator: DCC and ATM Fees for a Whole Trip | TripDev</title>
+  <meta name="author" content="top tier human">
+  
+  <meta name="description" content="What do DCC, foreign ATM fees and airport exchange counters really cost over a whole trip? Enter your budget, card share, withdrawals and card fees; compare paying in local currency, accepting DCC, ATM cash and airport exchange — total fees, fee rate and effective exchange rate. Typical rates checked 30 December 2026, every fee editable.">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <meta property="og:title" content="Currency Exchange Fee Calculator: DCC and ATM Fees for a Whole Trip"/>
+  <meta property="og:site_name" content="TripDev"/>
+
+  
+    <meta property="og:image" content=""/>
+  
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/tripdev-logo.svg">
+  <meta name="theme-color" content="#eef6f5">
+  
+    <link rel="alternate" href="/atom.xml" title="TripDev" type="application/atom+xml"><link rel="alternate" href="/rss2.xml" title="TripDev" type="application/rss+xml">
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+
+<meta name="generator" content="Hexo 8.1.0">
+<style>
+.tripdev-ad-rail{display:none}
+@media (min-width:1520px){
+  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
+}
+@media (min-width:1760px){
+  .tripdev-ad-rail{width:160px}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
+}
+.tripdev-ad-rail ins{display:block;width:100%;height:600px}
+.tripdev-ad-bottom{margin:24px 0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>  <link rel="canonical" href="https://tripdev.com/travel-money-fee-calculator/">
+
+<style>
+:root{
+  --td-navy:#102a43;
+  --td-navy-2:#163a5c;
+  --td-teal:#0d9488;
+  --td-teal-dark:#0b7285;
+  --td-amber:#f59e0b;
+  --td-ink:#243b53;
+  --td-body:#334e68;
+  --td-muted:#627d98;
+  --td-border:#dbe4ea;
+  --td-card-shadow:0 10px 30px rgba(16,42,67,.08);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 420px at 15% -80px, rgba(13,148,136,.14), rgba(13,148,136,0) 60%),
+    radial-gradient(900px 420px at 85% -80px, rgba(16,42,67,.12), rgba(16,42,67,0) 60%),
+    linear-gradient(180deg,#e9eff3 0,#f3f5f7 460px);
+  color:var(--td-body);
+  font-size:15px;
+}
+::selection{background:rgba(13,148,136,.28)}
+a{color:var(--td-teal-dark)}
+a:hover{color:var(--td-teal);text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid rgba(245,158,11,.65);outline-offset:2px}
+
+/* ---- Brand header bar ---- */
+#header{
+  position:static;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  box-sizing:border-box;
+  margin:22px auto 34px;padding:16px 22px;
+  background:linear-gradient(120deg,#ffffff 0%,#eef6f5 60%,#e7f0f4 130%);
+  border:1px solid #cfdee6;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(16,42,67,.13);
+  text-shadow:none;
+}
+#header .alignleft{float:none;display:flex;align-items:center;gap:14px;min-width:0}
+.tripdev-logo{flex:0 0 auto;line-height:0;border-radius:13px}
+.tripdev-logo img{width:52px;height:52px;border-radius:13px;box-shadow:0 6px 16px rgba(16,42,67,.25)}
+#header h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+#header h1 a{color:var(--td-navy)}
+#header h1 a:hover{color:var(--td-teal-dark);text-decoration:none}
+#header h2{margin-top:5px;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.02em}
+#header h2 a{color:#0f766e}
+#header h2 a:hover{color:var(--td-navy);text-decoration:none}
+#header #main-nav{float:none;font-family:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1}
+#header #main-nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+#header #main-nav li{float:none;margin:0}
+#header #main-nav a{
+  display:inline-block;padding:9px 14px;border-radius:999px;
+  color:#33566e;font-size:14.5px;font-weight:700;letter-spacing:.01em;
+  transition:background .15s ease,color .15s ease;
+}
+#header #main-nav a:hover{background:#e0eeeb;color:var(--td-navy);text-decoration:none}
+#header #main-nav a.tripdev-nav-active{background:var(--td-teal);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.35)}
+#header #main-nav a.tripdev-nav-active:hover{background:#0f766e;color:#fff}
+
+/* ---- Cards, articles, sidebar ---- */
+article,#sidebar .widget{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);
+}
+article header .title{font-weight:750;letter-spacing:-.01em}
+article header .title a{color:var(--td-navy)}
+article header .title a:hover{color:var(--td-teal-dark)}
+article header time{color:var(--td-teal);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.82em}
+article .entry{font-size:15.5px;line-height:1.75;color:var(--td-body)}
+article .entry h1,article .entry h2{color:var(--td-navy);font-weight:750;border-bottom:2px solid rgba(13,148,136,.25)}
+article .entry h3,article .entry h4{color:var(--td-navy);font-weight:700}
+article .entry blockquote{
+  border:none;border-left:4px solid var(--td-amber);background:#fffaf0;
+  padding:14px 22px;text-align:left;border-radius:0 12px 12px 0;
+}
+article footer{border-top:1px solid var(--td-border)}
+article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
+#sidebar .widget .title{
+  color:var(--td-navy);font-weight:750;font-size:1.02em;
+  border-bottom:1px solid var(--td-border);position:relative;padding-left:34px;
+}
+#sidebar .widget .title:before{
+  content:"";position:absolute;left:20px;top:50%;transform:translateY(-50%);
+  width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--td-teal),var(--td-amber));
+}
+#sidebar .widget .entry{font-size:.95em}
+#sidebar .search input{
+  border:1px solid var(--td-border);border-radius:12px;padding:12px 15px;
+  box-shadow:var(--td-card-shadow);color:var(--td-ink);
+}
+#sidebar .search input:focus{border-color:var(--td-teal);outline:none;box-shadow:0 0 0 3px rgba(13,148,136,.22)}
+#pagination a{border-radius:10px;background:#fff;border:1px solid var(--td-border);color:var(--td-navy);font-weight:700;box-shadow:var(--td-card-shadow)}
+#pagination a:hover{background:var(--td-navy);color:#fff}
+
+/* ---- Comments card (match article cards) ---- */
+#comment{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);padding:22px 26px;margin-bottom:34px;
+}
+#comment .title{color:var(--td-navy);font-weight:750;font-size:1.25em;margin-bottom:12px}
+
+/* ---- Footer ---- */
+#footer{
+  box-sizing:border-box;margin:8px auto 44px;padding:20px 24px;
+  background:linear-gradient(120deg,#eef6f5,#e7f0f4);
+  border:1px solid #cfdee6;
+  border-radius:16px;color:#486581;text-align:center;text-shadow:none;
+  box-shadow:0 10px 26px rgba(16,42,67,.10);
+}
+#footer a{color:var(--td-navy);font-weight:700}
+.tripdev-footer-main{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px;text-align:left;padding:6px 6px 18px}
+.tripdev-footer-brandline{display:flex;align-items:center;gap:10px;color:var(--td-navy);font-size:1.2em;font-weight:800}
+.tripdev-footer-brandline img{width:34px;height:34px;border-radius:9px}
+.tripdev-footer-tagline{margin-top:2px;color:var(--td-teal-dark);font-weight:650}
+.tripdev-footer-desc{margin:10px 0 0;color:var(--td-muted);line-height:1.6;max-width:42ch}
+.tripdev-footer-col h4{margin:2px 0 12px;font-size:.82em;letter-spacing:.12em;text-transform:uppercase;color:var(--td-muted)}
+.tripdev-footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.tripdev-footer-col a{color:var(--td-body);font-weight:600;text-decoration:none}
+.tripdev-footer-col a:hover{color:var(--td-teal);text-decoration:underline}
+.tripdev-footer-bottom{border-top:1px solid var(--td-border);padding:16px 6px 2px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;color:var(--td-muted);font-size:.92em;text-align:left}
+.tripdev-footer-bottom a{color:var(--td-teal-dark);font-weight:650;text-decoration:none}
+.tripdev-footer-bottom a:hover{text-decoration:underline}
+@media screen and (max-width:760px){
+  .tripdev-footer-main{grid-template-columns:1fr;gap:20px}
+  .tripdev-footer-bottom{flex-direction:column;gap:4px}
+}
+/* ---- Small screens ---- */
+@media screen and (max-width:760px){
+  #header{flex-direction:column;align-items:flex-start;gap:14px;padding:16px 18px;top:8px;border-radius:16px}
+  #header h1{font-size:29px}
+  .tripdev-logo img{width:44px;height:44px}
+  #header #main-nav a{padding:8px 11px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #header #main-nav a{transition:none}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tripdev.com/#organization","name":"TripDev","url":"https://tripdev.com/","logo":{"@type":"ImageObject","url":"https://tripdev.com/images/tripdev-logo.svg"}},{"@type":"WebSite","@id":"https://tripdev.com/#website","name":"TripDev","alternateName":["tripdev.com","TripDev — Building and traveling in the AI era"],"url":"https://tripdev.com/","description":"A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.","publisher":{"@id":"https://tripdev.com/#organization"},"inLanguage":"en"}]}</script></head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft"><a class="tripdev-logo" href="/" aria-label="TripDev home"><img src="/images/tripdev-logo.svg" alt="TripDev logo" width="52" height="52"></a>
+  <h1><a href="/">TripDev</a></h1>
+  <h2><a href="/">Building and traveling in the AI era</a></h2>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/">Home</a></li>
+    
+      
+    
+      <li><a href="/build/">Build</a></li>
+    
+      <li><a href="/travel/">Travel</a></li>
+    
+      <li><a href="/think/">Think</a></li>
+    
+      <li><a href="/tools/">Tools</a></li>
+    
+      <li><a href="/about/">About</a></li>
+    
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div id="content" class="inner">
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="page-" class="h-entry page" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">Currency Exchange Fee Calculator: DCC and ATM Fees for a Whole Trip</h1>
+  
+
+    </header>
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p>A currency converter tells you what your money is worth. It does not tell you what the trip’s payment choices cost. This calculator does the second job: enter a whole-trip budget (or one payment), how much goes on card versus cash, how many ATM withdrawals you expect, and your card’s fees — then compare four strategies side by side: <strong>pay in local currency, accept DCC, take all cash from ATMs, or change it all at an airport counter</strong>. The mid-market rate is yours to fill in (look it up, paste it here); nothing is fetched, no account, and the share link carries only these numbers. Typical fee ranges were checked on <strong>30 December 2026</strong> against the sources below — they are typical values, not quotes, and every field is editable because your card’s terms are the only ones that count.</p>
+<div id="tmf" style="margin:1.5rem 0;padding:1.25rem 1.5rem;border:1px solid #cfe3e0;border-radius:12px;background:#f4faf9;">
+<p style="margin:0 0 .75rem;font-weight:700;color:#123a4d;">1. Currencies and the mid-market rate (you fill it in — no live feed)</p>
+<p style="margin:0 0 .75rem;">
+<label>Home <input type="text" id="tmf-home" value="USD" maxlength="3" style="width:4rem;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;text-transform:uppercase;"></label>
+<label style="margin-left:.75rem;">Local <input type="text" id="tmf-local" value="EUR" maxlength="3" style="width:4rem;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;text-transform:uppercase;"></label>
+<label style="margin-left:.75rem;">Mid-market: 1 home = <input type="number" id="tmf-rate" value="0.92" step="any" min="0" style="width:6.5rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"> local</label>
+</p>
+<p style="margin:0 0 .75rem;font-weight:700;color:#123a4d;">2. Mode</p>
+<p style="margin:0 0 .75rem;">
+<button type="button" id="tmf-mode-trip" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#0d9488;color:#fff;cursor:pointer;">Whole trip</button>
+<button type="button" id="tmf-mode-single" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;margin-left:.5rem;">Single payment / withdrawal</button>
+</p>
+<div id="tmf-trip-fields">
+<p style="margin:0 0 .75rem;">
+<label>Total trip budget (home currency, at mid-market) <input type="number" id="tmf-budget" value="2000" step="any" min="0" style="width:6.5rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+</p>
+<p style="margin:0 0 .75rem;">
+<label>Paid by card <input type="number" id="tmf-share" value="70" step="any" min="0" max="100" style="width:6.5rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"> %</label>
+<label style="margin-left:.75rem;">ATM withdrawals <input type="number" id="tmf-n" value="4" step="1" min="0" max="100" style="width:6.5rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+</p>
+</div>
+<div id="tmf-single-fields" style="display:none;">
+<p style="margin:0 0 .75rem;">
+<label>Amount in local currency <input type="number" id="tmf-amt" value="200" step="any" min="0" style="width:6.5rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+</p>
+</div>
+<p style="margin:0 0 .75rem;font-weight:700;color:#123a4d;">3. Your card preset — every fee below stays editable</p>
+<p style="margin:0 0 .75rem;"><label>Preset <select id="tmf-preset" style="padding:.4rem;border:1px solid #b9d4d0;border-radius:6px;max-width:100%;">
+<option value="nofee">No-foreign-fee card + rebated ATM fees (0% / 0%)</option>
+<option value="network">Network fee only (about 1%)</option>
+<option value="typical" selected>Typical bank card (3% + 5 ATM fixed)</option>
+<option value="debit">Debit card, 1% + 5 ATM fixed</option>
+<option value="custom">Custom (edit the fields)</option>
+</select></label></p>
+<p style="margin:0 0 .6rem;">
+<label>Card foreign-transaction fee <input type="number" id="tmf-card" value="3" step="any" min="0" style="width:6.5rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"> %</label>
+<label style="margin-left:.75rem;">ATM % fee (your bank) <input type="number" id="tmf-atmp" value="3" step="any" min="0" style="width:6.5rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"> %</label>
+</p>
+<p style="margin:0 0 .6rem;">
+<label>ATM fixed fee, your bank (home) <input type="number" id="tmf-atmf" value="5" step="any" min="0" style="width:6.5rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="margin-left:.75rem;">ATM operator fee per withdrawal (local) <input type="number" id="tmf-op" value="5" step="any" min="0" style="width:6.5rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+</p>
+<p style="margin:0 0 .6rem;">
+<label>DCC markup <input type="number" id="tmf-dcc" value="6" step="any" min="0" style="width:6.5rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"> %</label>
+<label style="margin-left:.75rem;"><input type="checkbox" id="tmf-dccfee"> my issuer still charges its foreign fee on DCC</label>
+</p>
+<p style="margin:0 0 1rem;">
+<label>Airport exchange markup <input type="number" id="tmf-airp" value="8" step="any" min="0" style="width:6.5rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"> %</label>
+<label style="margin-left:.75rem;">plus fixed (home) <input type="number" id="tmf-airf" value="0" step="any" min="0" style="width:6.5rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+</p>
+<p id="tmf-conclusion" style="margin:0 0 .75rem;font-weight:600;color:#123a4d;"></p>
+<div id="tmf-results" style="overflow-x:auto;margin:0 0 .75rem;"></div>
+<div id="tmf-advice" style="margin:0 0 .75rem;"></div>
+<p style="margin:0;">
+<button type="button" id="tmf-share-btn" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;">Copy share link</button>
+</p>
+<p id="tmf-share-note" style="margin:.5rem 0 0;font-size:.9rem;word-break:break-all;"></p>
+</div>
+
+<script>
+var TMF = (function () {
+  // Travel money fee core. All amounts in HOME currency unless named Local.
+  // rate = local currency units per 1 home unit (mid-market, user-supplied).
+  // Fees are measured against the mid-market value of the spending.
+  var PRESETS = {
+    nofee:   { label: 'No-foreign-fee card + rebated ATM fees', cardPct: 0, atmPct: 0, atmFixed: 0 },
+    network: { label: 'Network fee only (about 1%)', cardPct: 1, atmPct: 1, atmFixed: 0 },
+    typical: { label: 'Typical bank card (3% + $5 ATM)', cardPct: 3, atmPct: 3, atmFixed: 5 },
+    debit:   { label: 'Debit card, 1% + $5 ATM', cardPct: 1, atmPct: 1, atmFixed: 5 }
+  };
+  var DEFAULTS = {
+    mode: 'trip', home: 'USD', local: 'EUR', rate: 0.92,
+    budget: 2000, cardShare: 70, withdrawals: 4, singleLocal: 200,
+    preset: 'typical', cardPct: 3, atmPct: 3, atmFixed: 5,
+    operatorLocal: 5, dccPct: 6, dccCardFee: 0,
+    airportPct: 8, airportFixed: 0
+  };
+  function num(v, fallback) {
+    var n = parseFloat(String(v).replace(/,/g, ''));
+    return isFinite(n) ? n : fallback;
+  }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function code(v, fallback) {
+    var s = String(v == null ? '' : v).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+    return s.length === 3 ? s : fallback;
+  }
+  function sanitize(raw) {
+    raw = raw || {};
+    var d = DEFAULTS, o = {};
+    o.mode = raw.mode === 'single' ? 'single' : 'trip';
+    o.home = code(raw.home, d.home);
+    o.local = code(raw.local, d.local);
+    o.rate = num(raw.rate, d.rate);
+    if (!(o.rate > 0)) o.rate = d.rate;
+    o.rate = clamp(o.rate, 0.000001, 1000000);
+    o.budget = clamp(num(raw.budget, d.budget), 0, 10000000);
+    o.singleLocal = clamp(num(raw.singleLocal, d.singleLocal), 0, 100000000);
+    o.cardShare = clamp(num(raw.cardShare, d.cardShare), 0, 100);
+    o.withdrawals = Math.round(clamp(num(raw.withdrawals, d.withdrawals), 0, 100));
+    o.preset = PRESETS[raw.preset] ? raw.preset : 'custom';
+    ['cardPct', 'atmPct', 'dccPct', 'airportPct'].forEach(function (k) {
+      o[k] = clamp(num(raw[k], d[k]), 0, 50);
+    });
+    ['atmFixed', 'operatorLocal', 'airportFixed'].forEach(function (k) {
+      o[k] = clamp(num(raw[k], d[k]), 0, 100000);
+    });
+    o.dccCardFee = (raw.dccCardFee === 1 || raw.dccCardFee === '1' || raw.dccCardFee === true) ? 1 : 0;
+    return o;
+  }
+  // Fee for withdrawing cashHome (mid-market value) in n withdrawals.
+  // Returns null when cash is needed but n is 0 (no way to get it).
+  function atmFee(o, cashHome, n) {
+    if (cashHome <= 0) return 0;
+    if (!n || n <= 0) return null;
+    return cashHome * o.atmPct / 100 + n * (o.atmFixed + o.operatorLocal / o.rate);
+  }
+  function dccRate(o) { // effective % over mid-market when accepting DCC
+    var r = o.dccPct / 100;
+    if (o.dccCardFee) r = (1 + r) * (1 + o.cardPct / 100) - 1;
+    return r;
+  }
+  function row(id, label, baseHome, fee, o) {
+    if (fee === null || fee === undefined) {
+      return { id: id, label: label, fee: null, total: null, feePct: null, effRate: null };
+    }
+    var total = baseHome + fee;
+    return {
+      id: id, label: label, fee: fee, total: total,
+      feePct: baseHome > 0 ? fee / baseHome * 100 : 0,
+      effRate: total > 0 ? baseHome * o.rate / total : o.rate
+    };
+  }
+  function trip(o) {
+    o = sanitize(o);
+    var card = o.budget * o.cardShare / 100;
+    var cash = o.budget - card;
+    var cashFee = atmFee(o, cash, o.withdrawals);
+    var rows = [
+      row('local', 'Pay in local currency by card + ATM for cash', o.budget,
+        cashFee === null ? null : card * o.cardPct / 100 + cashFee, o),
+      row('dcc', 'Accept DCC (pay in home currency) + ATM for cash', o.budget,
+        cashFee === null ? null : card * dccRate(o) + cashFee, o),
+      row('atm', 'All cash from ATMs', o.budget, atmFee(o, o.budget, o.withdrawals), o),
+      row('airport', 'All cash from an airport exchange counter', o.budget,
+        o.budget > 0 ? o.budget * o.airportPct / 100 + o.airportFixed : 0, o)
+    ];
+    var fixedPer = o.atmFixed + o.operatorLocal / o.rate;
+    return {
+      input: o, cardHome: card, cashHome: cash, rows: rows,
+      fixedPerWithdrawal: fixedPer,
+      perWithdrawalCash: o.withdrawals > 0 ? cash / o.withdrawals : null,
+      // Withdrawal size (home value) at which fixed fees are <=1% / <=0.5% of it
+      sizeFor1pct: fixedPer > 0 ? fixedPer / 0.01 : 0,
+      sizeForHalfPct: fixedPer > 0 ? fixedPer / 0.005 : 0,
+      needsWithdrawals: cash > 0 && o.withdrawals === 0
+    };
+  }
+  function single(o) {
+    o = sanitize(o);
+    var base = o.singleLocal / o.rate; // mid-market home value
+    var rows = [
+      row('local', 'Pay in local currency by card', base, base * o.cardPct / 100, o),
+      row('dcc', 'Accept DCC (pay in home currency)', base, base * dccRate(o), o),
+      row('atm', 'Withdraw this amount from an ATM', base, atmFee(o, base, 1), o),
+      row('airport', 'Exchange this amount at an airport counter', base,
+        base > 0 ? base * o.airportPct / 100 + o.airportFixed : 0, o)
+    ];
+    return { input: o, baseHome: base, rows: rows, fixedPerWithdrawal: o.atmFixed + o.operatorLocal / o.rate };
+  }
+  function cheapest(rows) {
+    var best = null;
+    rows.forEach(function (r) { if (r.fee !== null && (best === null || r.fee < best.fee)) best = r; });
+    return best;
+  }
+  var PARAMS = [['mode','mode'],['home','home'],['local','local'],['rate','rate'],
+    ['budget','budget'],['share','cardShare'],['n','withdrawals'],['amt','singleLocal'],
+    ['preset','preset'],['card','cardPct'],['atmp','atmPct'],['atmf','atmFixed'],
+    ['op','operatorLocal'],['dcc','dccPct'],['dccfee','dccCardFee'],
+    ['airp','airportPct'],['airf','airportFixed']];
+  function toParams(o) {
+    o = sanitize(o);
+    return PARAMS.map(function (p) { return p[0] + '=' + encodeURIComponent(o[p[1]]); }).join('&');
+  }
+  function fromParams(qs) {
+    var raw = {};
+    String(qs || '').replace(/^\?/, '').split('&').forEach(function (pair) {
+      if (!pair) return;
+      var i = pair.indexOf('=');
+      if (i < 0) return;
+      var k = decodeURIComponent(pair.slice(0, i)), v = decodeURIComponent(pair.slice(i + 1));
+      PARAMS.forEach(function (p) { if (p[0] === k) raw[p[1]] = v; });
+    });
+    return sanitize(Object.assign({}, DEFAULTS, raw));
+  }
+  return { PRESETS: PRESETS, DEFAULTS: DEFAULTS, sanitize: sanitize, trip: trip,
+    single: single, cheapest: cheapest, atmFee: atmFee, toParams: toParams, fromParams: fromParams };
+})();
+
+(function () {
+  var F = { home:'tmf-home', local:'tmf-local', rate:'tmf-rate', budget:'tmf-budget',
+    cardShare:'tmf-share', withdrawals:'tmf-n', singleLocal:'tmf-amt', preset:'tmf-preset',
+    cardPct:'tmf-card', atmPct:'tmf-atmp', atmFixed:'tmf-atmf', operatorLocal:'tmf-op',
+    dccPct:'tmf-dcc', airportPct:'tmf-airp', airportFixed:'tmf-airf' };
+  var mode = 'trip';
+  function el(id) { return document.getElementById(id); }
+  if (!el('tmf')) return;
+  function read() {
+    var o = { mode: mode, dccCardFee: el('tmf-dccfee').checked ? 1 : 0 };
+    Object.keys(F).forEach(function (k) { o[k] = el(F[k]).value; });
+    return TMF.sanitize(o);
+  }
+  function money(v, code) {
+    if (v === null || v === undefined) return '—';
+    return code + ' ' + v.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function setMode(m) {
+    mode = m;
+    el('tmf-trip-fields').style.display = m === 'trip' ? '' : 'none';
+    el('tmf-single-fields').style.display = m === 'single' ? '' : 'none';
+    [['tmf-mode-trip','trip'],['tmf-mode-single','single']].forEach(function (p) {
+      var on = p[1] === m;
+      el(p[0]).style.background = on ? '#0d9488' : '#fff';
+      el(p[0]).style.color = on ? '#fff' : '#0b6e63';
+    });
+    update();
+  }
+  function update() {
+    var o = read();
+    var r = mode === 'trip' ? TMF.trip(o) : TMF.single(o);
+    var best = TMF.cheapest(r.rows);
+    var base = mode === 'trip' ? o.budget : r.baseHome;
+    var html = '<table style="border-collapse:collapse;min-width:640px;width:100%;background:#fff;">' +
+      '<thead><tr>' +
+      ['Strategy','Fees ('+o.home+')','You pay ('+o.home+')','Fee rate','Extra vs cheapest','Effective rate (1 '+o.home+' =)']
+        .map(function(h){return '<th style="text-align:left;padding:.45rem;border-bottom:2px solid #cfe3e0;">'+h+'</th>';}).join('') +
+      '</tr></thead><tbody>';
+    r.rows.forEach(function (row) {
+      var bold = best && row.id === best.id;
+      html += '<tr' + (bold ? ' style="background:#e6f4f1;font-weight:600;"' : '') + '>' +
+        '<td style="padding:.45rem;border-bottom:1px solid #e3efec;">' + row.label + (bold ? ' — cheapest' : '') + '</td>' +
+        '<td style="padding:.45rem;border-bottom:1px solid #e3efec;">' + money(row.fee, o.home) + '</td>' +
+        '<td style="padding:.45rem;border-bottom:1px solid #e3efec;">' + money(row.total, o.home) + '</td>' +
+        '<td style="padding:.45rem;border-bottom:1px solid #e3efec;">' + (row.feePct===null?'—':row.feePct.toFixed(2)+'%') + '</td>' +
+        '<td style="padding:.45rem;border-bottom:1px solid #e3efec;">' + (row.fee===null||!best?'—':money(row.fee-best.fee,o.home)) + '</td>' +
+        '<td style="padding:.45rem;border-bottom:1px solid #e3efec;">' + (row.effRate===null?'—':row.effRate.toPrecision(5)+' '+o.local) + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    el('tmf-results').innerHTML = html;
+    var dcc = r.rows[1], local = r.rows[0];
+    if (base <= 0) {
+      el('tmf-conclusion').textContent = 'Enter an amount above zero to see the fee comparison.';
+    } else if (dcc.fee !== null && local.fee !== null) {
+      el('tmf-conclusion').textContent = 'On these numbers, accepting DCC costs ' +
+        money(dcc.fee - local.fee, o.home) + ' more than paying in ' + o.local +
+        ' — and the cheapest strategy overall is: ' + (best ? best.label.toLowerCase() : '—') +
+        ' (' + money(best ? best.fee : null, o.home) + ' in fees, ' +
+        (best ? best.feePct.toFixed(2) : '—') + '% of the mid-market value).';
+    } else {
+      el('tmf-conclusion').textContent = 'Cash is part of this plan but withdrawals are set to 0 — set at least 1 withdrawal, or set card share to 100%.';
+    }
+    var adv = '';
+    if (mode === 'trip') {
+      adv = '<p style="margin:0 0 .4rem;">Card part ' + money(r.cardHome,o.home) + ', cash part ' + money(r.cashHome,o.home) +
+        (r.perWithdrawalCash !== null && r.cashHome > 0 ? ' — about ' + money(r.perWithdrawalCash,o.home) + ' (' +
+          (r.perWithdrawalCash*o.rate).toFixed(0) + ' ' + o.local + ') per withdrawal.' : '.') + '</p>';
+      if (r.fixedPerWithdrawal > 0) {
+        adv += '<p style="margin:0;">Each extra withdrawal adds <strong>' + money(r.fixedPerWithdrawal,o.home) +
+          '</strong> in fixed fees alone. To keep fixed fees at or under 1% of what you take out, withdraw at least <strong>' +
+          money(r.sizeFor1pct,o.home) + '</strong> (' + (r.sizeFor1pct*o.rate).toFixed(0) + ' ' + o.local +
+          ') at a time; for 0.5%, at least ' + money(r.sizeForHalfPct,o.home) + '. Fewer, larger withdrawals are cheaper on fees — balance that against ATM limits and how much cash you want to carry.</p>';
+      } else {
+        adv += '<p style="margin:0;">Your fixed ATM fees are zero (or rebated), so withdrawal count does not change the fee total — take cash in whatever size is safest.</p>';
+      }
+    } else {
+      adv = '<p style="margin:0;">Mid-market value of ' + o.singleLocal.toLocaleString('en-US') + ' ' + o.local +
+        ' is ' + money(r.baseHome,o.home) + '. Fixed ATM fees on one withdrawal: ' + money(r.fixedPerWithdrawal,o.home) +
+        ' — on a small withdrawal that fixed part is the whole story.</p>';
+    }
+    el('tmf-advice').innerHTML = adv;
+    return o;
+  }
+  Object.keys(F).forEach(function (k) {
+    el(F[k]).addEventListener('input', function () {
+      if (k === 'preset') {
+        var p = TMF.PRESETS[el(F[k]).value];
+        if (p) { el('tmf-card').value = p.cardPct; el('tmf-atmp').value = p.atmPct; el('tmf-atmf').value = p.atmFixed; }
+      } else if (k === 'cardPct' || k === 'atmPct' || k === 'atmFixed') {
+        el('tmf-preset').value = 'custom';
+      }
+      update();
+    });
+  });
+  el('tmf-dccfee').addEventListener('input', update);
+  el('tmf-mode-trip').addEventListener('click', function () { setMode('trip'); });
+  el('tmf-mode-single').addEventListener('click', function () { setMode('single'); });
+  el('tmf-share-btn').addEventListener('click', function () {
+    var url = location.origin + location.pathname + '?' + TMF.toParams(read());
+    el('tmf-share-note').textContent = url;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url);
+  });
+  // Apply share params if present
+  if (location.search && location.search.length > 1) {
+    var o = TMF.fromParams(location.search);
+    Object.keys(F).forEach(function (k) { el(F[k]).value = o[k]; });
+    el('tmf-dccfee').checked = !!o.dccCardFee;
+    mode = o.mode;
+  }
+  setMode(mode);
+})();
+
+</script>
+
+<h2 id="The-one-sentence-version"><a href="#The-one-sentence-version" class="headerlink" title="The one-sentence version"></a>The one-sentence version</h2><p>Pay in the local currency, decline every “pay in your home currency” offer, take cash in fewer and larger ATM withdrawals, and treat the airport exchange counter as an emergency service — on the default numbers above (a typical 3% bank card, a 2,000 budget, 70% by card) that ordering is worth more than 100 against the worst option, and with a no-foreign-fee card the local-currency row drops to nearly zero while DCC and the airport counter barely move.</p>
+<h2 id="Typical-fees-checked-30-December-2026-—-typical-values-not-quotes"><a href="#Typical-fees-checked-30-December-2026-—-typical-values-not-quotes" class="headerlink" title="Typical fees, checked 30 December 2026 — typical values, not quotes"></a>Typical fees, checked 30 December 2026 — typical values, not quotes</h2><table>
+<thead>
+<tr>
+<th>Cost</th>
+<th>Typical range used here</th>
+<th>Default in the tool</th>
+<th>Source checked 30 Dec 2026</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Card foreign-transaction fee</td>
+<td>0% on no-fee cards; 1–3% when charged</td>
+<td>3% (typical preset), 0% &#x2F; 1% presets</td>
+<td><a target="_blank" rel="noopener" href="https://www.visa.com/en-us/personal/cards/what-is-a-foreign-transaction-fee">Visa: typically 1% to 3%</a>; <a target="_blank" rel="noopener" href="https://www.capitalone.com/help-center/credit-cards/understanding-credit-card-fees/">Capital One: no foreign transaction fee on its US-issued credit cards</a>; <a target="_blank" rel="noopener" href="https://www.bankofamerica.com/deposits/resources/personal-schedule-fees.go">Bank of America schedule, effective 13 Nov 2026: 3% in foreign currency</a></td>
+</tr>
+<tr>
+<td>Your bank’s foreign ATM fee</td>
+<td>0% (rebated) to 3%, plus a fixed fee</td>
+<td>3% + 5 fixed (typical preset)</td>
+<td>Bank of America schedule above: $5 per non-Bank-of-America ATM withdrawal outside the US, plus the operator’s fee; <a target="_blank" rel="noopener" href="https://www.chase.com/personal/fees/savings">Chase: $5 outside the US, plus operator surcharge and a possible FX adjustment</a>; <a target="_blank" rel="noopener" href="https://www.schwab.com/checking/faqs">Schwab: no foreign-transaction fee and unlimited ATM fee rebates worldwide</a></td>
+</tr>
+<tr>
+<td>ATM operator surcharge</td>
+<td>Varies by country and operator — read it off the screen</td>
+<td>5 local units (placeholder — edit it)</td>
+<td>No single typical value exists. Some countries’ bank ATMs charge every foreign card a flat local fee, others charge nothing; the machine must show it before you confirm. Enter the amount your destination charges</td>
+</tr>
+<tr>
+<td>DCC markup (pay in home currency)</td>
+<td>About 2–5% in shops, 2.6–12% at ATMs in European field tests; averages around 6–7.6%</td>
+<td>6%</td>
+<td><a target="_blank" rel="noopener" href="https://www.beuc.eu/press-releases/commission-plans-tackle-high-unfair-fees-cross-border-and-currency-conversion">BEUC (European Consumer Organisation), 2017</a>: a Norwegian bank study of 1,500 withdrawals found DCC more expensive in 99.7% of cases, by about 7% on average (other summaries of the same study say 7.6% average, 12.4% worst — the sources disagree slightly, so treat the average as approximate); German Stiftung Warentest tests reported via BEUC found 2.6–12% at ATMs and 2–5% in stores. <a target="_blank" rel="noopener" href="https://www.visa.com/en-us/personal/travel/travel-cards-and-foreign-transactions">Visa’s own guidance puts DCC at a 3–5% markup</a> — lower than the field tests, which is itself a reason to edit the field to the markup on your screen</td>
+</tr>
+<tr>
+<td>Airport exchange counter</td>
+<td>Published comparisons disagree widely: roughly 5–10% walk-up margin in one 2026 review, 8–15% in other guides</td>
+<td>8%</td>
+<td>No authoritative single range exists, so this default is an assumption, not a measurement. <a target="_blank" rel="noopener" href="https://www.which.co.uk/news/article/spending-abroad-the-4-dos-and-5-donts-aZP0K2H2Bj87">Which? advises avoiding airport bureaux de change</a> and found changing £500 in the terminal could leave you about €115 worse off than the high street in its check. If a counter quotes you a rate, compute its markup against the mid-market rate and type that in instead</td>
+</tr>
+</tbody></table>
+<p>Two honest caveats about this table. First, the DCC field studies are European and from 2016–2017; rules have since tightened disclosure in the EU (below), but markups were not capped, and no equally systematic recent measurement turned up in our check. Second, “typical bank card 3%” is a US-bank pattern — cards issued elsewhere often price differently (a percentage markup over the ECB rate is the common EU disclosure), which is exactly why the presets are starting points and the fields are editable.</p>
+<h2 id="How-the-maths-works"><a href="#How-the-maths-works" class="headerlink" title="How the maths works"></a>How the maths works</h2><p>Everything is measured against the <strong>mid-market value</strong> of your spending: the budget you enter is what the trip costs at the mid-market rate, and each strategy’s fee is what you pay on top of that.</p>
+<ul>
+<li><strong>Pay in local currency:</strong> card part × your card’s foreign-transaction fee, plus the cash part through ATMs (cash × ATM % fee + withdrawals × (your bank’s fixed fee + operator fee converted at mid-market)).</li>
+<li><strong>Accept DCC:</strong> the card part is converted by the merchant or ATM at their markup instead of by your bank. If your issuer <em>also</em> charges its foreign fee on home-currency transactions abroad (some do, some explicitly do not — Bank of America’s schedule above charges 0% when the transaction is in US dollars), tick the box and the two stack multiplicatively: (1 + DCC %) × (1 + card %) − 1.</li>
+<li><strong>All cash from ATMs:</strong> the whole budget carries the ATM % fee and every withdrawal’s fixed fees. This is where withdrawal count bites: fixed fees do not care how much you take out, so four small withdrawals can cost more than one large one even at the same % fee. The tool states the withdrawal size at which fixed fees fall to 1% and 0.5% of the amount.</li>
+<li><strong>Airport counter:</strong> budget × markup + any fixed commission, once. “0% commission” counters put the whole margin in the rate — that is the markup field.</li>
+<li><strong>Effective rate</strong> &#x3D; local currency you get ÷ home currency you actually pay. Compare it with the mid-market rate you entered: the gap is the fee rate, expressed as an exchange rate. <strong>Fee rate</strong> &#x3D; total fees ÷ mid-market value.</li>
+</ul>
+<p>What the model leaves out, deliberately: exchange-rate movement between booking and paying (unknowable, and the same for every strategy), card rewards&#x2F;cashback (subtract your earn rate from the card fee field if you want it counted), interest (never take a credit-card cash advance for this — it is not in the model because it should not be in your trip), and leftover-cash reconversion at the end, which is one more argument for card over cash.</p>
+<h2 id="Recognising-and-refusing-DCC"><a href="#Recognising-and-refusing-DCC" class="headerlink" title="Recognising and refusing DCC"></a>Recognising and refusing DCC</h2><p>DCC is the offer to pay or withdraw <strong>in your home currency</strong> — “Pay in USD?” on a euro terminal, “Charge in pounds?” at a Thai ATM, a hotel bill presented already converted, an online checkout quietly switching currency. The screen usually shows both amounts and a rate; what it rarely emphasises is the markup inside that rate. <a target="_blank" rel="noopener" href="https://www.visa.com/en-us/personal/travel/dynamic-currency-conversion">Visa requires merchants and ATMs to display both amounts, the exchange rate and any additional fees or markup, and to let you choose</a> — if those details are missing or you feel pressured, Visa’s own advice is to decline. In the EU, <a target="_blank" rel="noopener" href="https://eur-lex.europa.eu/eli/reg/2021/1230">Regulation (EU) 2021&#x2F;1230, Article 4</a> requires conversion charges on card payments in euro or another EU currency to be shown <strong>as a percentage mark-up over the ECB reference rate</strong> before you pay — when you see that percentage, type it into the DCC field above and the argument is over. Outside the EU there is no such rule, which is where the worst markups live.</p>
+<p>Refusal is one sentence, and you do not need the local language for the terminal — the choice is on the screen or keypad:</p>
+<ul>
+<li>At a till: <strong>“In euros, please”</strong> (name the local currency). If staff have already keyed your home currency, ask them to cancel and re-run it in local currency, and check the receipt currency before signing or tapping.</li>
+<li>At an ATM: choose <strong>“without conversion” &#x2F; “charge in [local currency]”</strong>, however the buttons are worded. The warning that follows (“your bank may charge an unknown rate”) is part of the sales script; your bank’s rate plus even a 3% fee is in the table above, and it beats a 6% markup.</li>
+<li>At a hotel: check the currency on the folio at checkout, not at check-in pre-authorisation, and have it re-issued in local currency if it was converted.</li>
+<li>If a transaction went through in your home currency without your choosing it, keep the receipt and dispute it with your issuer — the choice is supposed to be yours.</li>
+</ul>
+<h2 id="FAQ"><a href="#FAQ" class="headerlink" title="FAQ"></a>FAQ</h2><p><strong>Should I pay in local currency or dollars?</strong> Local currency, in almost every measured case. The Norwegian study BEUC cites found the home-currency option cheaper in 4 of 1,500 withdrawals. The exception would be a card whose foreign fee exceeds the DCC markup on that screen — run your two numbers above; with a 3% card fee, DCC would have to be under 3% to win, and field tests rarely found it there.</p>
+<p><strong>How much cash should I take out at once?</strong> Enough that fixed fees shrink below about 1% of the withdrawal — the tool computes that size from your fixed fees — but not so much that carrying it is its own risk, and not above the machine’s or your bank’s per-withdrawal limit. If your fixed fees are zero or rebated, size stops mattering for fees; take what is safest.</p>
+<p><strong>Is a no-foreign-fee card worth getting for one trip?</strong> Compare the local-currency row under the typical preset with the no-fee preset on your budget: that difference is what the card saves per trip, before any annual fee. On a 2,000 budget at 3%, it is roughly 42 on card spending alone, plus whatever the ATM side saves if fees are rebated.</p>
+<p><strong>Why is there no live exchange rate?</strong> Because the fee comparison barely depends on it — percentages are percentages — and a stale or wrong live rate would make the page look more precise than it is. Paste the mid-market rate from any converter; it only sets the effective-rate column and converts the operator fee.</p>
+<p><strong>Does DCC ever make sense for certainty?</strong> It fixes the home-currency amount at the till instead of at settlement, a day or two later. You are paying several percent to insure against a one-or-two-day rate move that is usually a fraction of a percent. The maths above is that insurance premium, priced.</p>
+<p><strong>What about exchanging cash before departure, or at a city bureau?</strong> Same formula, smaller markup: order-ahead and city rates are usually far better than walk-up airport rates. Put the quoted markup in the airport field and rename it in your head — the row is “exchange counter”, wherever it stands.</p>
+<h2 id="Related-TripDev-tools"><a href="#Related-TripDev-tools" class="headerlink" title="Related TripDev tools"></a>Related TripDev tools</h2><p>The other invisible trip costs, sized the same way: how much data the trip actually needs with the <a href="/esim-data-calculator/">eSIM Data Calculator</a> — and what “unlimited” eSIM fine print really costs in <a href="/2026/12/23/Unlimited%20Has%20an%20Asterisk%20Pricing%20Travel%20eSIMs%20Across%20Three%20Providers/">Unlimited Has an Asterisk</a>. Before you spend anything: <a href="/plug-voltage-checker/">Plug Type by Country</a> for adapters and voltage, the <a href="/personal-item-size-checker/">Personal Item Size Checker</a> for the free underseat bag, the <a href="/passport-validity-checker/">Passport Validity Checker</a> and <a href="/entry-requirements/">UK ETA vs ETIAS vs ESTA</a> for paperwork. More in the <a href="/travel/">Travel column</a> and on the <a href="/tools/">Tools page</a>.</p>
+<p><em>Typical fee ranges checked 30 December 2026 against the sources linked in the table; they are typical values, not quotes, and issuers change terms. This page is arithmetic, not financial advice — your cardmember agreement and the amount on the ATM screen win over anything here. One weekly email with hands-on tests and travel fine print: <a target="_blank" rel="noopener" href="https://buttondown.com/tripdev">subscribe here</a>.</em></p>
+
+      
+    </div>
+    <footer>
+      
+        
+        
+      
+      <div class="clearfix"></div>
+    </footer>
+  </div>
+</article>
+
+
+<section id="comment">
+  <h1 class="title">Comments</h1>
+
+  
+      
+
+<script src="https://giscus.app/client.js" data-repo="aricch/aricch.github.io" data-repo-id="MDEwOlJlcG9zaXRvcnkxNzgyMDM5NTQ=" data-category="Announcements" data-category-id="DIC_kwDOCp8tMs4DOa4J" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="light" data-lang="en" crossorigin="anonymous" async></script>
+      
+  
+</section>
+<div class="tripdev-ad-bottom">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+  <div class="search">
+  <form action="//google.com/search" method="get" accept-charset="utf-8">
+    <input type="search" name="q" results="0" placeholder="Search">
+    <input type="hidden" name="as_sitesearch" value="tripdev.com">
+  </form>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Categories</h3>
+  <ul class="entry">
+  
+    <li><a href="/build/">Build</a><small>14</small></li>
+    <li><a href="/travel/">Travel</a><small>9</small></li>
+    <li><a href="/think/">Think</a><small>16</small></li>
+  
+    
+  
+    
+  
+  </ul>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Tags</h3>
+  <ul class="entry">
+  
+    <li><a href="/tags/3d/">3d</a><small>1</small></li>
+  
+    <li><a href="/tags/agents/">agents</a><small>2</small></li>
+  
+    <li><a href="/tags/ai/">ai</a><small>19</small></li>
+  
+    <li><a href="/tags/ai-agents/">ai-agents</a><small>1</small></li>
+  
+    <li><a href="/tags/ai-tools/">ai-tools</a><small>1</small></li>
+  
+    <li><a href="/tags/airlines/">airlines</a><small>1</small></li>
+  
+    <li><a href="/tags/automation/">automation</a><small>2</small></li>
+  
+    <li><a href="/tags/china/">china</a><small>1</small></li>
+  
+    <li><a href="/tags/computer-vision/">computer-vision</a><small>1</small></li>
+  
+    <li><a href="/tags/engineering/">engineering</a><small>1</small></li>
+  
+    <li><a href="/tags/entry-requirements/">entry-requirements</a><small>2</small></li>
+  
+    <li><a href="/tags/esim/">esim</a><small>1</small></li>
+  
+    <li><a href="/tags/etias/">etias</a><small>1</small></li>
+  
+    <li><a href="/tags/experiments/">experiments</a><small>6</small></li>
+  
+    <li><a href="/tags/fare-prediction/">fare-prediction</a><small>1</small></li>
+  
+    <li><a href="/tags/flights/">flights</a><small>1</small></li>
+  
+    <li><a href="/tags/future/">future</a><small>7</small></li>
+  
+    <li><a href="/tags/game-development/">game-development</a><small>1</small></li>
+  
+    <li><a href="/tags/gemini/">gemini</a><small>1</small></li>
+  
+    <li><a href="/tags/geo/">geo</a><small>2</small></li>
+  
+    <li><a href="/tags/github-pages/">github-pages</a><small>2</small></li>
+  
+    <li><a href="/tags/hexo/">hexo</a><small>1</small></li>
+  
+    <li><a href="/tags/hopper/">hopper</a><small>1</small></li>
+  
+    <li><a href="/tags/indie-dev/">indie-dev</a><small>3</small></li>
+  
+    <li><a href="/tags/local-ai/">local-ai</a><small>1</small></li>
+  
+    <li><a href="/tags/longform/">longform</a><small>4</small></li>
+  
+    <li><a href="/tags/ownership/">ownership</a><small>1</small></li>
+  
+    <li><a href="/tags/philosophy/">philosophy</a><small>2</small></li>
+  
+    <li><a href="/tags/platforms/">platforms</a><small>1</small></li>
+  
+    <li><a href="/tags/pricing/">pricing</a><small>2</small></li>
+  
+    <li><a href="/tags/programming-languages/">programming-languages</a><small>1</small></li>
+  
+    <li><a href="/tags/prototyping/">prototyping</a><small>1</small></li>
+  
+    <li><a href="/tags/rag/">rag</a><small>1</small></li>
+  
+    <li><a href="/tags/retrieval/">retrieval</a><small>1</small></li>
+  
+    <li><a href="/tags/science/">science</a><small>1</small></li>
+  
+    <li><a href="/tags/search/">search</a><small>1</small></li>
+  
+    <li><a href="/tags/seo/">seo</a><small>3</small></li>
+  
+    <li><a href="/tags/starlink/">starlink</a><small>1</small></li>
+  
+    <li><a href="/tags/static-sites/">static-sites</a><small>1</small></li>
+  
+    <li><a href="/tags/tdac/">tdac</a><small>1</small></li>
+  
+    <li><a href="/tags/tokyo/">tokyo</a><small>1</small></li>
+  
+    <li><a href="/tags/tools/">tools</a><small>3</small></li>
+  
+    <li><a href="/tags/translation/">translation</a><small>1</small></li>
+  
+    <li><a href="/tags/travel/">travel</a><small>3</small></li>
+  
+    <li><a href="/tags/travel-policy/">travel-policy</a><small>5</small></li>
+  
+    <li><a href="/tags/travel-tech/">travel-tech</a><small>3</small></li>
+  
+    <li><a href="/tags/trip-planning/">trip-planning</a><small>2</small></li>
+  
+    <li><a href="/tags/trust/">trust</a><small>2</small></li>
+  
+    <li><a href="/tags/uk-eta/">uk-eta</a><small>1</small></li>
+  
+    <li><a href="/tags/verification/">verification</a><small>1</small></li>
+  
+    <li><a href="/tags/video/">video</a><small>1</small></li>
+  
+    <li><a href="/tags/visa/">visa</a><small>1</small></li>
+  
+    <li><a href="/tags/wifi/">wifi</a><small>1</small></li>
+  
+    <li><a href="/tags/workflow/">workflow</a><small>3</small></li>
+  
+  </ul>
+</div>
+
+
+  
+  <div class="widget widget-archives">
+    <h3 class="title">Archives</h3>
+    <div class="entry">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">34</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="tripdev-footer-main"><div><div class="tripdev-footer-brandline"><img src="/images/tripdev-logo.svg" alt="TripDev logo"/>TripDev</div><div class="tripdev-footer-tagline">Building and traveling in the AI era</div><p class="tripdev-footer-desc">A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</p></div><div class="tripdev-footer-col"><h4>Explore</h4><ul><li><a href="/build/">Build</a></li><li><a href="/travel/">Travel</a></li><li><a href="/think/">Think</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about/">About</a></li></ul></div><div class="tripdev-footer-col"><h4>Follow</h4><ul><li><a href="/atom.xml">Atom feed</a></li><li><a href="/rss2.xml">RSS feed</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/archives/">Archives</a></li></ul></div></div><div class="tripdev-footer-bottom"><span>&copy; 2026 TripDev &middot; top tier human. All rights reserved.</span><span>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &middot; Hosted on <a href="https://www.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a></span></div></footer>
+  
+<script src="/js/jquery-3.4.1.min.js"></script>
+
+
+<script src="/js/jquery.imagesloaded.min.js"></script>
+
+
+<script src="/js/gallery.js"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+<script>
+(function($){
+  $('.fancybox').fancybox();
+})(jQuery);
+</script>
+
+
+<div class="tripdev-ad-rail tripdev-ad-rail-left" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="tripdev-ad-rail tripdev-ad-rail-right" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div></body>
+</html>

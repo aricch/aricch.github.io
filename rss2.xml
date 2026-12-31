@@ -69,8 +69,8 @@
       <description>A voice-input shortcut that works everywhere except one browser is rarely broken. It is usually being intercepted — and the fix is finding which layer grabbed the keys first.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
-      <category domain="https://tripdev.com/tags/workflow/">workflow</category>
       <category domain="https://tripdev.com/tags/experiments/">experiments</category>
+      <category domain="https://tripdev.com/tags/workflow/">workflow</category>
       <category domain="https://tripdev.com/tags/ai-tools/">ai-tools</category>
       <pubDate>Tue, 29 Dec 2026 17:00:00 GMT</pubDate>
     </item>
