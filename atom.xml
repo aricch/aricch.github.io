@@ -464,20 +464,6 @@
     <author>
       <name>top tier human</name>
     </author>
-    <category term="Think" scheme="https://tripdev.com/categories/think/"/>
-    <category term="ai" scheme="https://tripdev.com/tags/ai/"/>
-    <category term="philosophy" scheme="https://tripdev.com/tags/philosophy/"/>
-    <id>https://tripdev.com/2026/12/20/The%20Agent%20in%20the%20Mirror%20Personal%20AI%20and%20Human%20Agency/</id>
-    <link href="https://tripdev.com/2026/12/20/The%20Agent%20in%20the%20Mirror%20Personal%20AI%20and%20Human%20Agency/"/>
-    <published>2026-12-20T00:00:00.000Z</published>
-    <summary>A personal agent that remembers, drafts, and acts is a mirror of its owner's judgment. The stronger the agent gets, the more the human has to decide what not to delegate.</summary>
-    <title>The Agent in the Mirror: Personal AI and Human Agency</title>
-    <updated>2026-12-20T00:00:00.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>top tier human</name>
-    </author>
     <category term="Build" scheme="https://tripdev.com/categories/build/"/>
     <category term="experiments" scheme="https://tripdev.com/tags/experiments/"/>
     <category term="seo" scheme="https://tripdev.com/tags/seo/"/>
@@ -487,6 +473,20 @@
     <published>2026-12-20T00:00:00.000Z</published>
     <summary>A first baseline test for TripDev: Google's AI Overview cited this small site before it ranked, then organic results swung to number one within minutes. The lesson is volatility, not victory.</summary>
     <title>GEO in Practice: Can AI Search Cite a Small Website?</title>
+    <updated>2026-12-20T00:00:00.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>top tier human</name>
+    </author>
+    <category term="Think" scheme="https://tripdev.com/categories/think/"/>
+    <category term="ai" scheme="https://tripdev.com/tags/ai/"/>
+    <category term="philosophy" scheme="https://tripdev.com/tags/philosophy/"/>
+    <id>https://tripdev.com/2026/12/20/The%20Agent%20in%20the%20Mirror%20Personal%20AI%20and%20Human%20Agency/</id>
+    <link href="https://tripdev.com/2026/12/20/The%20Agent%20in%20the%20Mirror%20Personal%20AI%20and%20Human%20Agency/"/>
+    <published>2026-12-20T00:00:00.000Z</published>
+    <summary>A personal agent that remembers, drafts, and acts is a mirror of its owner's judgment. The stronger the agent gets, the more the human has to decide what not to delegate.</summary>
+    <title>The Agent in the Mirror: Personal AI and Human Agency</title>
     <updated>2026-12-20T00:00:00.000Z</updated>
   </entry>
   <entry>

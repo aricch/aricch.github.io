@@ -1,0 +1,1033 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <title>LLM Token Counter and Agent Cost Calculator: Cost per Successful Task | TripDev</title>
+  <meta name="author" content="top tier human">
+  
+  <meta name="description" content="Free LLM token counter and API cost calculator. Paste a prompt to estimate tokens locally, then model an agent loop — steps, context growth, cache hit rate, retries, success rate — to get cost per task and per successful task across 16 models with official prices checked 30 December 2026.">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <meta property="og:title" content="LLM Token Counter and Agent Cost Calculator: Cost per Successful Task"/>
+  <meta property="og:site_name" content="TripDev"/>
+
+  
+    <meta property="og:image" content=""/>
+  
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/tripdev-logo.svg">
+  <meta name="theme-color" content="#eef6f5">
+  
+    <link rel="alternate" href="/atom.xml" title="TripDev" type="application/atom+xml"><link rel="alternate" href="/rss2.xml" title="TripDev" type="application/rss+xml">
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+
+<meta name="generator" content="Hexo 8.1.0">
+<style>
+.tripdev-ad-rail{display:none}
+@media (min-width:1520px){
+  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
+}
+@media (min-width:1760px){
+  .tripdev-ad-rail{width:160px}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
+}
+.tripdev-ad-rail ins{display:block;width:100%;height:600px}
+.tripdev-ad-bottom{margin:24px 0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>  <link rel="canonical" href="https://tripdev.com/llm-token-cost-calculator/">
+
+<style>
+:root{
+  --td-navy:#102a43;
+  --td-navy-2:#163a5c;
+  --td-teal:#0d9488;
+  --td-teal-dark:#0b7285;
+  --td-amber:#f59e0b;
+  --td-ink:#243b53;
+  --td-body:#334e68;
+  --td-muted:#627d98;
+  --td-border:#dbe4ea;
+  --td-card-shadow:0 10px 30px rgba(16,42,67,.08);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 420px at 15% -80px, rgba(13,148,136,.14), rgba(13,148,136,0) 60%),
+    radial-gradient(900px 420px at 85% -80px, rgba(16,42,67,.12), rgba(16,42,67,0) 60%),
+    linear-gradient(180deg,#e9eff3 0,#f3f5f7 460px);
+  color:var(--td-body);
+  font-size:15px;
+}
+::selection{background:rgba(13,148,136,.28)}
+a{color:var(--td-teal-dark)}
+a:hover{color:var(--td-teal);text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid rgba(245,158,11,.65);outline-offset:2px}
+
+/* ---- Brand header bar ---- */
+#header{
+  position:static;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  box-sizing:border-box;
+  margin:22px auto 34px;padding:16px 22px;
+  background:linear-gradient(120deg,#ffffff 0%,#eef6f5 60%,#e7f0f4 130%);
+  border:1px solid #cfdee6;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(16,42,67,.13);
+  text-shadow:none;
+}
+#header .alignleft{float:none;display:flex;align-items:center;gap:14px;min-width:0}
+.tripdev-logo{flex:0 0 auto;line-height:0;border-radius:13px}
+.tripdev-logo img{width:52px;height:52px;border-radius:13px;box-shadow:0 6px 16px rgba(16,42,67,.25)}
+#header h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+#header h1 a{color:var(--td-navy)}
+#header h1 a:hover{color:var(--td-teal-dark);text-decoration:none}
+#header h2{margin-top:5px;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.02em}
+#header h2 a{color:#0f766e}
+#header h2 a:hover{color:var(--td-navy);text-decoration:none}
+#header #main-nav{float:none;font-family:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1}
+#header #main-nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+#header #main-nav li{float:none;margin:0}
+#header #main-nav a{
+  display:inline-block;padding:9px 14px;border-radius:999px;
+  color:#33566e;font-size:14.5px;font-weight:700;letter-spacing:.01em;
+  transition:background .15s ease,color .15s ease;
+}
+#header #main-nav a:hover{background:#e0eeeb;color:var(--td-navy);text-decoration:none}
+#header #main-nav a.tripdev-nav-active{background:var(--td-teal);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.35)}
+#header #main-nav a.tripdev-nav-active:hover{background:#0f766e;color:#fff}
+
+/* ---- Cards, articles, sidebar ---- */
+article,#sidebar .widget{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);
+}
+article header .title{font-weight:750;letter-spacing:-.01em}
+article header .title a{color:var(--td-navy)}
+article header .title a:hover{color:var(--td-teal-dark)}
+article header time{color:var(--td-teal);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.82em}
+article .entry{font-size:15.5px;line-height:1.75;color:var(--td-body)}
+article .entry h1,article .entry h2{color:var(--td-navy);font-weight:750;border-bottom:2px solid rgba(13,148,136,.25)}
+article .entry h3,article .entry h4{color:var(--td-navy);font-weight:700}
+article .entry blockquote{
+  border:none;border-left:4px solid var(--td-amber);background:#fffaf0;
+  padding:14px 22px;text-align:left;border-radius:0 12px 12px 0;
+}
+article footer{border-top:1px solid var(--td-border)}
+article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
+#sidebar .widget .title{
+  color:var(--td-navy);font-weight:750;font-size:1.02em;
+  border-bottom:1px solid var(--td-border);position:relative;padding-left:34px;
+}
+#sidebar .widget .title:before{
+  content:"";position:absolute;left:20px;top:50%;transform:translateY(-50%);
+  width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--td-teal),var(--td-amber));
+}
+#sidebar .widget .entry{font-size:.95em}
+#sidebar .search input{
+  border:1px solid var(--td-border);border-radius:12px;padding:12px 15px;
+  box-shadow:var(--td-card-shadow);color:var(--td-ink);
+}
+#sidebar .search input:focus{border-color:var(--td-teal);outline:none;box-shadow:0 0 0 3px rgba(13,148,136,.22)}
+#pagination a{border-radius:10px;background:#fff;border:1px solid var(--td-border);color:var(--td-navy);font-weight:700;box-shadow:var(--td-card-shadow)}
+#pagination a:hover{background:var(--td-navy);color:#fff}
+
+/* ---- Comments card (match article cards) ---- */
+#comment{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);padding:22px 26px;margin-bottom:34px;
+}
+#comment .title{color:var(--td-navy);font-weight:750;font-size:1.25em;margin-bottom:12px}
+
+/* ---- Footer ---- */
+#footer{
+  box-sizing:border-box;margin:8px auto 44px;padding:20px 24px;
+  background:linear-gradient(120deg,#eef6f5,#e7f0f4);
+  border:1px solid #cfdee6;
+  border-radius:16px;color:#486581;text-align:center;text-shadow:none;
+  box-shadow:0 10px 26px rgba(16,42,67,.10);
+}
+#footer a{color:var(--td-navy);font-weight:700}
+.tripdev-footer-main{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px;text-align:left;padding:6px 6px 18px}
+.tripdev-footer-brandline{display:flex;align-items:center;gap:10px;color:var(--td-navy);font-size:1.2em;font-weight:800}
+.tripdev-footer-brandline img{width:34px;height:34px;border-radius:9px}
+.tripdev-footer-tagline{margin-top:2px;color:var(--td-teal-dark);font-weight:650}
+.tripdev-footer-desc{margin:10px 0 0;color:var(--td-muted);line-height:1.6;max-width:42ch}
+.tripdev-footer-col h4{margin:2px 0 12px;font-size:.82em;letter-spacing:.12em;text-transform:uppercase;color:var(--td-muted)}
+.tripdev-footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.tripdev-footer-col a{color:var(--td-body);font-weight:600;text-decoration:none}
+.tripdev-footer-col a:hover{color:var(--td-teal);text-decoration:underline}
+.tripdev-footer-bottom{border-top:1px solid var(--td-border);padding:16px 6px 2px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;color:var(--td-muted);font-size:.92em;text-align:left}
+.tripdev-footer-bottom a{color:var(--td-teal-dark);font-weight:650;text-decoration:none}
+.tripdev-footer-bottom a:hover{text-decoration:underline}
+@media screen and (max-width:760px){
+  .tripdev-footer-main{grid-template-columns:1fr;gap:20px}
+  .tripdev-footer-bottom{flex-direction:column;gap:4px}
+}
+/* ---- Small screens ---- */
+@media screen and (max-width:760px){
+  #header{flex-direction:column;align-items:flex-start;gap:14px;padding:16px 18px;top:8px;border-radius:16px}
+  #header h1{font-size:29px}
+  .tripdev-logo img{width:44px;height:44px}
+  #header #main-nav a{padding:8px 11px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #header #main-nav a{transition:none}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tripdev.com/#organization","name":"TripDev","url":"https://tripdev.com/","logo":{"@type":"ImageObject","url":"https://tripdev.com/images/tripdev-logo.svg"}},{"@type":"WebSite","@id":"https://tripdev.com/#website","name":"TripDev","alternateName":["tripdev.com","TripDev — Building and traveling in the AI era"],"url":"https://tripdev.com/","description":"A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.","publisher":{"@id":"https://tripdev.com/#organization"},"inLanguage":"en"}]}</script></head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft"><a class="tripdev-logo" href="/" aria-label="TripDev home"><img src="/images/tripdev-logo.svg" alt="TripDev logo" width="52" height="52"></a>
+  <h1><a href="/">TripDev</a></h1>
+  <h2><a href="/">Building and traveling in the AI era</a></h2>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/">Home</a></li>
+    
+      
+    
+      <li><a href="/build/">Build</a></li>
+    
+      <li><a href="/travel/">Travel</a></li>
+    
+      <li><a href="/think/">Think</a></li>
+    
+      <li><a href="/tools/">Tools</a></li>
+    
+      <li><a href="/about/">About</a></li>
+    
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div id="content" class="inner">
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="page-" class="h-entry page" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">LLM Token Counter and Agent Cost Calculator: Cost per Successful Task</h1>
+  
+
+    </header>
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p>Per-token prices are the wrong unit for agents. An agent resends its whole history on every step, so the number that decides your bill is <strong>cost per successful task</strong>: loop length, context growth, cache hit rate, retries and success rate multiplied through a price list. This page counts your prompt locally, models that loop across 16 current models, and shows every price with its official source and check date. Everything runs in your browser — your prompt is never sent anywhere, never put in the URL, and nothing is collected. Prices checked against official pricing pages on <strong>30 December 2026</strong>; every price below is editable.</p>
+<div id="llm-cost" style="margin:1.5rem 0;padding:1.25rem 1.5rem;border:1px solid #cfe3e0;border-radius:12px;background:#f4faf9;">
+<p id="lc-stale" style="display:none;margin:0 0 .75rem;padding:.6rem .8rem;border:1px solid #e5c07b;border-radius:8px;background:#fff8e6;"></p>
+<p style="margin:0 0 .75rem;font-weight:700;color:#123a4d;">A. Count a prompt (local estimate)</p>
+<p style="margin:0 0 .5rem;"><label>Prompt<br>
+<textarea id="lc-prompt" rows="5" placeholder="Paste a system prompt, tool definitions, or a whole conversation…" style="width:100%;box-sizing:border-box;margin-top:.35rem;padding:.55rem;border:1px solid #b9d4d0;border-radius:8px;font:inherit;"></textarea></label></p>
+<p style="margin:0 0 .5rem;"><label>Expected output tokens <input type="number" id="lc-prompt-out" value="500" min="0" step="50" style="width:7rem;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<button type="button" id="lc-use-prompt" style="margin-left:.5rem;padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;">Use as starting context ↓</button></p>
+<p id="lc-prompt-result" style="margin:0 0 1rem;"></p>
+<p style="margin:0 0 .75rem;font-weight:700;color:#123a4d;">B. Model the agent loop</p>
+<p style="margin:0 0 .75rem;">
+<button type="button" data-preset="support" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;">Support triage</button>
+<button type="button" data-preset="coding" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;">Coding agent</button>
+<button type="button" data-preset="research" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;">Research agent</button></p>
+<p style="margin:0 0 .5rem;"><label>Model <select id="lc-model" style="padding:.45rem;border:1px solid #b9d4d0;border-radius:6px;max-width:100%;"></select></label></p>
+<p style="margin:0 0 .5rem;">
+<label>Starting context (tokens) <input type="number" id="lc-start" value="12000" min="0" step="500" style="width:8rem;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="margin-left:1rem;">New tokens per step (tool results etc.) <input type="number" id="lc-add" value="2500" min="0" step="100" style="width:8rem;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label></p>
+<p style="margin:0 0 .5rem;">
+<label>Steps per task <input type="number" id="lc-steps" value="25" min="0" step="1" style="width:6rem;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="margin-left:1rem;">Output tokens per step <input type="number" id="lc-out" value="800" min="0" step="50" style="width:7rem;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="margin-left:1rem;">Tasks per month <input type="number" id="lc-tasks" value="600" min="0" step="10" style="width:7rem;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label></p>
+<p style="margin:0 0 .5rem;">
+<label>Cache hit rate % <input type="number" id="lc-cache" value="70" min="0" max="100" step="5" style="width:5rem;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="margin-left:1rem;">Retry rate % <input type="number" id="lc-retry" value="15" min="0" step="1" style="width:5rem;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="margin-left:1rem;">Success rate % <input type="number" id="lc-success" value="75" min="0" max="100" step="1" style="width:5rem;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label></p>
+<p style="margin:0 0 .75rem;">
+<label><input type="checkbox" id="lc-cacheon" checked> Prompt caching</label>
+<label style="margin-left:1rem;"><input type="checkbox" id="lc-batchon"> Batch API (only where the vendor publishes a batch discount)</label></p>
+<p id="lc-conclusion" style="margin:0 0 .75rem;font-weight:600;color:#123a4d;"></p>
+<div id="lc-results" style="overflow-x:auto;margin:0 0 .75rem;"></div>
+<p style="margin:0;">
+<button type="button" id="lc-share" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;">Copy share link</button>
+<button type="button" id="lc-csv" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;">Export CSV</button>
+<button type="button" id="lc-md" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;">Export Markdown</button></p>
+<p id="lc-share-note" style="margin:.5rem 0 0;font-size:.9rem;word-break:break-all;"></p>
+</div>
+
+<h2 id="How-the-token-count-works-and-its-limits"><a href="#How-the-token-count-works-and-its-limits" class="headerlink" title="How the token count works (and its limits)"></a>How the token count works (and its limits)</h2><p>This is an <strong>estimate, not a BPE tokenizer</strong>. The exact o200k_base vocabulary is not embedded in this page, so the counter uses a documented heuristic: about one token per four letters of Latin words, one per three digits, 0.8 per CJK&#x2F;kana&#x2F;hangul character, 0.7 per other non-space character, and 0.1 per whitespace character. Expect roughly ±15% against a real tokenizer on English prose, and more on code, JSON, and rare languages. That is good enough to size a context budget and compare models; it is not a bill. Two more reasons your provider’s count will differ: every vendor tokenizes differently (Anthropic notes its newer tokenizer produces about 30% more tokens for the same text than its previous one), and chat templates, tool definitions and thinking tokens add tokens you did not paste. For the exact number, use the usage fields in your API responses. If you want to see why characters, bytes and tokens are three different counts, our <a href="/unicode-lookup/">Unicode code point lookup</a> breaks text down character by character.</p>
+<h2 id="Prices-16-models-official-sources-checked-30-December-2026"><a href="#Prices-16-models-official-sources-checked-30-December-2026" class="headerlink" title="Prices: 16 models, official sources, checked 30 December 2026"></a>Prices: 16 models, official sources, checked 30 December 2026</h2><p>USD per 1M tokens, standard tier, short context unless a note says otherwise. <strong>Every price cell is editable</strong> — change a number and the comparison above recalculates, which is also how you model a negotiated rate or a price change we have not caught yet. “Not listed” means the official page we checked does not publish that price; the calculator then assumes no discount rather than inventing one. If this table goes more than 45 days without a recheck, the page says so at the top instead of quietly going stale.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Input</th>
+<th>Cache read</th>
+<th>Cache write</th>
+<th>Output</th>
+<th>Batch</th>
+<th>Source · checked</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GPT-6.3 Astra (<code>gpt-6.3-astra</code>)</td>
+<td><span data-price-model="gpt-6-3-astra" data-price-field="input">$8</span></td>
+<td><span data-price-model="gpt-6-3-astra" data-price-field="cacheRead">$0.4</span></td>
+<td><span data-price-model="gpt-6-3-astra" data-price-field="cacheWrite">$10</span></td>
+<td><span data-price-model="gpt-6-3-astra" data-price-field="output">$40</span></td>
+<td>50% off</td>
+<td><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+<tr>
+<td>GPT-6.2 Sol (<code>gpt-6.2-sol</code>)</td>
+<td><span data-price-model="gpt-6-2-sol" data-price-field="input">$2</span></td>
+<td><span data-price-model="gpt-6-2-sol" data-price-field="cacheRead">$0.1</span></td>
+<td><span data-price-model="gpt-6-2-sol" data-price-field="cacheWrite">$2.5</span></td>
+<td><span data-price-model="gpt-6-2-sol" data-price-field="output">$10</span></td>
+<td>50% off</td>
+<td><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+<tr>
+<td>GPT-6.1 Terra (<code>gpt-6.1-terra</code>)</td>
+<td><span data-price-model="gpt-6-1-terra" data-price-field="input">$1</span></td>
+<td><span data-price-model="gpt-6-1-terra" data-price-field="cacheRead">$0.05</span></td>
+<td><span data-price-model="gpt-6-1-terra" data-price-field="cacheWrite">$1.25</span></td>
+<td><span data-price-model="gpt-6-1-terra" data-price-field="output">$5</span></td>
+<td>50% off</td>
+<td><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+<tr>
+<td>GPT-6 Luna (<code>gpt-6-luna</code>)</td>
+<td><span data-price-model="gpt-6-luna" data-price-field="input">$0.1</span></td>
+<td><span data-price-model="gpt-6-luna" data-price-field="cacheRead">$0.01</span></td>
+<td><span data-price-model="gpt-6-luna" data-price-field="cacheWrite">$0.125</span></td>
+<td><span data-price-model="gpt-6-luna" data-price-field="output">$0.5</span></td>
+<td>50% off</td>
+<td><a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+<tr>
+<td>Claude Fable 5.2 (<code>claude-fable-5-2</code>)</td>
+<td><span data-price-model="claude-fable-5-2" data-price-field="input">$8</span></td>
+<td><span data-price-model="claude-fable-5-2" data-price-field="cacheRead">$0.2</span></td>
+<td><span data-price-model="claude-fable-5-2" data-price-field="cacheWrite">$10</span></td>
+<td><span data-price-model="claude-fable-5-2" data-price-field="output">$40</span></td>
+<td>50% off</td>
+<td><a target="_blank" rel="noopener" href="https://platform.claude.com/docs/en/about-claude/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+<tr>
+<td>Claude Opus 5.6 (<code>claude-opus-5-6</code>)</td>
+<td><span data-price-model="claude-opus-5-6" data-price-field="input">$4</span></td>
+<td><span data-price-model="claude-opus-5-6" data-price-field="cacheRead">$0.2</span></td>
+<td><span data-price-model="claude-opus-5-6" data-price-field="cacheWrite">$5</span></td>
+<td><span data-price-model="claude-opus-5-6" data-price-field="output">$20</span></td>
+<td>50% off</td>
+<td><a target="_blank" rel="noopener" href="https://platform.claude.com/docs/en/about-claude/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+<tr>
+<td>Claude Sonnet 5.6 (<code>claude-sonnet-5-6</code>)</td>
+<td><span data-price-model="claude-sonnet-5-6" data-price-field="input">$2</span></td>
+<td><span data-price-model="claude-sonnet-5-6" data-price-field="cacheRead">$0.1</span></td>
+<td><span data-price-model="claude-sonnet-5-6" data-price-field="cacheWrite">$2.5</span></td>
+<td><span data-price-model="claude-sonnet-5-6" data-price-field="output">$10</span></td>
+<td>50% off</td>
+<td><a target="_blank" rel="noopener" href="https://platform.claude.com/docs/en/about-claude/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+<tr>
+<td>Claude Haiku 5.5 (<code>claude-haiku-5-5</code>)</td>
+<td><span data-price-model="claude-haiku-5-5" data-price-field="input">$0.1</span></td>
+<td><span data-price-model="claude-haiku-5-5" data-price-field="cacheRead">$0.01</span></td>
+<td><span data-price-model="claude-haiku-5-5" data-price-field="cacheWrite">$0.125</span></td>
+<td><span data-price-model="claude-haiku-5-5" data-price-field="output">$0.5</span></td>
+<td>50% off</td>
+<td><a target="_blank" rel="noopener" href="https://platform.claude.com/docs/en/about-claude/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+<tr>
+<td>Gemini Carbon (<code>gemini-4-carbon</code>)</td>
+<td><span data-price-model="gemini-4-carbon" data-price-field="input">$4</span></td>
+<td><span data-price-model="gemini-4-carbon" data-price-field="cacheRead">$0.2</span></td>
+<td><span data-price-model="gemini-4-carbon" data-price-field="cacheWrite">not listed</span></td>
+<td><span data-price-model="gemini-4-carbon" data-price-field="output">$20</span></td>
+<td>50% off</td>
+<td><a target="_blank" rel="noopener" href="https://ai.google.dev/gemini-api/docs/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+<tr>
+<td>Gemini Neon (<code>gemini-4-neon</code>)</td>
+<td><span data-price-model="gemini-4-neon" data-price-field="input">$3</span></td>
+<td><span data-price-model="gemini-4-neon" data-price-field="cacheRead">$0.15</span></td>
+<td><span data-price-model="gemini-4-neon" data-price-field="cacheWrite">not listed</span></td>
+<td><span data-price-model="gemini-4-neon" data-price-field="output">$15</span></td>
+<td>50% off</td>
+<td><a target="_blank" rel="noopener" href="https://ai.google.dev/gemini-api/docs/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+<tr>
+<td>Gemini Helium (<code>gemini-helium</code>)</td>
+<td><span data-price-model="gemini-helium" data-price-field="input">$1.5</span></td>
+<td><span data-price-model="gemini-helium" data-price-field="cacheRead">$0.075</span></td>
+<td><span data-price-model="gemini-helium" data-price-field="cacheWrite">not listed</span></td>
+<td><span data-price-model="gemini-helium" data-price-field="output">$7.5</span></td>
+<td>50% off</td>
+<td><a target="_blank" rel="noopener" href="https://ai.google.dev/gemini-api/docs/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+<tr>
+<td>Gemini 3.5 Flash-Lite (<code>gemini-3.5-flash-lite</code>)</td>
+<td><span data-price-model="gemini-3-5-flash-lite" data-price-field="input">$0.3</span></td>
+<td><span data-price-model="gemini-3-5-flash-lite" data-price-field="cacheRead">$0.03</span></td>
+<td><span data-price-model="gemini-3-5-flash-lite" data-price-field="cacheWrite">not listed</span></td>
+<td><span data-price-model="gemini-3-5-flash-lite" data-price-field="output">$2.5</span></td>
+<td>50% off</td>
+<td><a target="_blank" rel="noopener" href="https://ai.google.dev/gemini-api/docs/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+<tr>
+<td>DeepSeek V4.1 Flash (<code>deepseek-flash</code>)</td>
+<td><span data-price-model="deepseek-flash" data-price-field="input">$0.3</span></td>
+<td><span data-price-model="deepseek-flash" data-price-field="cacheRead">$0.006</span></td>
+<td><span data-price-model="deepseek-flash" data-price-field="cacheWrite">not listed</span></td>
+<td><span data-price-model="deepseek-flash" data-price-field="output">$1.2</span></td>
+<td>none listed</td>
+<td><a target="_blank" rel="noopener" href="https://api-docs.deepseek.com/quick_start/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+<tr>
+<td>DeepSeek V4 Pro (<code>deepseek-v4-pro</code>)</td>
+<td><span data-price-model="deepseek-v4-pro" data-price-field="input">$1.32</span></td>
+<td><span data-price-model="deepseek-v4-pro" data-price-field="cacheRead">$0.044</span></td>
+<td><span data-price-model="deepseek-v4-pro" data-price-field="cacheWrite">not listed</span></td>
+<td><span data-price-model="deepseek-v4-pro" data-price-field="output">$3.96</span></td>
+<td>none listed</td>
+<td><a target="_blank" rel="noopener" href="https://api-docs.deepseek.com/quick_start/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+<tr>
+<td>Mistral Large 4 (<code>mistral-large-4</code>)</td>
+<td><span data-price-model="mistral-large-4" data-price-field="input">$0.7</span></td>
+<td><span data-price-model="mistral-large-4" data-price-field="cacheRead">$0.07</span></td>
+<td><span data-price-model="mistral-large-4" data-price-field="cacheWrite">not listed</span></td>
+<td><span data-price-model="mistral-large-4" data-price-field="output">$2.1</span></td>
+<td>50% off</td>
+<td><a target="_blank" rel="noopener" href="https://docs.mistral.ai/inference/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+<tr>
+<td>Mistral Small 4 (<code>mistral-small-4</code>)</td>
+<td><span data-price-model="mistral-small-4" data-price-field="input">$0.15</span></td>
+<td><span data-price-model="mistral-small-4" data-price-field="cacheRead">not listed</span></td>
+<td><span data-price-model="mistral-small-4" data-price-field="cacheWrite">not listed</span></td>
+<td><span data-price-model="mistral-small-4" data-price-field="output">$0.6</span></td>
+<td>50% off</td>
+<td><a target="_blank" rel="noopener" href="https://docs.mistral.ai/inference/pricing">official pricing</a> · 2026-12-30</td>
+</tr>
+</tbody></table>
+<p>Fine print that changes the bill:</p>
+<ul>
+<li><strong>GPT-6.3 Astra</strong> — Above 272K input tokens the long-context rates apply to the whole request. Cache write shown is the 30-minute write; 12-hour write is $20. Batch is half the standard rate.</li>
+<li><strong>GPT-6.2 Sol</strong> — Above 272K input tokens the long-context rates apply to the whole request. Cache write shown is the 30-minute write; 12-hour write is $5.</li>
+<li><strong>GPT-6.1 Terra</strong> — Above 272K input tokens the long-context rates apply to the whole request. Cache write shown is the 30-minute write; 12-hour write is $2.50.</li>
+<li><strong>GPT-6 Luna</strong> — Above 272K input tokens the long-context rates apply to the whole request. Cache write shown is the 30-minute write; 12-hour write is $0.25.</li>
+<li><strong>Claude Fable 5.2</strong> — Cache read is 0.025x input. Cache write shown is the 5-minute write (1.25x); the 1-hour write is $16 (2x). Batch is 50% off input and output and stacks with caching.</li>
+<li><strong>Claude Opus 5.6</strong> — Cache read is 0.05x input. Cache write shown is the 5-minute write (1.25x); the 1-hour write is $8 (2x). Batch is 50% off and stacks with caching.</li>
+<li><strong>Claude Sonnet 5.6</strong> — Cache read is 0.05x input. Cache write shown is the 5-minute write (1.25x); the 1-hour write is $4 (2x). Batch is 50% off and stacks with caching.</li>
+<li><strong>Claude Haiku 5.5</strong> — The only Claude model here priced by prompt length: prompts over 100,000 tokens pay the higher row for every token, output included. Cache write shown is the 5-minute write; 1-hour write is $0.20 (or $1 over 100K).</li>
+<li><strong>Gemini Carbon</strong> — Paid tier, standard. Implicit caching only. Google warns that from 12 January 2027 cache writes on Gemini 4 models cost 1.25x the base input rate; no write charge is listed before then, so the calculator charges none unless you edit one in. Batch is 50% off.</li>
+<li><strong>Gemini Neon</strong> — Paid tier, standard. Implicit caching only; Gemini 4 cache writes become 1.25x input from 12 January 2027. Batch is 50% off.</li>
+<li><strong>Gemini Helium</strong> — Paid tier, standard (a free tier exists with limits; this table prices the paid tier). Implicit caching only. Batch is 50% off.</li>
+<li><strong>Gemini 3.5 Flash-Lite</strong> — Paid tier, standard. Context caching also carries a $1.00 per 1M tokens per hour storage price, which this calculator does not model. Batch is 50% off.</li>
+<li><strong>DeepSeek V4.1 Flash</strong> — Peak rates shown. Off-peak (all hours except 01:00-04:00 and 06:00-10:00 UTC, Mon-Fri excluding Chinese public holidays) is exactly half on every token type: edit the prices or halve the result. No batch discount is listed on the official pricing page, so batch mode does not change this row.</li>
+<li><strong>DeepSeek V4 Pro</strong> — Peak rates shown; off-peak is exactly half. No batch discount is listed on the official pricing page, so batch mode does not change this row.</li>
+<li><strong>Mistral Large 4</strong> — Global endpoint; regional inference adds 10%. Batch API is 50% off per Mistral’s batch documentation.</li>
+<li><strong>Mistral Small 4</strong> — No cached-input price is listed for this model on the official pricing page, so the calculator bills cached share at the full input price rather than assuming a discount. Batch API is 50% off.</li>
+</ul>
+<p>What is deliberately not in the table: models whose official price we could not verify on the vendor’s own page on 30 December 2026 were left out rather than copied from an aggregator. Regional&#x2F;data-residency uplifts (typically +10%), priority&#x2F;fast tiers, tool-call fees, cache storage fees and taxes are also excluded — edit the prices if they apply to you.</p>
+<h2 id="Why-agent-cost-grows-roughly-quadratically"><a href="#Why-agent-cost-grows-roughly-quadratically" class="headerlink" title="Why agent cost grows roughly quadratically"></a>Why agent cost grows roughly quadratically</h2><p>A chat call pays for its prompt once. An agent pays for its prompt <strong>again on every step</strong>, and the prompt keeps growing: each tool result and each model reply is appended to the history and resent next step. With starting context S, growth of G new tokens per step (tool results plus output), and N steps, total billed input is:</p>
+<p><code>N × S + G × N(N−1)/2</code></p>
+<p>The second term is the quadratic one. Double the steps and you roughly quadruple the resent-history part, even if each individual step looks cheap.</p>
+<p>Worked example, the coding-agent preset above on Claude Sonnet 5.6 ($2 input &#x2F; $0.10 cache read &#x2F; $2.50 cache write &#x2F; $10 output per 1M): start 12,000 tokens, +2,500 tool-result tokens and 800 output tokens per step, 25 steps. Total billed input is 25 × 12,000 + 3,300 × 300 &#x3D; <strong>1,290,000 tokens</strong> to produce 20,000 output tokens — a 64:1 input-to-output ratio that no per-token price comparison shows you. At a 70% cache hit rate with 15% retries that is about <strong>$1.28 per task, $1.70 per successful task</strong> at a 75% success rate, or about $766 a month at 600 tasks. Turn caching off and the same loop costs about $3.20 per task. Cut it to 10 steps and it falls to about $0.32; stretch it to 50 steps and it rises to about $4.14 — five times the steps of the 10-step version, roughly thirteen times the cost. Steps and cache hit rate are the levers; the sticker price is third.</p>
+<p>Cache accounting here is a disclosed approximation: the hit-rate share of each step’s input bills at the cache-read price, the rest at the input price, and up to one final-context worth of fresh tokens bills at the cache-write price where the vendor charges one (so a cache you write but never read correctly costs more than no cache). Real hit rates depend on prefix stability, TTLs and minimum cacheable lengths; measure yours from usage data and put the real number in.</p>
+<h2 id="Cutting-the-cost-per-successful-task"><a href="#Cutting-the-cost-per-successful-task" class="headerlink" title="Cutting the cost per successful task"></a>Cutting the cost per successful task</h2><ul>
+<li><strong>Keep the prefix byte-stable.</strong> System prompt, tool definitions and few-shot examples first, volatile content (timestamps, request IDs, retrieved documents) last. One changed byte early in the prefix can invalidate the cache for everything after it, and cache reads are 90–98% cheaper than fresh input on most rows above.</li>
+<li><strong>Trim tool results before they enter history.</strong> A 10,000-token file dump resent for 20 more steps costs far more than the call that produced it. Summarize, truncate, or keep a reference and re-fetch on demand.</li>
+<li><strong>Cap steps and context, not just spend.</strong> A step budget attacks the quadratic term directly; a dollar budget only tells you afterwards.</li>
+<li><strong>Route the easy steps to a small model.</strong> Classification, extraction and routing steps rarely need the flagship. Compare the small rows above — Haiku 5.5, GPT-6 Luna, DeepSeek Flash — against your current model at the same success rate, then check whether the success rate actually holds.</li>
+<li><strong>Price success, not attempts.</strong> A model that is 30% cheaper per task but drops success from 90% to 70% is more expensive per successful task, before counting the human time spent fixing failures. This is the verification problem we wrote about in <a href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/">Checking the Agent Is the New Job</a>.</li>
+<li><strong>Batch what nobody is waiting for.</strong> Evals, backfills and overnight research usually qualify for the batch discount where one is published; interactive loops do not, whatever the spreadsheet says.</li>
+<li><strong>Watch the long-context cliffs.</strong> Haiku 5.5 reprices the whole request above 100K prompt tokens; the OpenAI rows above do the same above 272K. A loop that drifts across a threshold can double its per-step price mid-task — the comparison flags those steps.</li>
+</ul>
+<h2 id="FAQ"><a href="#FAQ" class="headerlink" title="FAQ"></a>FAQ</h2><p><strong>Is my prompt uploaded anywhere?</strong> No. The counter and calculator are plain JavaScript in this page; there is no account, no analytics call with your text, and the share link contains only numbers and a model id.</p>
+<p><strong>Why does my provider report more tokens than this estimate?</strong> Different tokenizer, plus chat-template and tool-definition overhead, plus thinking&#x2F;reasoning tokens billed as output on most current models. Treat the estimate as ±15% on prose and verify against usage data before budgeting.</p>
+<p><strong>What cache hit rate should I use?</strong> If you have usage data, cached input tokens divided by total input tokens. If not, start at 50% for a stable system prompt with changing documents, 70–80% for a long coding loop with a stable prefix, and near 0% if your prompt starts with something unique every call.</p>
+<p><strong>Why is there no batch discount for DeepSeek here?</strong> Because none is listed on DeepSeek’s official pricing page as checked on 30 December 2026, so we do not assume one. Their published discount is off-peak pricing at half the peak rate — edit the prices to the off-peak row if your workload runs then. The same rule applies everywhere: no official rate, no assumed discount.</p>
+<p><strong>Does this include tool, search or storage fees?</strong> No — token prices only. Web search calls, file search, cache storage (Google lists $1.00 per 1M tokens per hour on Flash-Lite) and similar meters are separate; add them to the monthly figure if you use them.</p>
+<p><strong>How often are prices rechecked?</strong> The table carries its check date per row and warns automatically after 45 days. Prices move monthly; if a row disagrees with the official link, the official link wins and the editable cell is your fix until we recheck.</p>
+<h2 id="Related"><a href="#Related" class="headerlink" title="Related"></a>Related</h2><ul>
+<li><a href="/2026/12/23/Agent%20Skills%20Are%20the%20New%20App%20Store/">Agent Skills Are the New App Store</a> — the instruction packs agents load into that starting context.</li>
+<li><a href="/2026/12/22/Local%20Models%20After%20the%20Ladder%20News%20A%20Decision%20Framework%20Not%20a%20Benchmark/">Local Models After the Ladder News</a> — when running the model yourself beats renting it; a self-host break-even calculator reusing this price table is planned.</li>
+<li><a href="/unicode-lookup/">Unicode and Emoji Code Point Lookup</a> — characters vs bytes vs code points, the counts underneath token counts.</li>
+<li>More small tools and tables live on the <a href="/tools/">Tools page</a>. One weekly email with hands-on tests and fine print: <a target="_blank" rel="noopener" href="https://buttondown.com/tripdev">subscribe here</a>.</li>
+</ul>
+<script>
+'use strict';
+/* TripDev LLM token & agent cost core. Pure functions, no DOM.
+   Prices are USD per 1M tokens. See data/llm-prices.json. */
+
+function clampNum(v, lo, hi, dflt) {
+  var n = (typeof v === 'number') ? v : parseFloat(v);
+  if (!isFinite(n)) n = dflt;
+  if (n < lo) n = lo;
+  if (n > hi) n = hi;
+  return n;
+}
+
+/* Token estimate. This is NOT a BPE tokenizer: the exact o200k_base
+   vocabulary is not embedded in this page, so we estimate with a
+   documented heuristic and label it as an estimate everywhere.
+   - Latin words: ~1 token per 4 letters (min 1 per word)
+   - digit runs: 1 token per 3 digits
+   - CJK / kana / hangul: 0.8 token per character
+   - other non-space characters (punctuation, code symbols, emoji): 0.7 each
+   - whitespace: 0.1 each (mostly merges into the next token)
+   Typical error vs a real BPE count: roughly +/-15% on English prose,
+   more on code, JSON and rare languages. */
+function estimateTokens(text) {
+  if (!text) return { tokens: 0, chars: 0, words: 0, bytes: 0 };
+  var chars = Array.from(text).length;
+  var bytes = 0;
+  try { bytes = new TextEncoder().encode(text).length; } catch (e) { bytes = chars; }
+  var words = (text.match(/\S+/g) || []).length;
+  var total = 0;
+  var re = /[A-Za-z]+|[0-9]+|[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]|\s+|./gsu;
+  var m;
+  while ((m = re.exec(text)) !== null) {
+    var s = m[0];
+    var c = s.codePointAt(0);
+    if (/^[A-Za-z]+$/.test(s)) total += Math.max(1, Math.round(s.length / 4));
+    else if (/^[0-9]+$/.test(s)) total += Math.ceil(s.length / 3);
+    else if (/^\s+$/.test(s)) total += s.length * 0.1;
+    else if ((c >= 0x3040 && c <= 0x30FF) || (c >= 0x3400 && c <= 0x4DBF) ||
+             (c >= 0x4E00 && c <= 0x9FFF) || (c >= 0xAC00 && c <= 0xD7AF) ||
+             (c >= 0xF900 && c <= 0xFAFF)) total += 0.8;
+    else total += 0.7;
+  }
+  return { tokens: Math.ceil(total), chars: chars, words: words, bytes: bytes };
+}
+
+function ratesFor(model, inputTokens) {
+  var r = { input: model.input, cacheRead: model.cacheRead,
+            cacheWrite: model.cacheWrite, output: model.output, long: false };
+  var lc = model.longContext;
+  if (lc && inputTokens > lc.threshold) {
+    r = { input: lc.input, cacheRead: lc.cacheRead,
+          cacheWrite: lc.cacheWrite, output: lc.output, long: true };
+  }
+  return r;
+}
+
+/* Agent loop cost for one model.
+   p: {start, add, steps, out, cacheHit (0..1), cacheOn, batchOn,
+       retry (0..), success (0..1), tasksPerMonth}
+   Context at step i (0-based) = start + i*(add+out): every step resends
+   the whole history, which is why total input grows quadratically.
+   Cache accounting (disclosed approximation): cacheHit share of each
+   step's input bills at cacheRead (full input price if the vendor lists
+   no cache price); the fresh share bills at input, except that up to
+   (final context size) fresh tokens bill at cacheWrite where the vendor
+   charges one. Batch multiplies token costs only where the vendor
+   publishes a batch factor; otherwise it is ignored and flagged. */
+function agentCost(model, p) {
+  var start = clampNum(p.start, 0, 1e9, 0);
+  var add = clampNum(p.add, 0, 1e9, 0);
+  var steps = Math.floor(clampNum(p.steps, 0, 100000, 0));
+  var out = clampNum(p.out, 0, 1e9, 0);
+  var hit = p.cacheOn ? clampNum(p.cacheHit, 0, 1, 0) : 0;
+  var retry = clampNum(p.retry, 0, 100, 0);
+  var success = clampNum(p.success, 0, 1, 1);
+  var tasks = clampNum(p.tasksPerMonth, 0, 1e12, 0);
+  var growth = add + out;
+  var totalInput = 0, cachedTokens = 0, freshTokens = 0, cost = 0, longSteps = 0;
+  var writeBudget = steps > 0 ? start + (steps - 1) * growth : 0;
+  for (var i = 0; i < steps; i++) {
+    var ctx = start + i * growth;
+    var r = ratesFor(model, ctx);
+    if (r.long) longSteps++;
+    var cached = ctx * hit;
+    var fresh = ctx - cached;
+    var write = 0;
+    if (p.cacheOn && r.cacheWrite !== null && r.cacheWrite !== undefined) {
+      write = Math.min(fresh, writeBudget);
+      writeBudget -= write;
+    }
+    var cachePrice = (r.cacheRead === null || r.cacheRead === undefined) ? r.input : r.cacheRead;
+    cost += (cached * cachePrice +
+             write * (r.cacheWrite || 0) +
+             (fresh - write) * r.input +
+             out * r.output) / 1e6;
+    totalInput += ctx; cachedTokens += cached; freshTokens += fresh;
+  }
+  var batchApplied = false;
+  if (p.batchOn && model.batchFactor !== null && model.batchFactor !== undefined) {
+    cost *= model.batchFactor; batchApplied = true;
+  }
+  var perTask = cost * (1 + retry);
+  return {
+    totalInput: totalInput, totalOutput: steps * out,
+    cachedTokens: cachedTokens, freshTokens: freshTokens,
+    finalContext: steps > 0 ? start + (steps - 1) * growth + growth : start,
+    longSteps: longSteps, batchApplied: batchApplied,
+    perTask: perTask,
+    perSuccessful: success > 0 ? perTask / success : Infinity,
+    monthly: perTask * tasks,
+    monthlySuccessful: tasks * success
+  };
+}
+
+/* Single-call cost for the prompt tab. */
+function promptCost(model, inputTokens, outputTokens, cacheHit, cacheOn, batchOn) {
+  var r = ratesFor(model, inputTokens);
+  var hit = cacheOn ? clampNum(cacheHit, 0, 1, 0) : 0;
+  var cached = inputTokens * hit;
+  var cachePrice = (r.cacheRead === null || r.cacheRead === undefined) ? r.input : r.cacheRead;
+  var cost = (cached * cachePrice + (inputTokens - cached) * r.input +
+              outputTokens * r.output) / 1e6;
+  var batchApplied = false;
+  if (batchOn && model.batchFactor !== null && model.batchFactor !== undefined) {
+    cost *= model.batchFactor; batchApplied = true;
+  }
+  return { cost: cost, long: r.long, batchApplied: batchApplied };
+}
+
+function isStale(checkedISO, nowMs, maxDays) {
+  var t = Date.parse(checkedISO + 'T00:00:00Z');
+  if (!isFinite(t)) return true;
+  return (nowMs - t) > (maxDays || 45) * 86400000;
+}
+
+function fmtUSD(v) {
+  if (!isFinite(v)) return '—';
+  if (v === 0) return '$0';
+  var a = Math.abs(v);
+  if (a >= 1000) return '$' + v.toLocaleString('en-US', { maximumFractionDigits: 0 });
+  if (a >= 100) return '$' + v.toFixed(2);
+  if (a >= 1) return '$' + v.toFixed(3);
+  if (a >= 0.01) return '$' + v.toFixed(4);
+  return '$' + v.toFixed(6);
+}
+
+function toCSV(rows) {
+  return rows.map(function (r) {
+    return r.map(function (c) {
+      var s = String(c);
+      return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }).join(',');
+  }).join('\n') + '\n';
+}
+
+function toMarkdown(rows) {
+  if (!rows.length) return '';
+  var head = '| ' + rows[0].join(' | ') + ' |';
+  var sep = '|' + rows[0].map(function () { return '---'; }).join('|') + '|';
+  var body = rows.slice(1).map(function (r) { return '| ' + r.join(' | ') + ' |'; });
+  return [head, sep].concat(body).join('\n') + '\n';
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { clampNum: clampNum, estimateTokens: estimateTokens,
+    ratesFor: ratesFor, agentCost: agentCost, promptCost: promptCost,
+    isStale: isStale, fmtUSD: fmtUSD, toCSV: toCSV, toMarkdown: toMarkdown };
+}
+
+</script>
+<script>
+
+(function () {
+  var DATA = {"checked": "2026-12-30", "currency": "USD", "description": "Official list prices per 1M tokens, USD, standard tier, short context unless longContext says otherwise. Reused by the LLM token & agent cost calculator and the planned self-host vs API tool. null = not listed on the official page checked; never assume a discount for null.", "fields": {"batchFactor": "multiplier applied to token prices in batch mode (0.5 = 50% off), or null if no official batch discount was found", "cacheRead": "cached-input / cache-hit price, or null if not listed", "cacheWrite": "cache-write price (shortest listed TTL), or null if no write charge is listed", "checked": "date this row was checked against the source", "id": "stable slug used in share URLs", "input": "fresh input price", "longContext": "optional {threshold, input, cacheRead, cacheWrite, output}: when a single request's input exceeds threshold tokens, these rates apply to the whole request", "modelId": "API model id as listed by the vendor", "name": "display name", "note": "fine print that changes the bill", "output": "output price (including thinking/reasoning tokens where the vendor bills them as output)", "provider": "vendor", "source": "official pricing page checked"}, "models": [{"batchFactor": 0.5, "cacheRead": 0.4, "cacheWrite": 10, "checked": "2026-12-30", "id": "gpt-6-3-astra", "input": 8, "longContext": {"cacheRead": 0.8, "cacheWrite": 20, "input": 16, "output": 60, "threshold": 272000}, "modelId": "gpt-6.3-astra", "name": "GPT-6.3 Astra", "note": "Above 272K input tokens the long-context rates apply to the whole request. Cache write shown is the 30-minute write; 12-hour write is $20. Batch is half the standard rate.", "output": 40, "provider": "OpenAI", "source": "https://developers.openai.com/api/docs/pricing"}, {"batchFactor": 0.5, "cacheRead": 0.1, "cacheWrite": 2.5, "checked": "2026-12-30", "id": "gpt-6-2-sol", "input": 2, "longContext": {"cacheRead": 0.2, "cacheWrite": 5, "input": 4, "output": 15, "threshold": 272000}, "modelId": "gpt-6.2-sol", "name": "GPT-6.2 Sol", "note": "Above 272K input tokens the long-context rates apply to the whole request. Cache write shown is the 30-minute write; 12-hour write is $5.", "output": 10, "provider": "OpenAI", "source": "https://developers.openai.com/api/docs/pricing"}, {"batchFactor": 0.5, "cacheRead": 0.05, "cacheWrite": 1.25, "checked": "2026-12-30", "id": "gpt-6-1-terra", "input": 1, "longContext": {"cacheRead": 0.1, "cacheWrite": 2.5, "input": 2, "output": 7.5, "threshold": 272000}, "modelId": "gpt-6.1-terra", "name": "GPT-6.1 Terra", "note": "Above 272K input tokens the long-context rates apply to the whole request. Cache write shown is the 30-minute write; 12-hour write is $2.50.", "output": 5, "provider": "OpenAI", "source": "https://developers.openai.com/api/docs/pricing"}, {"batchFactor": 0.5, "cacheRead": 0.01, "cacheWrite": 0.125, "checked": "2026-12-30", "id": "gpt-6-luna", "input": 0.1, "longContext": {"cacheRead": 0.02, "cacheWrite": 0.25, "input": 0.2, "output": 0.75, "threshold": 272000}, "modelId": "gpt-6-luna", "name": "GPT-6 Luna", "note": "Above 272K input tokens the long-context rates apply to the whole request. Cache write shown is the 30-minute write; 12-hour write is $0.25.", "output": 0.5, "provider": "OpenAI", "source": "https://developers.openai.com/api/docs/pricing"}, {"batchFactor": 0.5, "cacheRead": 0.2, "cacheWrite": 10, "checked": "2026-12-30", "id": "claude-fable-5-2", "input": 8, "modelId": "claude-fable-5-2", "name": "Claude Fable 5.2", "note": "Cache read is 0.025x input. Cache write shown is the 5-minute write (1.25x); the 1-hour write is $16 (2x). Batch is 50% off input and output and stacks with caching.", "output": 40, "provider": "Anthropic", "source": "https://platform.claude.com/docs/en/about-claude/pricing"}, {"batchFactor": 0.5, "cacheRead": 0.2, "cacheWrite": 5, "checked": "2026-12-30", "id": "claude-opus-5-6", "input": 4, "modelId": "claude-opus-5-6", "name": "Claude Opus 5.6", "note": "Cache read is 0.05x input. Cache write shown is the 5-minute write (1.25x); the 1-hour write is $8 (2x). Batch is 50% off and stacks with caching.", "output": 20, "provider": "Anthropic", "source": "https://platform.claude.com/docs/en/about-claude/pricing"}, {"batchFactor": 0.5, "cacheRead": 0.1, "cacheWrite": 2.5, "checked": "2026-12-30", "id": "claude-sonnet-5-6", "input": 2, "modelId": "claude-sonnet-5-6", "name": "Claude Sonnet 5.6", "note": "Cache read is 0.05x input. Cache write shown is the 5-minute write (1.25x); the 1-hour write is $4 (2x). Batch is 50% off and stacks with caching.", "output": 10, "provider": "Anthropic", "source": "https://platform.claude.com/docs/en/about-claude/pricing"}, {"batchFactor": 0.5, "cacheRead": 0.01, "cacheWrite": 0.125, "checked": "2026-12-30", "id": "claude-haiku-5-5", "input": 0.1, "longContext": {"cacheRead": 0.05, "cacheWrite": 0.625, "input": 0.5, "output": 2.5, "threshold": 100000}, "modelId": "claude-haiku-5-5", "name": "Claude Haiku 5.5", "note": "The only Claude model here priced by prompt length: prompts over 100,000 tokens pay the higher row for every token, output included. Cache write shown is the 5-minute write; 1-hour write is $0.20 (or $1 over 100K).", "output": 0.5, "provider": "Anthropic", "source": "https://platform.claude.com/docs/en/about-claude/pricing"}, {"batchFactor": 0.5, "cacheRead": 0.2, "cacheWrite": null, "checked": "2026-12-30", "id": "gemini-4-carbon", "input": 4, "modelId": "gemini-4-carbon", "name": "Gemini Carbon", "note": "Paid tier, standard. Implicit caching only. Google warns that from 12 January 2027 cache writes on Gemini 4 models cost 1.25x the base input rate; no write charge is listed before then, so the calculator charges none unless you edit one in. Batch is 50% off.", "output": 20, "provider": "Google", "source": "https://ai.google.dev/gemini-api/docs/pricing"}, {"batchFactor": 0.5, "cacheRead": 0.15, "cacheWrite": null, "checked": "2026-12-30", "id": "gemini-4-neon", "input": 3, "modelId": "gemini-4-neon", "name": "Gemini Neon", "note": "Paid tier, standard. Implicit caching only; Gemini 4 cache writes become 1.25x input from 12 January 2027. Batch is 50% off.", "output": 15, "provider": "Google", "source": "https://ai.google.dev/gemini-api/docs/pricing"}, {"batchFactor": 0.5, "cacheRead": 0.075, "cacheWrite": null, "checked": "2026-12-30", "id": "gemini-helium", "input": 1.5, "modelId": "gemini-helium", "name": "Gemini Helium", "note": "Paid tier, standard (a free tier exists with limits; this table prices the paid tier). Implicit caching only. Batch is 50% off.", "output": 7.5, "provider": "Google", "source": "https://ai.google.dev/gemini-api/docs/pricing"}, {"batchFactor": 0.5, "cacheRead": 0.03, "cacheWrite": null, "checked": "2026-12-30", "id": "gemini-3-5-flash-lite", "input": 0.3, "modelId": "gemini-3.5-flash-lite", "name": "Gemini 3.5 Flash-Lite", "note": "Paid tier, standard. Context caching also carries a $1.00 per 1M tokens per hour storage price, which this calculator does not model. Batch is 50% off.", "output": 2.5, "provider": "Google", "source": "https://ai.google.dev/gemini-api/docs/pricing"}, {"batchFactor": null, "cacheRead": 0.006, "cacheWrite": null, "checked": "2026-12-30", "id": "deepseek-flash", "input": 0.3, "modelId": "deepseek-flash", "name": "DeepSeek V4.1 Flash", "note": "Peak rates shown. Off-peak (all hours except 01:00-04:00 and 06:00-10:00 UTC, Mon-Fri excluding Chinese public holidays) is exactly half on every token type: edit the prices or halve the result. No batch discount is listed on the official pricing page, so batch mode does not change this row.", "output": 1.2, "provider": "DeepSeek", "source": "https://api-docs.deepseek.com/quick_start/pricing"}, {"batchFactor": null, "cacheRead": 0.044, "cacheWrite": null, "checked": "2026-12-30", "id": "deepseek-v4-pro", "input": 1.32, "modelId": "deepseek-v4-pro", "name": "DeepSeek V4 Pro", "note": "Peak rates shown; off-peak is exactly half. No batch discount is listed on the official pricing page, so batch mode does not change this row.", "output": 3.96, "provider": "DeepSeek", "source": "https://api-docs.deepseek.com/quick_start/pricing"}, {"batchFactor": 0.5, "cacheRead": 0.07, "cacheWrite": null, "checked": "2026-12-30", "id": "mistral-large-4", "input": 0.7, "modelId": "mistral-large-4", "name": "Mistral Large 4", "note": "Global endpoint; regional inference adds 10%. Batch API is 50% off per Mistral's batch documentation.", "output": 2.1, "provider": "Mistral", "source": "https://docs.mistral.ai/inference/pricing"}, {"batchFactor": 0.5, "cacheRead": null, "cacheWrite": null, "checked": "2026-12-30", "id": "mistral-small-4", "input": 0.15, "modelId": "mistral-small-4", "name": "Mistral Small 4", "note": "No cached-input price is listed for this model on the official pricing page, so the calculator bills cached share at the full input price rather than assuming a discount. Batch API is 50% off.", "output": 0.6, "provider": "Mistral", "source": "https://docs.mistral.ai/inference/pricing"}], "schema": "tripdev-llm-prices/v1", "unit": "per 1M tokens"};
+  var models = DATA.models.map(function (m) { return JSON.parse(JSON.stringify(m)); });
+  var $ = function (id) { return document.getElementById(id); };
+  var PRESETS = {
+    support: { start: 3000, add: 700, steps: 5, out: 300, cache: 50, retry: 8, success: 92, tasks: 4000 },
+    coding: { start: 12000, add: 2500, steps: 25, out: 800, cache: 70, retry: 15, success: 75, tasks: 600 },
+    research: { start: 8000, add: 4000, steps: 15, out: 1200, cache: 40, retry: 10, success: 85, tasks: 800 }
+  };
+  var FIELDS = ['start','add','steps','out','cache','retry','success','tasks'];
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function params() {
+    return { start: num('lc-start'), add: num('lc-add'), steps: num('lc-steps'),
+      out: num('lc-out'), cacheHit: num('lc-cache') / 100, cacheOn: $('lc-cacheon').checked,
+      batchOn: $('lc-batchon').checked, retry: num('lc-retry') / 100,
+      success: num('lc-success') / 100, tasksPerMonth: num('lc-tasks') };
+  }
+  function selected() {
+    var id = $('lc-model').value;
+    for (var i = 0; i < models.length; i++) if (models[i].id === id) return models[i];
+    return models[0];
+  }
+  var lastRows = [];
+  function render() {
+    var p = params(), sel = selected();
+    var results = models.map(function (m) { return { m: m, r: agentCost(m, p) }; });
+    results.sort(function (a, b) { return a.r.perSuccessful - b.r.perSuccessful; });
+    var selR = agentCost(sel, p);
+    $('lc-conclusion').textContent =
+      'At these settings, ' + sel.name + ' costs ' + fmtUSD(selR.perTask) + ' per task and ' +
+      fmtUSD(selR.perSuccessful) + ' per successful task (' + fmtUSD(selR.monthly) + '/month at ' +
+      p.tasksPerMonth.toLocaleString('en-US') + ' tasks). Cheapest of the ' + models.length +
+      ' models here: ' + results[0].m.name + ' at ' + fmtUSD(results[0].r.perSuccessful) +
+      ' per successful task. Total billed input per task: ' +
+      Math.round(selR.totalInput).toLocaleString('en-US') + ' tokens across ' +
+      Math.floor(p.steps) + ' steps — that resending is the whole story below.';
+    var html = '<table style="width:100%;border-collapse:collapse;font-size:.92rem;">' +
+      '<tr><th style="text-align:left;padding:.35rem;">Model</th><th style="text-align:right;padding:.35rem;">Per task</th>' +
+      '<th style="text-align:right;padding:.35rem;">Per successful task</th><th style="text-align:right;padding:.35rem;">Per month</th></tr>';
+    lastRows = [['Model','Provider','Per task (USD)','Per successful task (USD)','Per month (USD)','Input $/1M','Cache read $/1M','Cache write $/1M','Output $/1M','Batch factor','Checked','Source']];
+    results.forEach(function (x) {
+      var bold = x.m.id === sel.id ? 'font-weight:700;background:#e6f2f0;' : '';
+      html += '<tr style="' + bold + '"><td style="padding:.35rem;">' + x.m.name +
+        (p.batchOn && !x.r.batchApplied ? ' <span title="No official batch discount found; batch not applied">(no batch rate)</span>' : '') +
+        (x.r.longSteps ? ' <span title="Some steps cross the long-context price tier">(' + x.r.longSteps + ' long-context steps)</span>' : '') +
+        '</td><td style="text-align:right;padding:.35rem;">' + fmtUSD(x.r.perTask) +
+        '</td><td style="text-align:right;padding:.35rem;">' + fmtUSD(x.r.perSuccessful) +
+        '</td><td style="text-align:right;padding:.35rem;">' + fmtUSD(x.r.monthly) + '</td></tr>';
+      lastRows.push([x.m.name, x.m.provider, x.r.perTask.toFixed(6),
+        isFinite(x.r.perSuccessful) ? x.r.perSuccessful.toFixed(6) : '',
+        x.r.monthly.toFixed(2), x.m.input,
+        x.m.cacheRead === null ? '' : x.m.cacheRead,
+        x.m.cacheWrite === null ? '' : x.m.cacheWrite, x.m.output,
+        x.m.batchFactor === null ? '' : x.m.batchFactor, x.m.checked, x.m.source]);
+    });
+    html += '</table>';
+    $('lc-results').innerHTML = html;
+    renderPrompt();
+  }
+  function renderPrompt() {
+    var text = $('lc-prompt').value;
+    var est = estimateTokens(text);
+    var sel = selected(), p = params();
+    var c = promptCost(sel, est.tokens, num('lc-prompt-out'), p.cacheHit, p.cacheOn, p.batchOn);
+    $('lc-prompt-result').textContent = text
+      ? 'Estimated ' + est.tokens.toLocaleString('en-US') + ' tokens (' +
+        est.chars.toLocaleString('en-US') + ' characters, ' + est.words.toLocaleString('en-US') +
+        ' words). One call on ' + sel.name + ' with ' + num('lc-prompt-out').toLocaleString('en-US') +
+        ' output tokens: about ' + fmtUSD(c.cost) + (c.long ? ' (long-context tier)' : '') +
+        '. Estimate only — see the method note; your provider usage report is the bill.'
+      : 'Paste a prompt to estimate its token count. It never leaves this page.';
+    $('lc-use-prompt').disabled = !est.tokens;
+    $('lc-use-prompt').onclick = function () { $('lc-start').value = est.tokens; render(); };
+  }
+  function applyPreset(name) {
+    var pr = PRESETS[name]; if (!pr) return;
+    FIELDS.forEach(function (f) { $('lc-' + f).value = pr[f]; });
+    render();
+  }
+  function shareURL() {
+    var p = params(), q = new URLSearchParams();
+    q.set('model', selected().id);
+    q.set('start', p.start); q.set('add', p.add); q.set('steps', p.steps); q.set('out', p.out);
+    q.set('cache', Math.round(p.cacheHit * 100)); q.set('retry', Math.round(p.retry * 100));
+    q.set('success', Math.round(p.success * 100)); q.set('tasks', p.tasksPerMonth);
+    q.set('cacheOn', p.cacheOn ? 1 : 0); q.set('batch', p.batchOn ? 1 : 0);
+    return location.origin + location.pathname + '?' + q.toString();
+  }
+  function download(name, text, type) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: type }));
+    a.download = name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 500);
+  }
+  // model select
+  var selEl = $('lc-model');
+  models.forEach(function (m) {
+    var o = document.createElement('option'); o.value = m.id;
+    o.textContent = m.provider + ' — ' + m.name; selEl.appendChild(o);
+  });
+  selEl.value = 'claude-sonnet-5-6';
+  // editable price cells in the static table
+  document.querySelectorAll('[data-price-model]').forEach(function (cell) {
+    var id = cell.getAttribute('data-price-model'), field = cell.getAttribute('data-price-field');
+    var m = models.filter(function (x) { return x.id === id; })[0]; if (!m) return;
+    var input = document.createElement('input');
+    input.type = 'number'; input.step = 'any'; input.min = '0';
+    input.value = m[field] === null ? '' : m[field];
+    input.placeholder = '—'; input.style.width = '5.2rem';
+    input.setAttribute('aria-label', m.name + ' ' + field + ' price per 1M tokens');
+    input.addEventListener('input', function () {
+      var v = parseFloat(input.value);
+      m[field] = isFinite(v) && v >= 0 ? v : null;
+      render();
+    });
+    cell.textContent = ''; cell.appendChild(input);
+  });
+  // stale banner: prices checked more than 45 days ago
+  var oldest = models.map(function (m) { return m.checked; }).sort()[0];
+  if (isStale(oldest, Date.now(), 45)) {
+    var b = $('lc-stale'); b.style.display = 'block';
+    b.textContent = 'Stale prices: this table was last checked against official pages on ' + oldest +
+      ', more than 45 days ago. Treat every number as unverified, edit in current prices, or follow the official links before budgeting.';
+  }
+  // URL params (numbers + model id only; never prompt text)
+  var q = new URLSearchParams(location.search);
+  if (q.get('model') && models.some(function (m) { return m.id === q.get('model'); })) selEl.value = q.get('model');
+  FIELDS.forEach(function (f) { if (q.get(f) !== null && isFinite(parseFloat(q.get(f)))) $('lc-' + f).value = q.get(f); });
+  if (q.get('cacheOn') !== null) $('lc-cacheon').checked = q.get('cacheOn') === '1';
+  if (q.get('batch') !== null) $('lc-batchon').checked = q.get('batch') === '1';
+  ['lc-model','lc-start','lc-add','lc-steps','lc-out','lc-cache','lc-retry','lc-success','lc-tasks',
+   'lc-cacheon','lc-batchon','lc-prompt','lc-prompt-out'].forEach(function (id) {
+    $(id).addEventListener('input', render); $(id).addEventListener('change', render);
+  });
+  document.querySelectorAll('[data-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyPreset(btn.getAttribute('data-preset')); });
+  });
+  $('lc-share').addEventListener('click', function () {
+    var url = shareURL();
+    if (navigator.clipboard) navigator.clipboard.writeText(url);
+    $('lc-share-note').textContent = 'Share link copied (numbers and model only, no prompt): ' + url;
+    history.replaceState(null, '', url);
+  });
+  $('lc-csv').addEventListener('click', function () { download('agent-cost-comparison.csv', toCSV(lastRows), 'text/csv'); });
+  $('lc-md').addEventListener('click', function () {
+    var md = toMarkdown(lastRows);
+    if (navigator.clipboard) navigator.clipboard.writeText(md);
+    download('agent-cost-comparison.md', md, 'text/markdown');
+  });
+  render();
+})();
+
+</script>
+
+      
+    </div>
+    <footer>
+      
+        
+        
+      
+      <div class="clearfix"></div>
+    </footer>
+  </div>
+</article>
+
+
+<section id="comment">
+  <h1 class="title">Comments</h1>
+
+  
+      
+
+<script src="https://giscus.app/client.js" data-repo="aricch/aricch.github.io" data-repo-id="MDEwOlJlcG9zaXRvcnkxNzgyMDM5NTQ=" data-category="Announcements" data-category-id="DIC_kwDOCp8tMs4DOa4J" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="light" data-lang="en" crossorigin="anonymous" async></script>
+      
+  
+</section>
+<div class="tripdev-ad-bottom">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+  <div class="search">
+  <form action="//google.com/search" method="get" accept-charset="utf-8">
+    <input type="search" name="q" results="0" placeholder="Search">
+    <input type="hidden" name="as_sitesearch" value="tripdev.com">
+  </form>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Categories</h3>
+  <ul class="entry">
+  
+    <li><a href="/build/">Build</a><small>14</small></li>
+    <li><a href="/travel/">Travel</a><small>9</small></li>
+    <li><a href="/think/">Think</a><small>16</small></li>
+  
+    
+  
+    
+  
+  </ul>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Tags</h3>
+  <ul class="entry">
+  
+    <li><a href="/tags/3d/">3d</a><small>1</small></li>
+  
+    <li><a href="/tags/agents/">agents</a><small>2</small></li>
+  
+    <li><a href="/tags/ai/">ai</a><small>19</small></li>
+  
+    <li><a href="/tags/ai-agents/">ai-agents</a><small>1</small></li>
+  
+    <li><a href="/tags/ai-tools/">ai-tools</a><small>1</small></li>
+  
+    <li><a href="/tags/airlines/">airlines</a><small>1</small></li>
+  
+    <li><a href="/tags/automation/">automation</a><small>2</small></li>
+  
+    <li><a href="/tags/china/">china</a><small>1</small></li>
+  
+    <li><a href="/tags/computer-vision/">computer-vision</a><small>1</small></li>
+  
+    <li><a href="/tags/engineering/">engineering</a><small>1</small></li>
+  
+    <li><a href="/tags/entry-requirements/">entry-requirements</a><small>2</small></li>
+  
+    <li><a href="/tags/esim/">esim</a><small>1</small></li>
+  
+    <li><a href="/tags/etias/">etias</a><small>1</small></li>
+  
+    <li><a href="/tags/experiments/">experiments</a><small>6</small></li>
+  
+    <li><a href="/tags/fare-prediction/">fare-prediction</a><small>1</small></li>
+  
+    <li><a href="/tags/flights/">flights</a><small>1</small></li>
+  
+    <li><a href="/tags/future/">future</a><small>7</small></li>
+  
+    <li><a href="/tags/game-development/">game-development</a><small>1</small></li>
+  
+    <li><a href="/tags/gemini/">gemini</a><small>1</small></li>
+  
+    <li><a href="/tags/geo/">geo</a><small>2</small></li>
+  
+    <li><a href="/tags/github-pages/">github-pages</a><small>2</small></li>
+  
+    <li><a href="/tags/hexo/">hexo</a><small>1</small></li>
+  
+    <li><a href="/tags/hopper/">hopper</a><small>1</small></li>
+  
+    <li><a href="/tags/indie-dev/">indie-dev</a><small>3</small></li>
+  
+    <li><a href="/tags/local-ai/">local-ai</a><small>1</small></li>
+  
+    <li><a href="/tags/longform/">longform</a><small>4</small></li>
+  
+    <li><a href="/tags/ownership/">ownership</a><small>1</small></li>
+  
+    <li><a href="/tags/philosophy/">philosophy</a><small>2</small></li>
+  
+    <li><a href="/tags/platforms/">platforms</a><small>1</small></li>
+  
+    <li><a href="/tags/pricing/">pricing</a><small>2</small></li>
+  
+    <li><a href="/tags/programming-languages/">programming-languages</a><small>1</small></li>
+  
+    <li><a href="/tags/prototyping/">prototyping</a><small>1</small></li>
+  
+    <li><a href="/tags/rag/">rag</a><small>1</small></li>
+  
+    <li><a href="/tags/retrieval/">retrieval</a><small>1</small></li>
+  
+    <li><a href="/tags/science/">science</a><small>1</small></li>
+  
+    <li><a href="/tags/search/">search</a><small>1</small></li>
+  
+    <li><a href="/tags/seo/">seo</a><small>3</small></li>
+  
+    <li><a href="/tags/starlink/">starlink</a><small>1</small></li>
+  
+    <li><a href="/tags/static-sites/">static-sites</a><small>1</small></li>
+  
+    <li><a href="/tags/tdac/">tdac</a><small>1</small></li>
+  
+    <li><a href="/tags/tokyo/">tokyo</a><small>1</small></li>
+  
+    <li><a href="/tags/tools/">tools</a><small>3</small></li>
+  
+    <li><a href="/tags/translation/">translation</a><small>1</small></li>
+  
+    <li><a href="/tags/travel/">travel</a><small>3</small></li>
+  
+    <li><a href="/tags/travel-policy/">travel-policy</a><small>5</small></li>
+  
+    <li><a href="/tags/travel-tech/">travel-tech</a><small>3</small></li>
+  
+    <li><a href="/tags/trip-planning/">trip-planning</a><small>2</small></li>
+  
+    <li><a href="/tags/trust/">trust</a><small>2</small></li>
+  
+    <li><a href="/tags/uk-eta/">uk-eta</a><small>1</small></li>
+  
+    <li><a href="/tags/verification/">verification</a><small>1</small></li>
+  
+    <li><a href="/tags/video/">video</a><small>1</small></li>
+  
+    <li><a href="/tags/visa/">visa</a><small>1</small></li>
+  
+    <li><a href="/tags/wifi/">wifi</a><small>1</small></li>
+  
+    <li><a href="/tags/workflow/">workflow</a><small>3</small></li>
+  
+  </ul>
+</div>
+
+
+  
+  <div class="widget widget-archives">
+    <h3 class="title">Archives</h3>
+    <div class="entry">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">34</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="tripdev-footer-main"><div><div class="tripdev-footer-brandline"><img src="/images/tripdev-logo.svg" alt="TripDev logo"/>TripDev</div><div class="tripdev-footer-tagline">Building and traveling in the AI era</div><p class="tripdev-footer-desc">A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</p></div><div class="tripdev-footer-col"><h4>Explore</h4><ul><li><a href="/build/">Build</a></li><li><a href="/travel/">Travel</a></li><li><a href="/think/">Think</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about/">About</a></li></ul></div><div class="tripdev-footer-col"><h4>Follow</h4><ul><li><a href="/atom.xml">Atom feed</a></li><li><a href="/rss2.xml">RSS feed</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/archives/">Archives</a></li></ul></div></div><div class="tripdev-footer-bottom"><span>&copy; 2026 TripDev &middot; top tier human. All rights reserved.</span><span>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &middot; Hosted on <a href="https://www.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a></span></div></footer>
+  
+<script src="/js/jquery-3.4.1.min.js"></script>
+
+
+<script src="/js/jquery.imagesloaded.min.js"></script>
+
+
+<script src="/js/gallery.js"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+<script>
+(function($){
+  $('.fancybox').fancybox();
+})(jQuery);
+</script>
+
+
+<div class="tripdev-ad-rail tripdev-ad-rail-left" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="tripdev-ad-rail tripdev-ad-rail-right" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div></body>
+</html>
