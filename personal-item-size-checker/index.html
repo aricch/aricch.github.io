@@ -29,22 +29,7 @@
   <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
   
 
-<meta name="generator" content="Hexo 8.1.0">
-<style>
-.tripdev-ad-rail{display:none;overflow:hidden}
-@media (min-width:1520px){
-  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
-  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
-  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
-}
-@media (min-width:1760px){
-  .tripdev-ad-rail{width:160px}
-  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
-  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
-}
-.tripdev-ad-rail ins{display:block;width:100%;height:600px}
-.tripdev-ad-bottom{margin:24px 0 8px}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>  <link rel="canonical" href="https://tripdev.com/personal-item-size-checker/">
+<meta name="generator" content="Hexo 8.1.0">  <link rel="canonical" href="https://tripdev.com/personal-item-size-checker/">
 
 <style>
 :root{
@@ -185,7 +170,22 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   #header #main-nav a{transition:none}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tripdev.com/#organization","name":"TripDev","url":"https://tripdev.com/","logo":{"@type":"ImageObject","url":"https://tripdev.com/images/tripdev-logo.svg"}},{"@type":"WebSite","@id":"https://tripdev.com/#website","name":"TripDev","alternateName":["tripdev.com","TripDev — Building and traveling in the AI era"],"url":"https://tripdev.com/","description":"A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.","publisher":{"@id":"https://tripdev.com/#organization"},"inLanguage":"en"}]}</script></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tripdev.com/#organization","name":"TripDev","url":"https://tripdev.com/","logo":{"@type":"ImageObject","url":"https://tripdev.com/images/tripdev-logo.svg"}},{"@type":"WebSite","@id":"https://tripdev.com/#website","name":"TripDev","alternateName":["tripdev.com","TripDev — Building and traveling in the AI era"],"url":"https://tripdev.com/","description":"A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.","publisher":{"@id":"https://tripdev.com/#organization"},"inLanguage":"en"}]}</script>
+<style>
+.tripdev-ad-rail{display:none;overflow:hidden}
+@media (min-width:1520px){
+  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
+}
+@media (min-width:1760px){
+  .tripdev-ad-rail{width:160px}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
+}
+.tripdev-ad-rail ins{display:block;width:100%;height:600px}
+.tripdev-ad-bottom{margin:24px 0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script></head>
 
 
 <body>
@@ -339,10 +339,22 @@ var PIC = (function () {
     if (!qs) return out;
     var p = new URLSearchParams(qs.charAt(0) === '?' ? qs.slice(1) : qs);
     var d = (p.get('d') || '').split(',').map(Number);
+    var altDims = !validDims(d) && p.get('l') && p.get('h');
     if (validDims(d)) out.dims = d;
+    else if (altDims) {
+      var alt = [Number(p.get('l')), Number(p.get('w')), Number(p.get('h'))];
+      if (validDims(alt)) out.dims = alt;
+    }
     if (p.get('u') === 'in' || p.get('u') === 'cm') out.unit = p.get('u');
-    var w = Number(p.get('w'));
-    if (p.get('w') && isFinite(w) && w > 0 && w <= 100) out.weightKg = w;
+    // Canonical: w is the weight, in wu units (kg unless wu=lb).
+    // Alternate l/w/h format: w is the middle side, kg is the weight.
+    var wRaw = altDims ? p.get('kg') : (p.get('kg') || p.get('w'));
+    var w = Number(wRaw);
+    out.weightUnit = (!altDims && !p.get('kg') && p.get('wu') === 'lb') ? 'lb' : 'kg';
+    if (wRaw && isFinite(w) && w > 0 && w <= 220) {
+      out.weightKg = out.weightUnit === 'lb' ? w * 0.45359237 : w;
+      if (out.weightKg > 100) delete out.weightKg;
+    }
     var a = (p.get('a') || '').split(',').filter(Boolean);
     if (a.length) out.airlines = a;
     return out;
@@ -386,7 +398,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PIC;
     }
     var wRaw = $('pic-w').value === '' ? null : Number($('pic-w').value);
     var wKg = (wRaw != null && isFinite(wRaw) && wRaw > 0) ? ($('pic-wunit').value === 'lb' ? wRaw * 0.45359237 : wRaw) : null;
-    return { cm: cm, wKg: wKg, unit: unit };
+    return { cm: cm, wKg: wKg, unit: unit, wRaw: wRaw, wUnit: $('pic-wunit').value };
   }
   var VERDICT = {
     'pass-free': ['PASS — free bag', '#0b6e63'],
@@ -448,8 +460,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PIC;
     });
     res.innerHTML = html + '</tbody></table>';
   }
-  ['pic-d1','pic-d2','pic-d3'].forEach(function (id) {
-    $(id).addEventListener('input', function () { canonicalCm = null; update(); });
+  ['pic-d1','pic-d2','pic-d3'].forEach(function (id, i) {
+    $(id).addEventListener('input', function () {
+      // Update only the edited side's canonical cm; the other sides keep
+      // their exact canonical values instead of being re-derived from the
+      // rounded inch display (20 cm shown as 7.9 in must not become 20.1).
+      var v = Number($(id).value);
+      if (canonicalCm && isFinite(v) && v > 0) {
+        canonicalCm[i] = PIC.toCm(v, $('pic-unit').value);
+      }
+      // Invalid/empty edit: keep the canonical values so re-typing the
+      // side does not re-derive the untouched sides from rounded display.
+      update();
+    });
   });
   $('pic-w').addEventListener('input', update);
   ['pic-wunit'].forEach(function (id) { $(id).addEventListener('change', update); });
@@ -474,8 +497,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PIC;
   box.addEventListener('change', update);
   $('pic-share').addEventListener('click', function () {
     var bag = readBag(); if (!bag) return;
-    var q = '?d=' + bag.cm.map(function (v) { return fmt(v); }).join(',') + '&u=cm';
-    if (bag.wKg != null) q += '&w=' + fmt(bag.wKg);
+    var q = '?d=' + bag.cm.map(function (v) { return Math.round(v * 100) / 100; }).join(',') + '&u=' + bag.unit;
+    if (bag.wKg != null) q += '&w=' + (Math.round(bag.wRaw * 100) / 100) + '&wu=' + bag.wUnit;
     var sel = selected();
     if (sel.length) q += '&a=' + sel.map(function (a) { return a.id; }).join(',');
     var url = location.origin + location.pathname + q;
@@ -496,7 +519,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PIC;
     $('pic-unit').value = unit;
     ['pic-d1','pic-d2','pic-d3'].forEach(function (id, i) { $(id).value = fmt(PIC.fromCm(init.dims[i], unit)); });
   }
-  if (init.weightKg) { $('pic-w').value = fmt(init.weightKg); $('pic-wunit').value = 'kg'; }
+  if (init.weightKg) {
+    $('pic-wunit').value = init.weightUnit || 'kg';
+    $('pic-w').value = fmt(init.weightUnit === 'lb' ? init.weightKg / 0.45359237 : init.weightKg);
+  }
   if (init.airlines) document.querySelectorAll('.pic-a').forEach(function (c) { c.checked = init.airlines.indexOf(c.value) >= 0; });
   update();
 })();
