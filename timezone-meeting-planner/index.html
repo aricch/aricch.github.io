@@ -1,0 +1,974 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <title>Time Zone Meeting Planner and Jet Lag Calculator | TripDev</title>
+  <meta name="author" content="top tier human">
+  
+  <meta name="description" content="Find a meeting time that works across 2–6 cities — daylight saving handled correctly for the exact date, working and sleep hours coloured per person, best three slots ranked, invite text and a share link that opens on the same answer. Plus a jet lag planner: days to adjust and a day-by-day sleep and light plan. Runs in your browser using IANA time zone data.">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <meta property="og:title" content="Time Zone Meeting Planner and Jet Lag Calculator"/>
+  <meta property="og:site_name" content="TripDev"/>
+
+  
+    <meta property="og:image" content=""/>
+  
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/tripdev-logo.svg">
+  <meta name="theme-color" content="#eef6f5">
+  
+    <link rel="alternate" href="/atom.xml" title="TripDev" type="application/atom+xml"><link rel="alternate" href="/rss2.xml" title="TripDev" type="application/rss+xml">
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+
+<meta name="generator" content="Hexo 8.1.0">
+<style>
+.tripdev-ad-rail{display:none}
+@media (min-width:1520px){
+  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
+}
+@media (min-width:1760px){
+  .tripdev-ad-rail{width:160px}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
+}
+.tripdev-ad-rail ins{display:block;width:100%;height:600px}
+.tripdev-ad-bottom{margin:24px 0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>  <link rel="canonical" href="https://tripdev.com/timezone-meeting-planner/">
+
+<style>
+:root{
+  --td-navy:#102a43;
+  --td-navy-2:#163a5c;
+  --td-teal:#0d9488;
+  --td-teal-dark:#0b7285;
+  --td-amber:#f59e0b;
+  --td-ink:#243b53;
+  --td-body:#334e68;
+  --td-muted:#627d98;
+  --td-border:#dbe4ea;
+  --td-card-shadow:0 10px 30px rgba(16,42,67,.08);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 420px at 15% -80px, rgba(13,148,136,.14), rgba(13,148,136,0) 60%),
+    radial-gradient(900px 420px at 85% -80px, rgba(16,42,67,.12), rgba(16,42,67,0) 60%),
+    linear-gradient(180deg,#e9eff3 0,#f3f5f7 460px);
+  color:var(--td-body);
+  font-size:15px;
+}
+::selection{background:rgba(13,148,136,.28)}
+a{color:var(--td-teal-dark)}
+a:hover{color:var(--td-teal);text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid rgba(245,158,11,.65);outline-offset:2px}
+
+/* ---- Brand header bar ---- */
+#header{
+  position:static;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  box-sizing:border-box;
+  margin:22px auto 34px;padding:16px 22px;
+  background:linear-gradient(120deg,#ffffff 0%,#eef6f5 60%,#e7f0f4 130%);
+  border:1px solid #cfdee6;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(16,42,67,.13);
+  text-shadow:none;
+}
+#header .alignleft{float:none;display:flex;align-items:center;gap:14px;min-width:0}
+.tripdev-logo{flex:0 0 auto;line-height:0;border-radius:13px}
+.tripdev-logo img{width:52px;height:52px;border-radius:13px;box-shadow:0 6px 16px rgba(16,42,67,.25)}
+#header h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+#header h1 a{color:var(--td-navy)}
+#header h1 a:hover{color:var(--td-teal-dark);text-decoration:none}
+#header h2{margin-top:5px;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.02em}
+#header h2 a{color:#0f766e}
+#header h2 a:hover{color:var(--td-navy);text-decoration:none}
+#header #main-nav{float:none;font-family:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1}
+#header #main-nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+#header #main-nav li{float:none;margin:0}
+#header #main-nav a{
+  display:inline-block;padding:9px 14px;border-radius:999px;
+  color:#33566e;font-size:14.5px;font-weight:700;letter-spacing:.01em;
+  transition:background .15s ease,color .15s ease;
+}
+#header #main-nav a:hover{background:#e0eeeb;color:var(--td-navy);text-decoration:none}
+#header #main-nav a.tripdev-nav-active{background:var(--td-teal);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.35)}
+#header #main-nav a.tripdev-nav-active:hover{background:#0f766e;color:#fff}
+
+/* ---- Cards, articles, sidebar ---- */
+article,#sidebar .widget{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);
+}
+article header .title{font-weight:750;letter-spacing:-.01em}
+article header .title a{color:var(--td-navy)}
+article header .title a:hover{color:var(--td-teal-dark)}
+article header time{color:var(--td-teal);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.82em}
+article .entry{font-size:15.5px;line-height:1.75;color:var(--td-body)}
+article .entry h1,article .entry h2{color:var(--td-navy);font-weight:750;border-bottom:2px solid rgba(13,148,136,.25)}
+article .entry h3,article .entry h4{color:var(--td-navy);font-weight:700}
+article .entry blockquote{
+  border:none;border-left:4px solid var(--td-amber);background:#fffaf0;
+  padding:14px 22px;text-align:left;border-radius:0 12px 12px 0;
+}
+article footer{border-top:1px solid var(--td-border)}
+article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
+#sidebar .widget .title{
+  color:var(--td-navy);font-weight:750;font-size:1.02em;
+  border-bottom:1px solid var(--td-border);position:relative;padding-left:34px;
+}
+#sidebar .widget .title:before{
+  content:"";position:absolute;left:20px;top:50%;transform:translateY(-50%);
+  width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--td-teal),var(--td-amber));
+}
+#sidebar .widget .entry{font-size:.95em}
+#sidebar .search input{
+  border:1px solid var(--td-border);border-radius:12px;padding:12px 15px;
+  box-shadow:var(--td-card-shadow);color:var(--td-ink);
+}
+#sidebar .search input:focus{border-color:var(--td-teal);outline:none;box-shadow:0 0 0 3px rgba(13,148,136,.22)}
+#pagination a{border-radius:10px;background:#fff;border:1px solid var(--td-border);color:var(--td-navy);font-weight:700;box-shadow:var(--td-card-shadow)}
+#pagination a:hover{background:var(--td-navy);color:#fff}
+
+/* ---- Comments card (match article cards) ---- */
+#comment{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);padding:22px 26px;margin-bottom:34px;
+}
+#comment .title{color:var(--td-navy);font-weight:750;font-size:1.25em;margin-bottom:12px}
+
+/* ---- Footer ---- */
+#footer{
+  box-sizing:border-box;margin:8px auto 44px;padding:20px 24px;
+  background:linear-gradient(120deg,#eef6f5,#e7f0f4);
+  border:1px solid #cfdee6;
+  border-radius:16px;color:#486581;text-align:center;text-shadow:none;
+  box-shadow:0 10px 26px rgba(16,42,67,.10);
+}
+#footer a{color:var(--td-navy);font-weight:700}
+.tripdev-footer-main{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px;text-align:left;padding:6px 6px 18px}
+.tripdev-footer-brandline{display:flex;align-items:center;gap:10px;color:var(--td-navy);font-size:1.2em;font-weight:800}
+.tripdev-footer-brandline img{width:34px;height:34px;border-radius:9px}
+.tripdev-footer-tagline{margin-top:2px;color:var(--td-teal-dark);font-weight:650}
+.tripdev-footer-desc{margin:10px 0 0;color:var(--td-muted);line-height:1.6;max-width:42ch}
+.tripdev-footer-col h4{margin:2px 0 12px;font-size:.82em;letter-spacing:.12em;text-transform:uppercase;color:var(--td-muted)}
+.tripdev-footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.tripdev-footer-col a{color:var(--td-body);font-weight:600;text-decoration:none}
+.tripdev-footer-col a:hover{color:var(--td-teal);text-decoration:underline}
+.tripdev-footer-bottom{border-top:1px solid var(--td-border);padding:16px 6px 2px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;color:var(--td-muted);font-size:.92em;text-align:left}
+.tripdev-footer-bottom a{color:var(--td-teal-dark);font-weight:650;text-decoration:none}
+.tripdev-footer-bottom a:hover{text-decoration:underline}
+@media screen and (max-width:760px){
+  .tripdev-footer-main{grid-template-columns:1fr;gap:20px}
+  .tripdev-footer-bottom{flex-direction:column;gap:4px}
+}
+/* ---- Small screens ---- */
+@media screen and (max-width:760px){
+  #header{flex-direction:column;align-items:flex-start;gap:14px;padding:16px 18px;top:8px;border-radius:16px}
+  #header h1{font-size:29px}
+  .tripdev-logo img{width:44px;height:44px}
+  #header #main-nav a{padding:8px 11px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #header #main-nav a{transition:none}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tripdev.com/#organization","name":"TripDev","url":"https://tripdev.com/","logo":{"@type":"ImageObject","url":"https://tripdev.com/images/tripdev-logo.svg"}},{"@type":"WebSite","@id":"https://tripdev.com/#website","name":"TripDev","alternateName":["tripdev.com","TripDev — Building and traveling in the AI era"],"url":"https://tripdev.com/","description":"A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.","publisher":{"@id":"https://tripdev.com/#organization"},"inLanguage":"en"}]}</script></head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft"><a class="tripdev-logo" href="/" aria-label="TripDev home"><img src="/images/tripdev-logo.svg" alt="TripDev logo" width="52" height="52"></a>
+  <h1><a href="/">TripDev</a></h1>
+  <h2><a href="/">Building and traveling in the AI era</a></h2>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/">Home</a></li>
+    
+      
+    
+      <li><a href="/build/">Build</a></li>
+    
+      <li><a href="/travel/">Travel</a></li>
+    
+      <li><a href="/think/">Think</a></li>
+    
+      <li><a href="/tools/">Tools</a></li>
+    
+      <li><a href="/about/">About</a></li>
+    
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div id="content" class="inner">
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="page-" class="h-entry page" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">Time Zone Meeting Planner and Jet Lag Calculator</h1>
+  
+
+    </header>
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p>You are in Lisbon this month, the client is in New York, and the team is in Singapore. There is no hour that is 9-to-5 for all three — so the real question is which slot hurts nobody, and whether the pain rotates fairly. This planner answers that for a specific date, with daylight saving time (DST) computed for that date in every city, not from a fixed offset table. Pick 2–6 cities, and it ranks the best three slots, colours each person’s local time as working, shoulder or sleep hours, and gives you invite text plus a share link that opens on exactly the same view and conclusion — the recipient does not have to touch anything. The second tab is a jet lag planner for the flight that moves you between those cities. Everything runs in your browser; the share link carries only cities, dates and hours.</p>
+<div id="tzp" style="margin:1.5rem 0;padding:1.25rem 1.5rem;border:1px solid #cfe3e0;border-radius:12px;background:#f4faf9;">
+<p style="margin:0 0 .75rem;">
+<button type="button" id="tzp-tab-meeting" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;">Meeting planner</button>
+<button type="button" id="tzp-tab-jetlag" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;">Jet lag planner</button>
+</p>
+<div id="tzp-meeting">
+<p style="margin:0 0 .5rem;font-weight:700;color:#123a4d;">Who is joining? (2–6 cities)</p>
+<div id="tzp-cities"></div>
+<p style="margin:0 0 .75rem;"><button type="button" id="tzp-add" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;">+ Add a city</button></p>
+<p style="margin:0 0 .5rem;">
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Date <input type="date" id="tzp-date" style="max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Duration (min) <input type="number" id="tzp-dur" value="60" min="15" max="480" step="15" style="width:6rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Working hours <input type="number" id="tzp-ws" value="9" min="0" max="23" step="1" style="width:4.5rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"> to
+<input type="number" id="tzp-we" value="17" min="1" max="24" step="1" style="width:4.5rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+</p>
+<p id="tzp-conclusion" style="margin:0 0 .75rem;font-weight:600;color:#123a4d;"></p>
+<div id="tzp-slots" style="overflow-x:auto;margin:0 0 .75rem;"></div>
+<p style="margin:0;">
+<button type="button" id="tzp-invite" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;">Copy invite text (best slot)</button>
+<button type="button" id="tzp-share" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;">Copy share link</button>
+</p>
+</div>
+<div id="tzp-jetlag" style="display:none;">
+<p style="margin:0 0 .5rem;">
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Flying from <select id="tzp-jf" style="max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></select></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Flying to <select id="tzp-jt" style="max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></select></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Arrival date <input type="date" id="tzp-jd" style="max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+</p>
+<p style="margin:0 0 .5rem;">
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Usual sleep <input type="time" id="tzp-js" value="23:00" style="max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Usual wake <input type="time" id="tzp-jw" value="07:00" style="max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+</p>
+<p id="tzp-jconclusion" style="margin:0 0 .75rem;font-weight:600;color:#123a4d;"></p>
+<div id="tzp-jplan" style="overflow-x:auto;margin:0 0 .75rem;"></div>
+<p style="margin:0;"><button type="button" id="tzp-jshare" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;">Copy share link</button></p>
+</div>
+<p id="tzp-note" style="margin:.5rem 0 0;font-size:.9rem;word-break:break-all;"></p>
+</div>
+
+<script>
+var TZP = (function () {
+  'use strict';
+  // City presets: id, label, IANA zone. All offset/DST math comes from the
+  // browser's Intl implementation of the IANA time zone database — no
+  // hand-maintained offset table that can go stale.
+  var CITIES = [
+    ['los-angeles','Los Angeles','America/Los_Angeles'],
+    ['san-francisco','San Francisco','America/Los_Angeles'],
+    ['denver','Denver','America/Denver'],
+    ['chicago','Chicago','America/Chicago'],
+    ['new-york','New York','America/New_York'],
+    ['toronto','Toronto','America/Toronto'],
+    ['mexico-city','Mexico City','America/Mexico_City'],
+    ['sao-paulo','São Paulo','America/Sao_Paulo'],
+    ['santiago','Santiago','America/Santiago'],
+    ['london','London','Europe/London'],
+    ['lisbon','Lisbon','Europe/Lisbon'],
+    ['berlin','Berlin','Europe/Berlin'],
+    ['paris','Paris','Europe/Paris'],
+    ['madrid','Madrid','Europe/Madrid'],
+    ['athens','Athens','Europe/Athens'],
+    ['istanbul','Istanbul','Europe/Istanbul'],
+    ['cairo','Cairo','Africa/Cairo'],
+    ['lagos','Lagos','Africa/Lagos'],
+    ['johannesburg','Johannesburg','Africa/Johannesburg'],
+    ['nairobi','Nairobi','Africa/Nairobi'],
+    ['dubai','Dubai','Asia/Dubai'],
+    ['karachi','Karachi','Asia/Karachi'],
+    ['mumbai','Mumbai','Asia/Kolkata'],
+    ['kathmandu','Kathmandu','Asia/Kathmandu'],
+    ['dhaka','Dhaka','Asia/Dhaka'],
+    ['bangkok','Bangkok','Asia/Bangkok'],
+    ['singapore','Singapore','Asia/Singapore'],
+    ['hong-kong','Hong Kong','Asia/Hong_Kong'],
+    ['shanghai','Shanghai','Asia/Shanghai'],
+    ['taipei','Taipei','Asia/Taipei'],
+    ['tokyo','Tokyo','Asia/Tokyo'],
+    ['seoul','Seoul','Asia/Seoul'],
+    ['perth','Perth','Australia/Perth'],
+    ['sydney','Sydney','Australia/Sydney'],
+    ['auckland','Auckland','Pacific/Auckland'],
+    ['honolulu','Honolulu','Pacific/Honolulu'],
+    ['anchorage','Anchorage','America/Anchorage'],
+    ['reykjavik','Reykjavík','Atlantic/Reykjavik'],
+    ['moscow','Moscow','Europe/Moscow'],
+    ['jerusalem','Jerusalem','Asia/Jerusalem']
+  ].map(function (c) { return { id: c[0], name: c[1], tz: c[2] }; });
+  var BY_ID = {};
+  CITIES.forEach(function (c) { BY_ID[c.id] = c; });
+
+  function clampNum(v, lo, hi, dflt) {
+    var n = Number(v);
+    if (!isFinite(n)) return dflt;
+    return Math.min(hi, Math.max(lo, n));
+  }
+  function validDateStr(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    var p = s.split('-').map(Number);
+    if (p[0] < 2000 || p[0] > 2100) return false;
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    return d.getUTCFullYear() === p[0] && d.getUTCMonth() === p[1] - 1 && d.getUTCDate() === p[2];
+  }
+  function sanitizeCities(ids) {
+    var out = [], seen = {};
+    (Array.isArray(ids) ? ids : []).forEach(function (id) {
+      if (BY_ID[id] && !seen[id] && out.length < 6) { seen[id] = 1; out.push(id); }
+    });
+    return out;
+  }
+
+  var fmtCache = {};
+  function parts(tz, ms) {
+    var f = fmtCache[tz];
+    if (!f) {
+      f = fmtCache[tz] = new Intl.DateTimeFormat('en-US', {
+        timeZone: tz, hourCycle: 'h23', weekday: 'short',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+    }
+    var o = {};
+    f.formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; });
+    return {
+      year: +o.year, month: +o.month, day: +o.day,
+      hour: (+o.hour) % 24, minute: +o.minute, second: +o.second,
+      weekday: o.weekday
+    };
+  }
+  // UTC offset in minutes for a zone at an instant, DST included.
+  function offsetMinutes(tz, ms) {
+    var p = parts(tz, ms);
+    var wall = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+    return Math.round((wall - Math.floor(ms / 1000) * 1000) / 60000);
+  }
+  function local(tz, ms) {
+    var p = parts(tz, ms);
+    p.offsetMin = offsetMinutes(tz, ms);
+    p.hourFloat = p.hour + p.minute / 60;
+    p.weekend = (p.weekday === 'Sat' || p.weekday === 'Sun');
+    return p;
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtTime(p) { return pad(p.hour) + ':' + pad(p.minute); }
+  function fmtOffset(min) {
+    var s = min < 0 ? '-' : '+', a = Math.abs(min);
+    return 'UTC' + s + pad(Math.floor(a / 60)) + ':' + pad(a % 60);
+  }
+  function fmtHourFloat(h) {
+    h = ((h % 24) + 24) % 24;
+    var hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+    if (mm === 60) { hh = (hh + 1) % 24; mm = 0; }
+    return pad(hh) + ':' + pad(mm);
+  }
+
+  // work: inside [ws,we); sleep: 23:00-07:00; shoulder: the rest.
+  function classify(hourFloat, ws, we) {
+    var h = ((hourFloat % 24) + 24) % 24;
+    if (h >= ws && h < we) return 'work';
+    if (h >= 23 || h < 7) return 'sleep';
+    return 'shoulder';
+  }
+  function penalty(cls) { return cls === 'work' ? 0 : cls === 'shoulder' ? 2 : 10; }
+
+  function normalizeWork(ws, we) {
+    ws = clampNum(ws, 0, 23, 9); we = clampNum(we, 1, 24, 17);
+    if (we <= ws) { ws = 9; we = 17; }
+    return [ws, we];
+  }
+
+  // Scan every 30 min of the chosen UTC date. A full 24 h scan covers every
+  // combination of local times; each city's local date may differ by a day
+  // and is reported per city, which is exactly the date-line case.
+  function bestSlots(dateStr, cityIds, durMin, ws, we) {
+    var ids = sanitizeCities(cityIds);
+    if (!validDateStr(dateStr) || ids.length < 2) return [];
+    durMin = clampNum(durMin, 15, 480, 60);
+    var w = normalizeWork(ws, we); ws = w[0]; we = w[1];
+    var p = dateStr.split('-').map(Number);
+    var base = Date.UTC(p[0], p[1] - 1, p[2]);
+    var slots = [];
+    for (var i = 0; i < 48; i++) {
+      var ms = base + i * 30 * 60000;
+      var score = 0, rows = ids.map(function (id) {
+        var c = BY_ID[id], s = local(c.tz, ms), e = local(c.tz, ms + durMin * 60000);
+        var clsS = classify(s.hourFloat, ws, we);
+        var clsE = classify(e.hourFloat === 0 ? 24 : e.hourFloat - 0.001, ws, we);
+        var pen = penalty(clsS) + penalty(clsE) / 2 + (s.weekend ? 4 : 0);
+        score += pen;
+        return { id: id, name: c.name, tz: c.tz, start: s, end: e, cls: clsS, weekend: s.weekend };
+      });
+      slots.push({ ms: ms, score: score, rows: rows });
+    }
+    slots.sort(function (a, b) { return a.score - b.score || a.ms - b.ms; });
+    var picked = [];
+    slots.forEach(function (s) {
+      if (picked.length >= 3) return;
+      var far = picked.every(function (q) {
+        var d = Math.abs(q.ms - s.ms); return Math.min(d, 86400000 - d) >= 2 * 3600000;
+      });
+      if (far) picked.push(s);
+    });
+    for (var j = 0; picked.length < 3 && j < slots.length; j++) {
+      if (picked.indexOf(slots[j]) < 0) picked.push(slots[j]);
+    }
+    return picked.sort(function (a, b) { return a.score - b.score || a.ms - b.ms; });
+  }
+
+  function verdict(slot) {
+    if (!slot) return '';
+    var sleep = slot.rows.filter(function (r) { return r.cls === 'sleep'; }).length;
+    var work = slot.rows.filter(function (r) { return r.cls === 'work'; }).length;
+    if (sleep === 0 && work === slot.rows.length) return 'Everyone is inside working hours.';
+    if (sleep === 0) return 'Nobody is in sleep hours; ' + work + ' of ' + slot.rows.length + ' inside working hours.';
+    return sleep + ' of ' + slot.rows.length + ' would be in sleep hours (23:00–07:00 local) — no slot on this date avoids that; consider rotating the pain or going async.';
+  }
+
+  function inviteText(slot, durMin, url) {
+    if (!slot) return '';
+    var lines = ['Meeting proposal (' + durMin + ' min):'];
+    slot.rows.forEach(function (r) {
+      lines.push('- ' + r.name + ': ' + r.start.weekday + ' ' + r.start.year + '-' + pad(r.start.month) + '-' + pad(r.start.day) +
+        ' ' + fmtTime(r.start) + '–' + fmtTime(r.end) + ' (' + fmtOffset(r.start.offsetMin) + ')');
+    });
+    lines.push('UTC: ' + new Date(slot.ms).toISOString().slice(0, 16).replace('T', ' ') + '–' +
+      new Date(slot.ms + durMin * 60000).toISOString().slice(11, 16));
+    if (url) lines.push('Check other slots: ' + url);
+    return lines.join('\n');
+  }
+
+  // Jet lag: rule-of-thumb model, labelled as such on the page.
+  // diff>0: destination clock ahead (eastward), body must advance.
+  // Adjustment pace assumption: ~1 h/day eastward, ~1.5 h/day westward.
+  function jetLag(fromId, toId, dateStr, sleepStart, wake) {
+    if (!BY_ID[fromId] || !BY_ID[toId] || !validDateStr(dateStr)) return null;
+    sleepStart = clampNum(sleepStart, 0, 23.99, 23);
+    wake = clampNum(wake, 0, 23.99, 7);
+    var p = dateStr.split('-').map(Number);
+    var ms = Date.UTC(p[0], p[1] - 1, p[2], 12);
+    var offFrom = offsetMinutes(BY_ID[fromId].tz, ms);
+    var offTo = offsetMinutes(BY_ID[toId].tz, ms);
+    var diffH = (offTo - offFrom) / 60;
+    while (diffH > 12) diffH -= 24;
+    while (diffH <= -12) diffH += 24;
+    var dir = diffH > 0.25 ? 'east' : diffH < -0.25 ? 'west' : 'none';
+    var pace = dir === 'east' ? 1 : 1.5;
+    var days = dir === 'none' ? 0 : Math.max(1, Math.ceil(Math.abs(diffH) / pace));
+    var sleepLen = ((wake - sleepStart) % 24 + 24) % 24 || 8;
+    var rows = [];
+    for (var d = 0; d <= days; d++) {
+      var frac = days === 0 ? 1 : d / days;
+      // Body-clock sleep start expressed in destination time, easing to target.
+      var start = sleepStart + diffH * (1 - frac);
+      rows.push({
+        day: d,
+        sleepStart: fmtHourFloat(start),
+        wake: fmtHourFloat(start + sleepLen),
+        light: dir === 'east'
+          ? 'Bright light in the morning; dim light / sunglasses in the late afternoon and evening.'
+          : dir === 'west'
+            ? 'Bright light in the late afternoon and evening; avoid bright light early in the morning.'
+            : 'Keep your normal light and sleep routine.'
+      });
+    }
+    return {
+      from: BY_ID[fromId], to: BY_ID[toId], offFrom: offFrom, offTo: offTo,
+      diffH: diffH, direction: dir, days: days, rows: rows,
+      sleepStart: sleepStart, wake: wake
+    };
+  }
+
+  function encodeShare(s) {
+    var ids = sanitizeCities(s.cities);
+    var q = ['c=' + ids.join(',')];
+    if (validDateStr(s.date)) q.push('d=' + s.date);
+    q.push('dur=' + clampNum(s.dur, 15, 480, 60));
+    var w = normalizeWork(s.ws, s.we);
+    q.push('ws=' + w[0], 'we=' + w[1]);
+    if (s.tab === 'jetlag') q.push('tab=jetlag');
+    if (BY_ID[s.jf]) q.push('jf=' + s.jf);
+    if (BY_ID[s.jt]) q.push('jt=' + s.jt);
+    if (validDateStr(s.jd)) q.push('jd=' + s.jd);
+    q.push('js=' + clampNum(s.js, 0, 23.99, 23), 'jw=' + clampNum(s.jw, 0, 23.99, 7));
+    return q.join('&');
+  }
+  function decodeShare(qs) {
+    var out = { cities: [], date: null, dur: 60, ws: 9, we: 17, tab: 'meeting',
+      jf: 'new-york', jt: 'london', jd: null, js: 23, jw: 7 };
+    String(qs || '').replace(/^\?/, '').split('&').forEach(function (kv) {
+      var i = kv.indexOf('='); if (i < 0) return;
+      var k = kv.slice(0, i), v;
+      try { v = decodeURIComponent(kv.slice(i + 1)); } catch (e) { return; }
+      if (k === 'c') out.cities = sanitizeCities(v.split(','));
+      else if (k === 'd' && validDateStr(v)) out.date = v;
+      else if (k === 'dur') out.dur = clampNum(v, 15, 480, 60);
+      else if (k === 'ws') out.ws = clampNum(v, 0, 23, 9);
+      else if (k === 'we') out.we = clampNum(v, 1, 24, 17);
+      else if (k === 'tab' && (v === 'jetlag' || v === 'meeting')) out.tab = v;
+      else if (k === 'jf' && BY_ID[v]) out.jf = v;
+      else if (k === 'jt' && BY_ID[v]) out.jt = v;
+      else if (k === 'jd' && validDateStr(v)) out.jd = v;
+      else if (k === 'js') out.js = clampNum(v, 0, 23.99, 23);
+      else if (k === 'jw') out.jw = clampNum(v, 0, 23.99, 7);
+    });
+    var w = normalizeWork(out.ws, out.we); out.ws = w[0]; out.we = w[1];
+    if (out.cities.length < 2) out.cities = ['lisbon', 'new-york', 'singapore'];
+    return out;
+  }
+
+  return { CITIES: CITIES, BY_ID: BY_ID, offsetMinutes: offsetMinutes, local: local,
+    classify: classify, bestSlots: bestSlots, verdict: verdict, inviteText: inviteText,
+    jetLag: jetLag, encodeShare: encodeShare, decodeShare: decodeShare,
+    validDateStr: validDateStr, sanitizeCities: sanitizeCities,
+    fmtTime: fmtTime, fmtOffset: fmtOffset, fmtHourFloat: fmtHourFloat };
+})();
+
+(function(){
+ function el(id){return document.getElementById(id);}
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+ var st=TZP.decodeShare(window.location.search);
+ function today(){var d=new Date();function p(n){return (n<10?'0':'')+n;}
+   return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+ if(!st.date)st.date=today();
+ if(!st.jd)st.jd=st.date;
+ var cities=st.cities.slice();
+ function cityOptions(sel){
+   return TZP.CITIES.map(function(c){
+     return '<option value="'+c.id+'"'+(c.id===sel?' selected':'')+'>'+esc(c.name)+'</option>';}).join('');
+ }
+ function renderCityRows(){
+   el('tzp-cities').innerHTML=cities.map(function(id,i){
+     return '<p style="margin:0 0 .4rem;"><label style="display:inline-block;margin:0 .5rem .2rem 0;">City '+(i+1)+
+       ' <select data-tzp-city="'+i+'" style="max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;">'+
+       cityOptions(id)+'</select></label>'+
+       (cities.length>2?'<button type="button" data-tzp-remove="'+i+'" style="padding:.3rem .6rem;border:1px solid #b9d4d0;border-radius:8px;background:#fff;cursor:pointer;">Remove</button>':'')+'</p>';
+   }).join('');
+   Array.prototype.forEach.call(document.querySelectorAll('[data-tzp-city]'),function(s){
+     s.addEventListener('change',function(){cities[+s.getAttribute('data-tzp-city')]=s.value;update();});
+   });
+   Array.prototype.forEach.call(document.querySelectorAll('[data-tzp-remove]'),function(b){
+     b.addEventListener('click',function(){cities.splice(+b.getAttribute('data-tzp-remove'),1);renderCityRows();update();});
+   });
+   el('tzp-add').style.display=cities.length>=6?'none':'';
+ }
+ function state(){
+   return {cities:cities,date:el('tzp-date').value,dur:+el('tzp-dur').value,
+     ws:+el('tzp-ws').value,we:+el('tzp-we').value,
+     tab:el('tzp-jetlag').style.display==='none'?'meeting':'jetlag',
+     jf:el('tzp-jf').value,jt:el('tzp-jt').value,jd:el('tzp-jd').value,
+     js:timeToH(el('tzp-js').value,23),jw:timeToH(el('tzp-jw').value,7)};
+ }
+ function timeToH(v,d){var m=/^(\d{1,2}):(\d{2})$/.exec(v||'');return m?(+m[1])+(+m[2])/60:d;}
+ function hToTime(h){return TZP.fmtHourFloat(h);}
+ function shareUrl(){return window.location.origin+window.location.pathname+'?'+TZP.encodeShare(state());}
+ var COLORS={work:'#dcf2e3',shoulder:'#fdf0d5',sleep:'#f6dcdc'};
+ var LABELS={work:'working hours',shoulder:'shoulder (early/late)',sleep:'sleep hours'};
+ var best=null;
+ function update(){
+   var s=state();
+   var slots=TZP.bestSlots(s.date,cities,s.dur,s.ws,s.we);
+   best=slots[0]||null;
+   if(!best){el('tzp-conclusion').textContent='Pick a valid date and at least two cities.';
+     el('tzp-slots').innerHTML='';}
+   else{
+     el('tzp-conclusion').textContent='Best slot: '+best.rows.map(function(r){
+       return r.name+' '+r.start.weekday+' '+TZP.fmtTime(r.start);}).join(' · ')+'. '+TZP.verdict(best);
+     el('tzp-slots').innerHTML=slots.map(function(slot,i){
+       var rows=slot.rows.map(function(r){
+         return '<tr><td style="padding:.35rem .6rem;border:1px solid #d7e6e3;">'+esc(r.name)+'</td>'+
+           '<td style="padding:.35rem .6rem;border:1px solid #d7e6e3;">'+r.start.weekday+' '+r.start.year+'-'+
+             (r.start.month<10?'0':'')+r.start.month+'-'+(r.start.day<10?'0':'')+r.start.day+'</td>'+
+           '<td style="padding:.35rem .6rem;border:1px solid #d7e6e3;background:'+COLORS[r.cls]+';">'+
+             TZP.fmtTime(r.start)+'–'+TZP.fmtTime(r.end)+'</td>'+
+           '<td style="padding:.35rem .6rem;border:1px solid #d7e6e3;">'+TZP.fmtOffset(r.start.offsetMin)+'</td>'+
+           '<td style="padding:.35rem .6rem;border:1px solid #d7e6e3;">'+LABELS[r.cls]+(r.weekend?' · weekend':'')+'</td></tr>';
+       }).join('');
+       return '<p style="margin:.75rem 0 .35rem;font-weight:700;color:#123a4d;">#'+(i+1)+' — '+
+         new Date(slot.ms).toISOString().slice(0,16).replace('T',' ')+' UTC</p>'+
+         '<table style="border-collapse:collapse;min-width:32rem;"><thead><tr>'+
+         ['City','Local date','Local time','Offset',''].map(function(h){
+           return '<th style="padding:.35rem .6rem;border:1px solid #d7e6e3;text-align:left;background:#e8f3f1;">'+h+'</th>';}).join('')+
+         '</tr></thead><tbody>'+rows+'</tbody></table>';
+     }).join('');
+   }
+   updateJetlag(s);
+ }
+ function updateJetlag(s){
+   var j=TZP.jetLag(s.jf,s.jt,s.jd,s.js,s.jw);
+   if(!j){el('tzp-jconclusion').textContent='Pick two cities and a valid arrival date.';
+     el('tzp-jplan').innerHTML='';return;}
+   if(j.direction==='none'){
+     el('tzp-jconclusion').textContent=j.from.name+' → '+j.to.name+': no clock change on that date ('+
+       TZP.fmtOffset(j.offTo)+'). No jet-lag adjustment needed; travel fatigue is another matter.';
+     el('tzp-jplan').innerHTML='';return;
+   }
+   el('tzp-jconclusion').textContent=j.from.name+' ('+TZP.fmtOffset(j.offFrom)+') → '+j.to.name+' ('+
+     TZP.fmtOffset(j.offTo)+'): clocks move '+(j.diffH>0?'+':'')+j.diffH+' h ('+
+     (j.direction==='east'?'eastward, body clock must advance':'westward, body clock must delay')+
+     '). Rule-of-thumb adjustment: about '+j.days+' day'+(j.days===1?'':'s')+
+     '. This is an experience-based estimate, not medical advice.';
+   el('tzp-jplan').innerHTML='<table style="border-collapse:collapse;min-width:32rem;"><thead><tr>'+
+     ['Day','Target sleep (destination time)','Light','Also'].map(function(h){
+       return '<th style="padding:.35rem .6rem;border:1px solid #d7e6e3;text-align:left;background:#e8f3f1;">'+h+'</th>';}).join('')+
+     '</tr></thead><tbody>'+j.rows.map(function(r){
+       return '<tr><td style="padding:.35rem .6rem;border:1px solid #d7e6e3;">'+(r.day===0?'Arrival day':'Day +'+r.day)+'</td>'+
+         '<td style="padding:.35rem .6rem;border:1px solid #d7e6e3;">'+r.sleepStart+'–'+r.wake+'</td>'+
+         '<td style="padding:.35rem .6rem;border:1px solid #d7e6e3;">'+esc(r.light)+'</td>'+
+         '<td style="padding:.35rem .6rem;border:1px solid #d7e6e3;">'+
+           (r.day===0?'Set your watch on boarding; eat and sleep on destination time.':
+            'Meals and exercise on destination time; nap ≤30 min and not after mid-afternoon.')+'</td></tr>';
+     }).join('')+'</tbody></table>';
+ }
+ function copyText(t,msg){
+   function done(){el('tzp-note').textContent=msg;}
+   if(navigator.clipboard&&navigator.clipboard.writeText){
+     navigator.clipboard.writeText(t).then(done,function(){el('tzp-note').textContent=t;});
+   }else{el('tzp-note').textContent=t;}
+ }
+ function showTab(tab){
+   el('tzp-meeting').style.display=tab==='jetlag'?'none':'';
+   el('tzp-jetlag').style.display=tab==='jetlag'?'':'none';
+   el('tzp-tab-meeting').style.background=tab==='jetlag'?'#fff':'#dcf2e3';
+   el('tzp-tab-jetlag').style.background=tab==='jetlag'?'#dcf2e3':'#fff';
+ }
+ el('tzp-date').value=st.date;el('tzp-dur').value=st.dur;
+ el('tzp-ws').value=st.ws;el('tzp-we').value=st.we;
+ el('tzp-jf').innerHTML=cityOptions(st.jf);el('tzp-jt').innerHTML=cityOptions(st.jt);
+ el('tzp-jf').value=st.jf;el('tzp-jt').value=st.jt;
+ el('tzp-jd').value=st.jd;el('tzp-js').value=hToTime(st.js);el('tzp-jw').value=hToTime(st.jw);
+ renderCityRows();showTab(st.tab);update();
+ el('tzp-add').addEventListener('click',function(){
+   if(cities.length<6){cities.push('tokyo');renderCityRows();update();}});
+ ['tzp-date','tzp-dur','tzp-ws','tzp-we','tzp-jf','tzp-jt','tzp-jd','tzp-js','tzp-jw'].forEach(function(id){
+   el(id).addEventListener('change',update);el(id).addEventListener('input',update);});
+ el('tzp-tab-meeting').addEventListener('click',function(){showTab('meeting');});
+ el('tzp-tab-jetlag').addEventListener('click',function(){showTab('jetlag');});
+ el('tzp-invite').addEventListener('click',function(){
+   if(best)copyText(TZP.inviteText(best,state().dur,shareUrl()),'Invite text copied — paste it into chat or email.');});
+ el('tzp-share').addEventListener('click',function(){copyText(shareUrl(),'Share link copied: '+shareUrl());});
+ el('tzp-jshare').addEventListener('click',function(){copyText(shareUrl(),'Share link copied: '+shareUrl());});
+})();
+
+</script>
+
+<h2 id="How-to-read-the-result"><a href="#How-to-read-the-result" class="headerlink" title="How to read the result"></a>How to read the result</h2><p>Green is inside the working hours you set (default 09:00–17:00 local), amber is the shoulder — early morning or evening, usable if it rotates — and red is sleep hours, 23:00–07:00 local. The ranking penalises sleep heavily, shoulder lightly, and adds a weekend penalty per person whose local date falls on Saturday or Sunday. That last part matters across the date line: a Tuesday-afternoon slot in Auckland can still be Monday in Honolulu, and the table shows each city’s own local date so nobody has to guess which day “Tuesday” means.</p>
+<p>Worked example, the nomad triangle above: Lisbon, New York and Singapore on a June weekday. The best slot is 13:00 UTC — 14:00 in Lisbon, 09:00 in New York, 21:00 in Singapore. Two people are mid-workday and Singapore takes an evening call. There is no slot where all three are inside 09:00–17:00, and the planner says so instead of pretending otherwise; the honest options are rotating the evening slot between Singapore and New York, or making that sync async and keeping a shorter live slot for decisions.</p>
+<h2 id="DST-switch-dates-in-2027-IANA-time-zone-database"><a href="#DST-switch-dates-in-2027-IANA-time-zone-database" class="headerlink" title="DST switch dates in 2027 (IANA time zone database)"></a>DST switch dates in 2027 (IANA time zone database)</h2><p>Offsets on this page come from your browser’s implementation of the <a target="_blank" rel="noopener" href="https://www.iana.org/time-zones">IANA time zone database</a> — the same database behind most operating systems — evaluated at the exact date and hour, which is why the March and October mismatch weeks come out right. The 2027 transitions for the zones people trip over most:</p>
+<table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Clocks go forward</th>
+<th>Clocks go back</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>US Eastern (America&#x2F;New_York)</td>
+<td>Sun 14 Mar 2027, 02:00 → 03:00 (UTC−5 → −4)</td>
+<td>Sun 7 Nov 2027, 02:00 → 01:00</td>
+</tr>
+<tr>
+<td>US Pacific (America&#x2F;Los_Angeles)</td>
+<td>Sun 14 Mar 2027, 02:00 → 03:00 (UTC−8 → −7)</td>
+<td>Sun 7 Nov 2027, 02:00 → 01:00</td>
+</tr>
+<tr>
+<td>United Kingdom (Europe&#x2F;London)</td>
+<td>Sun 28 Mar 2027, 01:00 → 02:00 (UTC+0 → +1)</td>
+<td>Sun 31 Oct 2027, 02:00 → 01:00</td>
+</tr>
+<tr>
+<td>EU (Europe&#x2F;Berlin, Europe&#x2F;Paris)</td>
+<td>Sun 28 Mar 2027, 02:00 → 03:00 (UTC+1 → +2)</td>
+<td>Sun 31 Oct 2027, 03:00 → 02:00</td>
+</tr>
+<tr>
+<td>Australia, Sydney</td>
+<td>Sun 3 Oct 2027, 02:00 → 03:00 (UTC+10 → +11)</td>
+<td>Sun 4 Apr 2027, 03:00 → 02:00</td>
+</tr>
+<tr>
+<td>New Zealand (Pacific&#x2F;Auckland)</td>
+<td>Sun 26 Sep 2027, 02:00 → 03:00 (UTC+12 → +13)</td>
+<td>Sun 4 Apr 2027, 03:00 → 02:00</td>
+</tr>
+<tr>
+<td>Chile (America&#x2F;Santiago)</td>
+<td>Sat 4 Sep 2027, 24:00 → Sun 01:00 (UTC−4 → −3)</td>
+<td>Sat 3 Apr 2027, 24:00 → 23:00</td>
+</tr>
+</tbody></table>
+<p>Three traps hide in that table. First, the <strong>mismatch weeks</strong>: the US springs forward on 14 March 2027 but Europe not until 28 March, so London–New York is a 4-hour gap for those two weeks instead of the usual 5 — a recurring meeting set up in February silently shifts for one side. The same happens in autumn, in reverse order (Europe falls back 31 October, the US 7 November). Second, the <strong>southern hemisphere runs opposite</strong>: Sydney and Auckland are on daylight time in January and standard time in July, so a Sydney–London gap swings between 9 and 11 hours across the year. Third, some places never switch at all — Singapore, Tokyo, Shanghai, Dubai, most of Arizona — which means their gap to a DST city changes twice a year even though nothing changed at their end. Pick the actual meeting date above and all of this is already in the numbers; the table is for spotting why next month’s recurring slot moved.</p>
+<h2 id="Rules-for-scheduling-across-zones-without-burning-people-out"><a href="#Rules-for-scheduling-across-zones-without-burning-people-out" class="headerlink" title="Rules for scheduling across zones without burning people out"></a>Rules for scheduling across zones without burning people out</h2><ul>
+<li><strong>Rotate the pain.</strong> If one city always takes the 21:00 slot, that person quietly stops showing up. Alternate between the #1 and #2 slots above week to week, or move the meeting an hour each month.</li>
+<li><strong>Anchor in UTC in writing.</strong> Invite text from this page lists every local time plus UTC. “3pm my time” in a chat thread is how people miss meetings in mismatch weeks.</li>
+<li><strong>Protect sleep, flex the shoulder.</strong> An 08:00 or 18:30 start is a negotiation; a 02:00 start is a resignation letter with extra steps. If the best slot still puts someone in red, the meeting is too big or should be async.</li>
+<li><strong>Re-check recurring meetings at every DST switch.</strong> A series created in January can drift an hour in March for half the attendees. The dates in the table above are the ones to re-open this page.</li>
+<li><strong>Weekends are local.</strong> Friday 17:00 in Auckland is already Saturday nowhere, but Friday evening in Los Angeles is Saturday in Sydney. The per-city date column exists for this.</li>
+</ul>
+<h2 id="Jet-lag-what-the-planner-assumes-and-its-limits"><a href="#Jet-lag-what-the-planner-assumes-and-its-limits" class="headerlink" title="Jet lag: what the planner assumes, and its limits"></a>Jet lag: what the planner assumes, and its limits</h2><p>The jet lag tab uses a deliberately simple rule of thumb: the body clock shifts roughly <strong>1 hour per day eastward</strong> (clocks ahead, you must fall asleep earlier than your body wants) and about <strong>1.5 hours per day westward</strong> (clocks behind, staying up later is easier). Days to adjust is the clock difference divided by that pace, rounded up, and the day-by-day table eases your sleep window from home time to destination time at that pace, with light guidance to match: morning bright light and dim evenings when advancing eastward, late-afternoon&#x2F;evening light when delaying westward. Light is the strongest lever most travellers actually control; meal times, exercise and short early naps support it.</p>
+<p>Treat the output as a planning estimate, not a prediction and <strong>not medical advice</strong>. Individual variation is large — age, chronotype, sleep debt before the flight, alcohol, and how much daylight you actually get all move the real number by days. The model also ignores flight duration and arrival time of day, which matter: landing at 09:00 after a red-eye is not the same problem as landing at 21:00. If you take medication on a schedule, have a sleep disorder, or are travelling for something where impairment is dangerous, talk to a clinician rather than a web page. What the planner is good for is the decision before the trip: how many buffer days to leave before the first important meeting, and which direction of travel deserves them (eastward, almost always).</p>
+<h2 id="FAQ"><a href="#FAQ" class="headerlink" title="FAQ"></a>FAQ</h2><p><strong>Why is there no slot where everyone is in working hours?</strong><br>Because for combinations like New York + Singapore, or Los Angeles + Sydney, the working days barely overlap or do not overlap at all on the same local date. The planner ranks the least-bad options and labels who takes the shoulder or sleep slot, so the trade-off is explicit instead of hidden in a calendar invite.</p>
+<p><strong>Does it handle half-hour and 45-minute zones?</strong><br>Yes. Mumbai (UTC+5:30) and Kathmandu (UTC+5:45) are in the city list, and because offsets come from IANA data at the exact instant, odd offsets and historical changes are handled the same way as DST.</p>
+<p><strong>My city is not listed. What do I do?</strong><br>Pick the nearest listed city in the same time zone — the calculation only depends on the zone, not the city name. Phoenix is the classic exception to “same state, same zone”: Arizona does not observe DST, so use a no-DST city with the same offset for the date in question, or check the offset column against your phone.</p>
+<p><strong>Why did our recurring meeting move by an hour?</strong><br>Almost certainly a DST mismatch week: one side switched and the other had not yet (or never does). See the 2027 table above; re-open the share link with the new date to see the corrected local times.</p>
+<p><strong>Is the jet lag plan medical advice?</strong><br>No. It is an experience-based rule of thumb (about 1 h&#x2F;day eastward, 1.5 h&#x2F;day westward) turned into a sleep-and-light schedule. It does not know your health, medication or sleep history.</p>
+<p><strong>What does the share link contain?</strong><br>Only the cities, date, duration, working hours and jet-lag inputs — no names, no account, nothing tracked. Whoever opens it sees the same ranked slots and conclusion immediately.</p>
+<h2 id="Related-TripDev-tools-and-reading"><a href="#Related-TripDev-tools-and-reading" class="headerlink" title="Related TripDev tools and reading"></a>Related TripDev tools and reading</h2><p>Nomads plan dates as well as hours: the <a href="/schengen-calculator/">Schengen 90&#x2F;180 Calculator</a> counts rolling-window days the way border systems do, the <a href="/passport-validity-checker/">Passport Validity Checker</a> checks whether your passport is valid long enough for the next base, and the <a href="/esim-data-calculator/">eSIM Data Calculator</a> sizes the data plan for working from it. For the money side of a multi-country stretch, the <a href="/travel-money-fee-calculator/">Currency Exchange Fee Calculator</a> compares DCC, ATM and card costs over a whole trip. More in the <a href="/travel/">Travel column</a> and on the <a href="/tools/">Tools page</a>.</p>
+<p><em>One weekly email with hands-on tests and fine print worth knowing: <a target="_blank" rel="noopener" href="https://buttondown.com/tripdev">subscribe here</a>.</em></p>
+
+      
+    </div>
+    <footer>
+      
+        
+        
+      
+      <div class="clearfix"></div>
+    </footer>
+  </div>
+</article>
+
+
+<section id="comment">
+  <h1 class="title">Comments</h1>
+
+  
+      
+
+<script src="https://giscus.app/client.js" data-repo="aricch/aricch.github.io" data-repo-id="MDEwOlJlcG9zaXRvcnkxNzgyMDM5NTQ=" data-category="Announcements" data-category-id="DIC_kwDOCp8tMs4DOa4J" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="light" data-lang="en" crossorigin="anonymous" async></script>
+      
+  
+</section>
+<div class="tripdev-ad-bottom">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+  <div class="search">
+  <form action="//google.com/search" method="get" accept-charset="utf-8">
+    <input type="search" name="q" results="0" placeholder="Search">
+    <input type="hidden" name="as_sitesearch" value="tripdev.com">
+  </form>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Categories</h3>
+  <ul class="entry">
+  
+    <li><a href="/build/">Build</a><small>14</small></li>
+    <li><a href="/travel/">Travel</a><small>9</small></li>
+    <li><a href="/think/">Think</a><small>16</small></li>
+  
+    
+  
+    
+  
+  </ul>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Tags</h3>
+  <ul class="entry">
+  
+    <li><a href="/tags/3d/">3d</a><small>1</small></li>
+  
+    <li><a href="/tags/agents/">agents</a><small>2</small></li>
+  
+    <li><a href="/tags/ai/">ai</a><small>19</small></li>
+  
+    <li><a href="/tags/ai-agents/">ai-agents</a><small>1</small></li>
+  
+    <li><a href="/tags/ai-tools/">ai-tools</a><small>1</small></li>
+  
+    <li><a href="/tags/airlines/">airlines</a><small>1</small></li>
+  
+    <li><a href="/tags/automation/">automation</a><small>2</small></li>
+  
+    <li><a href="/tags/china/">china</a><small>1</small></li>
+  
+    <li><a href="/tags/computer-vision/">computer-vision</a><small>1</small></li>
+  
+    <li><a href="/tags/engineering/">engineering</a><small>1</small></li>
+  
+    <li><a href="/tags/entry-requirements/">entry-requirements</a><small>2</small></li>
+  
+    <li><a href="/tags/esim/">esim</a><small>1</small></li>
+  
+    <li><a href="/tags/etias/">etias</a><small>1</small></li>
+  
+    <li><a href="/tags/experiments/">experiments</a><small>6</small></li>
+  
+    <li><a href="/tags/fare-prediction/">fare-prediction</a><small>1</small></li>
+  
+    <li><a href="/tags/flights/">flights</a><small>1</small></li>
+  
+    <li><a href="/tags/future/">future</a><small>7</small></li>
+  
+    <li><a href="/tags/game-development/">game-development</a><small>1</small></li>
+  
+    <li><a href="/tags/gemini/">gemini</a><small>1</small></li>
+  
+    <li><a href="/tags/geo/">geo</a><small>2</small></li>
+  
+    <li><a href="/tags/github-pages/">github-pages</a><small>2</small></li>
+  
+    <li><a href="/tags/hexo/">hexo</a><small>1</small></li>
+  
+    <li><a href="/tags/hopper/">hopper</a><small>1</small></li>
+  
+    <li><a href="/tags/indie-dev/">indie-dev</a><small>3</small></li>
+  
+    <li><a href="/tags/local-ai/">local-ai</a><small>1</small></li>
+  
+    <li><a href="/tags/longform/">longform</a><small>4</small></li>
+  
+    <li><a href="/tags/ownership/">ownership</a><small>1</small></li>
+  
+    <li><a href="/tags/philosophy/">philosophy</a><small>2</small></li>
+  
+    <li><a href="/tags/platforms/">platforms</a><small>1</small></li>
+  
+    <li><a href="/tags/pricing/">pricing</a><small>2</small></li>
+  
+    <li><a href="/tags/programming-languages/">programming-languages</a><small>1</small></li>
+  
+    <li><a href="/tags/prototyping/">prototyping</a><small>1</small></li>
+  
+    <li><a href="/tags/rag/">rag</a><small>1</small></li>
+  
+    <li><a href="/tags/retrieval/">retrieval</a><small>1</small></li>
+  
+    <li><a href="/tags/science/">science</a><small>1</small></li>
+  
+    <li><a href="/tags/search/">search</a><small>1</small></li>
+  
+    <li><a href="/tags/seo/">seo</a><small>3</small></li>
+  
+    <li><a href="/tags/starlink/">starlink</a><small>1</small></li>
+  
+    <li><a href="/tags/static-sites/">static-sites</a><small>1</small></li>
+  
+    <li><a href="/tags/tdac/">tdac</a><small>1</small></li>
+  
+    <li><a href="/tags/tokyo/">tokyo</a><small>1</small></li>
+  
+    <li><a href="/tags/tools/">tools</a><small>3</small></li>
+  
+    <li><a href="/tags/translation/">translation</a><small>1</small></li>
+  
+    <li><a href="/tags/travel/">travel</a><small>3</small></li>
+  
+    <li><a href="/tags/travel-policy/">travel-policy</a><small>5</small></li>
+  
+    <li><a href="/tags/travel-tech/">travel-tech</a><small>3</small></li>
+  
+    <li><a href="/tags/trip-planning/">trip-planning</a><small>2</small></li>
+  
+    <li><a href="/tags/trust/">trust</a><small>2</small></li>
+  
+    <li><a href="/tags/uk-eta/">uk-eta</a><small>1</small></li>
+  
+    <li><a href="/tags/verification/">verification</a><small>1</small></li>
+  
+    <li><a href="/tags/video/">video</a><small>1</small></li>
+  
+    <li><a href="/tags/visa/">visa</a><small>1</small></li>
+  
+    <li><a href="/tags/wifi/">wifi</a><small>1</small></li>
+  
+    <li><a href="/tags/workflow/">workflow</a><small>3</small></li>
+  
+  </ul>
+</div>
+
+
+  
+  <div class="widget widget-archives">
+    <h3 class="title">Archives</h3>
+    <div class="entry">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">34</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="tripdev-footer-main"><div><div class="tripdev-footer-brandline"><img src="/images/tripdev-logo.svg" alt="TripDev logo"/>TripDev</div><div class="tripdev-footer-tagline">Building and traveling in the AI era</div><p class="tripdev-footer-desc">A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</p></div><div class="tripdev-footer-col"><h4>Explore</h4><ul><li><a href="/build/">Build</a></li><li><a href="/travel/">Travel</a></li><li><a href="/think/">Think</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about/">About</a></li></ul></div><div class="tripdev-footer-col"><h4>Follow</h4><ul><li><a href="/atom.xml">Atom feed</a></li><li><a href="/rss2.xml">RSS feed</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/archives/">Archives</a></li></ul></div></div><div class="tripdev-footer-bottom"><span>&copy; 2026 TripDev &middot; top tier human. All rights reserved.</span><span>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &middot; Hosted on <a href="https://www.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a></span></div></footer>
+  
+<script src="/js/jquery-3.4.1.min.js"></script>
+
+
+<script src="/js/jquery.imagesloaded.min.js"></script>
+
+
+<script src="/js/gallery.js"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+<script>
+(function($){
+  $('.fancybox').fancybox();
+})(jQuery);
+</script>
+
+
+<div class="tripdev-ad-rail tripdev-ad-rail-left" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="tripdev-ad-rail tripdev-ad-rail-right" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div></body>
+</html>
