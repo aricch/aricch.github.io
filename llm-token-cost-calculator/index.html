@@ -31,7 +31,7 @@
 
 <meta name="generator" content="Hexo 8.1.0">
 <style>
-.tripdev-ad-rail{display:none}
+.tripdev-ad-rail{display:none;overflow:hidden}
 @media (min-width:1520px){
   .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
   .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
@@ -671,14 +671,23 @@ if (typeof module !== 'undefined' && module.exports) {
   function render() {
     var p = params(), sel = selected();
     var results = models.map(function (m) { return { m: m, r: agentCost(m, p) }; });
-    results.sort(function (a, b) { return a.r.perSuccessful - b.r.perSuccessful; });
+    results.sort(function (a, b) {
+      var fa = isFinite(a.r.perSuccessful), fb = isFinite(b.r.perSuccessful);
+      if (fa && fb) return a.r.perSuccessful - b.r.perSuccessful;
+      if (fa !== fb) return fa ? -1 : 1;
+      return a.r.perTask - b.r.perTask;
+    });
     var selR = agentCost(sel, p);
     $('lc-conclusion').textContent =
       'At these settings, ' + sel.name + ' costs ' + fmtUSD(selR.perTask) + ' per task and ' +
       fmtUSD(selR.perSuccessful) + ' per successful task (' + fmtUSD(selR.monthly) + '/month at ' +
-      p.tasksPerMonth.toLocaleString('en-US') + ' tasks). Cheapest of the ' + models.length +
-      ' models here: ' + results[0].m.name + ' at ' + fmtUSD(results[0].r.perSuccessful) +
-      ' per successful task. Total billed input per task: ' +
+      p.tasksPerMonth.toLocaleString('en-US') + ' tasks). ' +
+      (p.success > 0
+        ? 'Cheapest of the ' + models.length + ' models here: ' + results[0].m.name +
+          ' at ' + fmtUSD(results[0].r.perSuccessful) + ' per successful task. '
+        : 'At a 0% success rate there is no cost per successful task; cheapest per attempt here: ' +
+          results[0].m.name + ' at ' + fmtUSD(results[0].r.perTask) + ' per task. ') +
+      'Total billed input per task: ' +
       Math.round(selR.totalInput).toLocaleString('en-US') + ' tokens across ' +
       Math.floor(p.steps) + ' steps — that resending is the whole story below.';
     var html = '<table style="width:100%;border-collapse:collapse;font-size:.92rem;">' +

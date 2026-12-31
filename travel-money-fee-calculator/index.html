@@ -31,7 +31,7 @@
 
 <meta name="generator" content="Hexo 8.1.0">
 <style>
-.tripdev-ad-rail{display:none}
+.tripdev-ad-rail{display:none;overflow:hidden}
 @media (min-width:1520px){
   .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
   .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
@@ -459,17 +459,18 @@ var TMF = (function () {
   function update() {
     var o = read();
     var r = mode === 'trip' ? TMF.trip(o) : TMF.single(o);
-    var best = TMF.cheapest(r.rows);
     var base = mode === 'trip' ? o.budget : r.baseHome;
+    var best = base > 0 ? TMF.cheapest(r.rows) : null;
+    var tied = best ? r.rows.filter(function (row) { return row.fee !== null && Math.abs(row.fee - best.fee) < 0.005; }) : [];
     var html = '<table style="border-collapse:collapse;min-width:640px;width:100%;background:#fff;">' +
       '<thead><tr>' +
       ['Strategy','Fees ('+o.home+')','You pay ('+o.home+')','Fee rate','Extra vs cheapest','Effective rate (1 '+o.home+' =)']
         .map(function(h){return '<th style="text-align:left;padding:.45rem;border-bottom:2px solid #cfe3e0;">'+h+'</th>';}).join('') +
       '</tr></thead><tbody>';
     r.rows.forEach(function (row) {
-      var bold = best && row.id === best.id;
+      var bold = best && row.fee !== null && Math.abs(row.fee - best.fee) < 0.005;
       html += '<tr' + (bold ? ' style="background:#e6f4f1;font-weight:600;"' : '') + '>' +
-        '<td style="padding:.45rem;border-bottom:1px solid #e3efec;">' + row.label + (bold ? ' — cheapest' : '') + '</td>' +
+        '<td style="padding:.45rem;border-bottom:1px solid #e3efec;">' + row.label + (bold ? (tied.length > 1 ? ' — cheapest (tied)' : ' — cheapest') : '') + '</td>' +
         '<td style="padding:.45rem;border-bottom:1px solid #e3efec;">' + money(row.fee, o.home) + '</td>' +
         '<td style="padding:.45rem;border-bottom:1px solid #e3efec;">' + money(row.total, o.home) + '</td>' +
         '<td style="padding:.45rem;border-bottom:1px solid #e3efec;">' + (row.feePct===null?'—':row.feePct.toFixed(2)+'%') + '</td>' +
@@ -484,7 +485,7 @@ var TMF = (function () {
     } else if (dcc.fee !== null && local.fee !== null) {
       el('tmf-conclusion').textContent = 'On these numbers, accepting DCC costs ' +
         money(dcc.fee - local.fee, o.home) + ' more than paying in ' + o.local +
-        ' — and the cheapest strategy overall is: ' + (best ? best.label.toLowerCase() : '—') +
+        ' — and the cheapest ' + (tied.length > 1 ? 'strategies overall are tied: ' + tied.map(function (row) { return row.label.toLowerCase(); }).join(' and ') : 'strategy overall is: ' + (best ? best.label.toLowerCase() : '—')) +
         ' (' + money(best ? best.fee : null, o.home) + ' in fees, ' +
         (best ? best.feePct.toFixed(2) : '—') + '% of the mid-market value).';
     } else {
@@ -527,8 +528,15 @@ var TMF = (function () {
   el('tmf-mode-single').addEventListener('click', function () { setMode('single'); });
   el('tmf-share-btn').addEventListener('click', function () {
     var url = location.origin + location.pathname + '?' + TMF.toParams(read());
-    el('tmf-share-note').textContent = url;
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url);
+    var btn = el('tmf-share-btn');
+    function feedback(ok) {
+      el('tmf-share-note').textContent = (ok ? 'Copied: ' : 'Copy this link: ') + url;
+      btn.textContent = ok ? 'Copied ✓' : 'Copy share link';
+      if (ok) setTimeout(function () { btn.textContent = 'Copy share link'; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { feedback(true); }, function () { feedback(false); });
+    } else feedback(false);
   });
   // Apply share params if present
   if (location.search && location.search.length > 1) {

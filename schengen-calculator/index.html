@@ -31,7 +31,7 @@
 
 <meta name="generator" content="Hexo 8.1.0">
 <style>
-.tripdev-ad-rail{display:none}
+.tripdev-ad-rail{display:none;overflow:hidden}
 @media (min-width:1520px){
   .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
   .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
@@ -247,6 +247,11 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   var DAY = 86400000;
   function parse(v) { if (!v) return null; var p = v.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
   function fmt(t) { return new Date(t).toISOString().slice(0, 10); }
+  function todayLocal() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
   function presenceSet(trips) {
     var set = {};
     trips.forEach(function (tr) {
@@ -304,7 +309,7 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   }
   function update() {
     var set = presenceSet(readTrips());
-    var check = parse(document.getElementById('sc-check').value) || parse(fmt(Date.now()));
+    var check = parse(document.getElementById('sc-check').value) || parse(todayLocal());
     var used = usedInWindow(set, check);
     var left = 90 - used;
     var res = document.getElementById('sc-result');
@@ -314,9 +319,14 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
       res.innerHTML = 'In the 180 days ending <strong>' + fmt(check) + '</strong> you have used <strong>' + used + ' of 90 days</strong>. You have <strong>' + left + ' day(s) left</strong> on that date.';
     }
     var entry = parse(document.getElementById('sc-entry').value);
-    var length = Math.max(1, Math.min(90, +document.getElementById('sc-length').value || 1));
+    var lengthRaw = document.getElementById('sc-length').value;
+    var length = Number(lengthRaw);
     var plan = document.getElementById('sc-plan');
     if (!entry) { plan.textContent = 'Pick a planned entry date to check a future stay.'; return; }
+    if (!isFinite(length) || length !== Math.floor(length) || length < 1 || length > 90) {
+      plan.innerHTML = '<strong style="color:#b3261e;">Invalid stay length:</strong> enter a whole number of days from 1 to 90.';
+      return;
+    }
     var r = maxWindowDuring(set, entry, length);
     if (r.worst <= 90) {
       plan.innerHTML = 'A <strong>' + length + '-day</strong> stay starting <strong>' + fmt(entry) + '</strong> (exit ' + fmt(entry + (length - 1) * DAY) + ') fits: the fullest 180-day window reaches ' + r.worst + ' of 90 days.';
@@ -327,10 +337,11 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
     }
   }
   document.getElementById('sc-add').addEventListener('click', function () { addRow(); });
-  document.getElementById('sc-check').value = fmt(Date.now());
-  document.getElementById('sc-check').addEventListener('change', update);
-  document.getElementById('sc-entry').addEventListener('change', update);
-  document.getElementById('sc-length').addEventListener('change', update);
+  document.getElementById('sc-check').value = todayLocal();
+  ['sc-check', 'sc-entry', 'sc-length'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', update);
+    document.getElementById(id).addEventListener('input', update);
+  });
   addRow();
   update();
 })();

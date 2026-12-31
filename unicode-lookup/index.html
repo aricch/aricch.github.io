@@ -31,7 +31,7 @@
 
 <meta name="generator" content="Hexo 8.1.0">
 <style>
-.tripdev-ad-rail{display:none}
+.tripdev-ad-rail{display:none;overflow:hidden}
 @media (min-width:1520px){
   .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
   .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
@@ -273,7 +273,7 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
       var d = describe(ch);
       return '<tr><td style="font-size:1.4rem;text-align:center;">' + esc(d.char) + '</td><td><code>' + d.uplus + '</code></td><td>' + d.decimal + '</td><td><code>' + d.utf8 + '</code></td><td><code>' + d.utf16 + '</code></td><td><code>' + esc(d.html) + '</code></td><td><code>' + d.css + '</code></td><td><code>' + d.js + '</code></td></tr>';
     }).join('');
-    result.innerHTML = '<table style="width:100%;border-collapse:collapse;background:#fff;"><thead><tr><th>Char</th><th>Code point</th><th>Decimal</th><th>UTF-8</th><th>UTF-16</th><th>HTML</th><th>CSS</th><th>JS</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    result.innerHTML = '<table style="width:100%;min-width:680px;border-collapse:collapse;background:#fff;white-space:nowrap;"><thead><tr><th>Char</th><th>Code point</th><th>Decimal</th><th>UTF-8</th><th>UTF-16</th><th>HTML</th><th>CSS</th><th>JS</th></tr></thead><tbody>' + rows + '</tbody></table>';
   }
   input.addEventListener('input', update);
   var code = document.getElementById('ul-code');
