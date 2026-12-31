@@ -213,8 +213,8 @@
       <name>top tier human</name>
     </author>
     <category term="Think" scheme="https://tripdev.com/categories/think/"/>
-    <category term="travel" scheme="https://tripdev.com/tags/travel/"/>
     <category term="ai" scheme="https://tripdev.com/tags/ai/"/>
+    <category term="travel" scheme="https://tripdev.com/tags/travel/"/>
     <category term="pricing" scheme="https://tripdev.com/tags/pricing/"/>
     <id>https://tripdev.com/2026/12/26/Airlines%20Let%20AI%20Set%20the%20Fare%20Early%20Bookers%20May%20Pay%20More/</id>
     <link href="https://tripdev.com/2026/12/26/Airlines%20Let%20AI%20Set%20the%20Fare%20Early%20Bookers%20May%20Pay%20More/"/>
@@ -575,7 +575,7 @@
     <published>2019-04-19T22:31:29.000Z</published>
     <summary>ASCII code table with decimal, hex (0x00-0x7F) and character for all 128 codes. Look up 0x41 = A, 0x25 = %, 0x20 = space, plus control character names.</summary>
     <title>ASCII Code Table: Hex, Decimal and Character Lookup</title>
-    <updated>2026-12-25T19:30:00.000Z</updated>
+    <updated>2026-12-30T20:10:00.000Z</updated>
   </entry>
   <entry>
     <author>
