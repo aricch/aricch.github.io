@@ -1,0 +1,548 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <title>Markdown Syntax Reference: CommonMark and GitHub Flavored Markdown Cheat Sheet | TripDev</title>
+  <meta name="author" content="top tier human">
+  
+  <meta name="description" content="A searchable Markdown cheat sheet: headings, emphasis, lists, task lists, links, images, code fences, tables with alignment, footnotes, escapes and HTML mixing — with each row marked CommonMark or GitHub Flavored Markdown (GFM), checked against commonmark.org and GitHub Docs on 30 December 2026.">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <meta property="og:title" content="Markdown Syntax Reference: CommonMark and GitHub Flavored Markdown Cheat Sheet"/>
+  <meta property="og:site_name" content="TripDev"/>
+
+  
+    <meta property="og:image" content=""/>
+  
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/tripdev-logo.svg">
+  <meta name="theme-color" content="#eef6f5">
+  
+    <link rel="alternate" href="/atom.xml" title="TripDev" type="application/atom+xml"><link rel="alternate" href="/rss2.xml" title="TripDev" type="application/rss+xml">
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+
+<meta name="generator" content="Hexo 8.1.0">
+<style>
+.tripdev-ad-rail{display:none;overflow:hidden}
+@media (min-width:1520px){
+  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
+}
+@media (min-width:1760px){
+  .tripdev-ad-rail{width:160px}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
+}
+.tripdev-ad-rail ins{display:block;width:100%;height:600px}
+.tripdev-ad-bottom{margin:24px 0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>  <link rel="canonical" href="https://tripdev.com/markdown-reference/">
+
+<style>
+:root{
+  --td-navy:#102a43;
+  --td-navy-2:#163a5c;
+  --td-teal:#0d9488;
+  --td-teal-dark:#0b7285;
+  --td-amber:#f59e0b;
+  --td-ink:#243b53;
+  --td-body:#334e68;
+  --td-muted:#627d98;
+  --td-border:#dbe4ea;
+  --td-card-shadow:0 10px 30px rgba(16,42,67,.08);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 420px at 15% -80px, rgba(13,148,136,.14), rgba(13,148,136,0) 60%),
+    radial-gradient(900px 420px at 85% -80px, rgba(16,42,67,.12), rgba(16,42,67,0) 60%),
+    linear-gradient(180deg,#e9eff3 0,#f3f5f7 460px);
+  color:var(--td-body);
+  font-size:15px;
+}
+::selection{background:rgba(13,148,136,.28)}
+a{color:var(--td-teal-dark)}
+a:hover{color:var(--td-teal);text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid rgba(245,158,11,.65);outline-offset:2px}
+
+/* ---- Brand header bar ---- */
+#header{
+  position:static;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  box-sizing:border-box;
+  margin:22px auto 34px;padding:16px 22px;
+  background:linear-gradient(120deg,#ffffff 0%,#eef6f5 60%,#e7f0f4 130%);
+  border:1px solid #cfdee6;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(16,42,67,.13);
+  text-shadow:none;
+}
+#header .alignleft{float:none;display:flex;align-items:center;gap:14px;min-width:0}
+.tripdev-logo{flex:0 0 auto;line-height:0;border-radius:13px}
+.tripdev-logo img{width:52px;height:52px;border-radius:13px;box-shadow:0 6px 16px rgba(16,42,67,.25)}
+#header h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+#header h1 a{color:var(--td-navy)}
+#header h1 a:hover{color:var(--td-teal-dark);text-decoration:none}
+#header h2{margin-top:5px;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.02em}
+#header h2 a{color:#0f766e}
+#header h2 a:hover{color:var(--td-navy);text-decoration:none}
+#header #main-nav{float:none;font-family:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1}
+#header #main-nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+#header #main-nav li{float:none;margin:0}
+#header #main-nav a{
+  display:inline-block;padding:9px 14px;border-radius:999px;
+  color:#33566e;font-size:14.5px;font-weight:700;letter-spacing:.01em;
+  transition:background .15s ease,color .15s ease;
+}
+#header #main-nav a:hover{background:#e0eeeb;color:var(--td-navy);text-decoration:none}
+#header #main-nav a.tripdev-nav-active{background:var(--td-teal);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.35)}
+#header #main-nav a.tripdev-nav-active:hover{background:#0f766e;color:#fff}
+
+/* ---- Cards, articles, sidebar ---- */
+article,#sidebar .widget{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);
+}
+article header .title{font-weight:750;letter-spacing:-.01em}
+article header .title a{color:var(--td-navy)}
+article header .title a:hover{color:var(--td-teal-dark)}
+article header time{color:var(--td-teal);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.82em}
+article .entry{font-size:15.5px;line-height:1.75;color:var(--td-body)}
+article .entry h1,article .entry h2{color:var(--td-navy);font-weight:750;border-bottom:2px solid rgba(13,148,136,.25)}
+article .entry h3,article .entry h4{color:var(--td-navy);font-weight:700}
+article .entry blockquote{
+  border:none;border-left:4px solid var(--td-amber);background:#fffaf0;
+  padding:14px 22px;text-align:left;border-radius:0 12px 12px 0;
+}
+article footer{border-top:1px solid var(--td-border)}
+article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
+#sidebar .widget .title{
+  color:var(--td-navy);font-weight:750;font-size:1.02em;
+  border-bottom:1px solid var(--td-border);position:relative;padding-left:34px;
+}
+#sidebar .widget .title:before{
+  content:"";position:absolute;left:20px;top:50%;transform:translateY(-50%);
+  width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--td-teal),var(--td-amber));
+}
+#sidebar .widget .entry{font-size:.95em}
+#sidebar .search input{
+  border:1px solid var(--td-border);border-radius:12px;padding:12px 15px;
+  box-shadow:var(--td-card-shadow);color:var(--td-ink);
+}
+#sidebar .search input:focus{border-color:var(--td-teal);outline:none;box-shadow:0 0 0 3px rgba(13,148,136,.22)}
+#pagination a{border-radius:10px;background:#fff;border:1px solid var(--td-border);color:var(--td-navy);font-weight:700;box-shadow:var(--td-card-shadow)}
+#pagination a:hover{background:var(--td-navy);color:#fff}
+
+/* ---- Comments card (match article cards) ---- */
+#comment{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);padding:22px 26px;margin-bottom:34px;
+}
+#comment .title{color:var(--td-navy);font-weight:750;font-size:1.25em;margin-bottom:12px}
+
+/* ---- Footer ---- */
+#footer{
+  box-sizing:border-box;margin:8px auto 44px;padding:20px 24px;
+  background:linear-gradient(120deg,#eef6f5,#e7f0f4);
+  border:1px solid #cfdee6;
+  border-radius:16px;color:#486581;text-align:center;text-shadow:none;
+  box-shadow:0 10px 26px rgba(16,42,67,.10);
+}
+#footer a{color:var(--td-navy);font-weight:700}
+.tripdev-footer-main{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px;text-align:left;padding:6px 6px 18px}
+.tripdev-footer-brandline{display:flex;align-items:center;gap:10px;color:var(--td-navy);font-size:1.2em;font-weight:800}
+.tripdev-footer-brandline img{width:34px;height:34px;border-radius:9px}
+.tripdev-footer-tagline{margin-top:2px;color:var(--td-teal-dark);font-weight:650}
+.tripdev-footer-desc{margin:10px 0 0;color:var(--td-muted);line-height:1.6;max-width:42ch}
+.tripdev-footer-col h4{margin:2px 0 12px;font-size:.82em;letter-spacing:.12em;text-transform:uppercase;color:var(--td-muted)}
+.tripdev-footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.tripdev-footer-col a{color:var(--td-body);font-weight:600;text-decoration:none}
+.tripdev-footer-col a:hover{color:var(--td-teal);text-decoration:underline}
+.tripdev-footer-bottom{border-top:1px solid var(--td-border);padding:16px 6px 2px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;color:var(--td-muted);font-size:.92em;text-align:left}
+.tripdev-footer-bottom a{color:var(--td-teal-dark);font-weight:650;text-decoration:none}
+.tripdev-footer-bottom a:hover{text-decoration:underline}
+@media screen and (max-width:760px){
+  .tripdev-footer-main{grid-template-columns:1fr;gap:20px}
+  .tripdev-footer-bottom{flex-direction:column;gap:4px}
+}
+/* ---- Small screens ---- */
+@media screen and (max-width:760px){
+  #header{flex-direction:column;align-items:flex-start;gap:14px;padding:16px 18px;top:8px;border-radius:16px}
+  #header h1{font-size:29px}
+  .tripdev-logo img{width:44px;height:44px}
+  #header #main-nav a{padding:8px 11px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #header #main-nav a{transition:none}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tripdev.com/#organization","name":"TripDev","url":"https://tripdev.com/","logo":{"@type":"ImageObject","url":"https://tripdev.com/images/tripdev-logo.svg"}},{"@type":"WebSite","@id":"https://tripdev.com/#website","name":"TripDev","alternateName":["tripdev.com","TripDev — Building and traveling in the AI era"],"url":"https://tripdev.com/","description":"A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.","publisher":{"@id":"https://tripdev.com/#organization"},"inLanguage":"en"}]}</script></head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft"><a class="tripdev-logo" href="/" aria-label="TripDev home"><img src="/images/tripdev-logo.svg" alt="TripDev logo" width="52" height="52"></a>
+  <h1><a href="/">TripDev</a></h1>
+  <h2><a href="/">Building and traveling in the AI era</a></h2>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/">Home</a></li>
+    
+      
+    
+      <li><a href="/build/">Build</a></li>
+    
+      <li><a href="/travel/">Travel</a></li>
+    
+      <li><a href="/think/">Think</a></li>
+    
+      <li><a href="/tools/">Tools</a></li>
+    
+      <li><a href="/about/">About</a></li>
+    
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div id="content" class="inner">
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="page-" class="h-entry page" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">Markdown Syntax Reference: CommonMark and GitHub Flavored Markdown Cheat Sheet</h1>
+  
+
+    </header>
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p>Every Markdown construct you actually reach for, in one searchable table: what to type, what it renders as, and — the part most cheat sheets skip — whether it is core CommonMark that works everywhere or a GitHub Flavored Markdown (GFM) extension that only works where GFM is supported. Type in the filter box to narrow by element name or syntax. Checked against the <a target="_blank" rel="noopener" href="https://spec.commonmark.org/">CommonMark specification</a> and <a target="_blank" rel="noopener" href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">GitHub Docs</a> on 30 December 2026. The filter runs in your browser; nothing is uploaded.</p>
+<p><strong>The short version:</strong> headings, emphasis, lists, links, images, code, blockquotes and horizontal rules are CommonMark — they render the same in GitHub, GitLab, Hexo, Hugo, Obsidian and most other tools. Tables, task lists, strikethrough, footnotes and bare-URL autolinking are GFM extensions: fine on GitHub, not guaranteed anywhere else. When a document must travel, write CommonMark and treat GFM rows below as a deliberate, labelled choice.</p>
+<style>
+.md-wrap{overflow-x:auto;margin:.75rem 0}
+.md-t{border-collapse:collapse;background:#fff;width:100%;font-size:.92rem}
+.md-t th,.md-t td{border:1px solid #dcebe8;padding:.35rem .55rem;text-align:left;vertical-align:top}
+.md-t th{background:#eef6f4;color:#123a4d}
+.md-t code{font-family:monospace;background:#f4faf9;padding:.05rem .3rem;border-radius:4px;white-space:pre-wrap;word-break:break-word}
+.md-flavor{white-space:nowrap;font-weight:700;color:#0b6e63}
+#md-filter{max-width:100%;width:22rem;padding:.45rem;border:1px solid #b9d4d0;border-radius:6px}
+</style>
+
+<p><label style="font-weight:700;color:#123a4d;">Filter <input id="md-filter" type="search" placeholder="e.g. table, footnote, **, GFM" autocomplete="off"></label></p>
+<p id="md-count" style="font-size:.92rem;color:#123a4d;"></p>
+
+<div class="md-wrap"><table class="md-t" id="md-table"><thead><tr><th>Element</th><th>Syntax</th><th>Renders as / notes</th><th>Flavor</th></tr></thead><tbody>
+<tr><td>Heading 1–6</td><td><code># H1</code> … <code>###### H6</code></td><td>ATX headings; a space after the hashes is required. One <code>#</code> per document is the usual convention.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Heading, Setext</td><td><code>Title</code> underlined with <code>===</code> (H1) or <code>---</code> (H2)</td><td>Underline form; only levels 1–2. Beware: <code>---</code> after a paragraph is a heading, after a blank line a horizontal rule.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Paragraph</td><td>Blank line between blocks of text</td><td>Single line breaks are folded into spaces in most renderers; a blank line starts a new paragraph.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Line break</td><td>Two trailing spaces, or a backslash at end of line <code>\</code></td><td>Hard break inside a paragraph. The backslash form is visible in the source; trailing spaces are not.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Bold</td><td><code>**bold**</code> or <code>__bold__</code></td><td><strong>bold</strong>. Asterisks work inside words; underscores do not (<code>snake_case_name</code> stays literal).</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Italic</td><td><code>*italic*</code> or <code>_italic_</code></td><td><em>italic</em></td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Bold and italic</td><td><code>***both***</code></td><td><strong><em>both</em></strong></td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Strikethrough</td><td><code>~~deleted~~</code></td><td><del>deleted</del>. Not in the CommonMark spec; renderers without GFM show the tildes.</td><td class="md-flavor">GFM</td></tr>
+<tr><td>Unordered list</td><td><code>- item</code>, <code>* item</code> or <code>+ item</code></td><td>Bulleted list. Pick one marker per list; changing markers can start a new list.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Ordered list</td><td><code>1. first</code> then <code>2. second</code></td><td>Numbered list. Only the first number matters; <code>1. 1. 1.</code> renumbers itself in most renderers.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Nested list</td><td>Indent the sub-item by 2–4 spaces under its parent</td><td>Sub-list. Indent to align with the parent item's text, not its marker.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Task list</td><td><code>- [ ] todo</code> and <code>- [x] done</code></td><td>Checkbox list; on GitHub the boxes are clickable in issues and pull requests.</td><td class="md-flavor">GFM</td></tr>
+<tr><td>Link</td><td><code>[text](https://example.com)</code></td><td><a target="_blank" rel="noopener" href="https://example.com">text</a>. Optional title: <code>[text](url "title")</code>.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Reference link</td><td><code>[text][id]</code> with <code>[id]: https://example.com</code> defined anywhere</td><td>Same link, definition kept out of the sentence. <code>[text]</code> alone works if the id equals the text.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Image</td><td><code>![alt text](image.png)</code></td><td>Embedded image; the alt text is what screen readers and broken-image placeholders show. Reference form works too.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Linked image</td><td><code>[![alt](img.png)](https://example.com)</code></td><td>Image wrapped in a link — the badge pattern.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Autolink, bracketed</td><td><code>&lt;https://example.com&gt;</code> or <code>&lt;name@example.com&gt;</code></td><td>Clickable URL or email exactly as written.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Autolink, bare URL</td><td><code>https://example.com</code> typed plainly</td><td>GitHub linkifies bare URLs, emails and <code>www.</code> addresses; plain CommonMark leaves them as text.</td><td class="md-flavor">GFM</td></tr>
+<tr><td>Inline code</td><td><code>`code`</code></td><td><code>code</code> in monospace; Markdown inside is not parsed. Use double backticks to include a backtick: <code>`` ` ``</code>.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Fenced code block</td><td><code>```</code> on its own line, code, then <code>```</code></td><td>Preformatted block. Tildes (<code>~~~</code>) also fence, useful when the code itself contains backticks.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Code block with language</td><td><code>```js</code> as the opening fence</td><td>Syntax highlighting where supported; the language tag is the info string's first word.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Indented code block</td><td>Indent every line by 4 spaces</td><td>Preformatted block without a fence. Cannot interrupt a paragraph; fences are clearer.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Blockquote</td><td><code>&gt; quoted text</code></td><td>Indented quotation block. Nest with <code>&gt;&gt;</code>; other Markdown works inside.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Horizontal rule</td><td><code>---</code>, <code>***</code> or <code>___</code> on its own line</td><td>A thematic break line. Needs a blank line before it, or <code>---</code> becomes a Setext heading.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Table</td><td><code>| A | B |</code> then <code>|---|---|</code> then body rows</td><td>Table with header row. The delimiter row is required; pipes inside cells must be escaped as <code>\|</code>.</td><td class="md-flavor">GFM</td></tr>
+<tr><td>Table alignment</td><td><code>:---</code> left, <code>:---:</code> center, <code>---:</code> right in the delimiter row</td><td>Per-column text alignment.</td><td class="md-flavor">GFM</td></tr>
+<tr><td>Footnote</td><td><code>text[^1]</code> with <code>[^1]: the note</code> defined anywhere</td><td>Superscript reference linking to a notes section. Supported on GitHub; absent from CommonMark.</td><td class="md-flavor">GFM</td></tr>
+<tr><td>Escape</td><td><code>\*</code> <code>\#</code> <code>\[</code> <code>\`</code> <code>\\</code></td><td>Literal punctuation. Backslash escapes ASCII punctuation only; before a letter it stays a backslash.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>HTML inline</td><td><code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;kbd&gt;</code> mixed into text</td><td>Raw HTML passes through in most renderers — but GitHub sanitizes it, stripping scripts, styles and event handlers.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>HTML block</td><td>A block starting with <code>&lt;div&gt;</code> or similar, blank line after</td><td>Raw HTML block. Markdown is generally not parsed inside it until a blank line ends the block.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>HTML comment</td><td><code>&lt;!-- note --&gt;</code></td><td>Invisible in the rendered page; visible in the source. The <code>&lt;!--more--&gt;</code> excerpt marker many static generators use is this, by convention.</td><td class="md-flavor">CommonMark</td></tr>
+<tr><td>Entity</td><td><code>&amp;copy;</code> <code>&amp;mdash;</code> <code>&amp;#169;</code></td><td>© — ©. Entities work in Markdown text; see our <a href="/html-entities/">HTML entities table</a> for all 2,125 named forms.</td><td class="md-flavor">CommonMark</td></tr>
+</tbody></table></div>
+
+<h2 id="CommonMark-vs-GitHub-Flavored-Markdown"><a href="#CommonMark-vs-GitHub-Flavored-Markdown" class="headerlink" title="CommonMark vs GitHub Flavored Markdown"></a>CommonMark vs GitHub Flavored Markdown</h2><p>CommonMark is the specification (maintained at <a target="_blank" rel="noopener" href="https://commonmark.org/">commonmark.org</a>, current spec 0.31.2) that pinned down the ambiguities of the original Markdown: exactly when a list interrupts a paragraph, how emphasis nests, where an HTML block ends. GitHub Flavored Markdown is CommonMark plus a defined set of extensions — tables, task lists, strikethrough, footnotes, bare-URL autolinking and tag filtering — documented in <a target="_blank" rel="noopener" href="https://github.github.com/gfm/">GitHub’s GFM spec</a> and <a target="_blank" rel="noopener" href="https://docs.github.com/en/get-started/writing-on-github">GitHub Docs</a>.</p>
+<p>The practical rule: a README that lives on GitHub can use every row in the table above. A document that will be rendered by several tools — a static site generator, a notes app, a different forge — should stick to the CommonMark rows, because the GFM rows degrade to literal punctuation elsewhere: <code>~~text~~</code> shows its tildes, a table shows its pipes, a footnote shows its bracket.</p>
+<p>Two traps worth knowing. First, underscores inside words do not create emphasis in CommonMark, which is why <code>snake_case_names</code> survive — but asterisks do, so <code>2*3*4</code> can italicize the middle. Second, a line of <code>---</code> directly under text is a Setext level-2 heading, not a horizontal rule; the blank line before it decides.</p>
+<h2 id="FAQ"><a href="#FAQ" class="headerlink" title="FAQ"></a>FAQ</h2><p><strong>Why does my table not render?</strong> Either the renderer does not support GFM tables, or the delimiter row (<code>|---|---|</code>) is missing or has a different column count than the header. A blank line before the table also helps some parsers.</p>
+<p><strong>Why is my list not starting?</strong> A list that interrupts a paragraph needs a blank line before it in strict CommonMark, and an ordered list interrupting a paragraph must start with <code>1.</code>.</p>
+<p><strong>How do I show Markdown syntax itself?</strong> Wrap it in backticks for inline examples, or a fenced block for longer ones; inside code, nothing is parsed. For a single special character, backslash-escape it.</p>
+<p><strong>Can I center text or set image size?</strong> Not in Markdown itself. Use inline HTML (<code>&lt;div align=&quot;center&quot;&gt;</code>, <code>&lt;img width=&quot;...&quot;&gt;</code>) where the renderer allows it — GitHub allows a sanitized subset.</p>
+<p><em>Related reference tables: the <a href="/html-entities/">HTML entities table</a> for named, decimal and hex character references, the <a href="/2019/04/19/ASCII%20code%20lookup%20table/">ASCII code table</a> for hex and decimal character codes, and the <a href="/unicode-lookup/">Unicode code point lookup</a> for characters beyond ASCII. More tools and tables live on the <a href="/tools/">Tools page</a>. Sources checked 30 December 2026: <a target="_blank" rel="noopener" href="https://spec.commonmark.org/">CommonMark spec</a>, <a target="_blank" rel="noopener" href="https://github.github.com/gfm/">GitHub Flavored Markdown spec</a>, <a target="_blank" rel="noopener" href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">GitHub Docs: basic writing and formatting syntax</a>.</em></p>
+<script>
+(function () {
+  var filter = document.getElementById('md-filter');
+  var count = document.getElementById('md-count');
+  var rows = Array.prototype.slice.call(
+    document.querySelectorAll('#md-table tbody tr'));
+  rows.forEach(function (r) {
+    r._hay = r.textContent.toLowerCase();
+  });
+  function doFilter() {
+    var q = filter.value.trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function (r) {
+      var show = !q || r._hay.indexOf(q) >= 0;
+      r.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    count.textContent = shown + ' of ' + rows.length + ' elements shown.';
+  }
+  filter.addEventListener('input', doFilter);
+  doFilter();
+})();
+</script>
+
+      
+    </div>
+    <footer>
+      
+        
+        
+      
+      <div class="clearfix"></div>
+    </footer>
+  </div>
+</article>
+
+
+<section id="comment">
+  <h1 class="title">Comments</h1>
+
+  
+      
+
+<script src="https://giscus.app/client.js" data-repo="aricch/aricch.github.io" data-repo-id="MDEwOlJlcG9zaXRvcnkxNzgyMDM5NTQ=" data-category="Announcements" data-category-id="DIC_kwDOCp8tMs4DOa4J" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="light" data-lang="en" crossorigin="anonymous" async></script>
+      
+  
+</section>
+<div class="tripdev-ad-bottom">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+  <div class="search">
+  <form action="//google.com/search" method="get" accept-charset="utf-8">
+    <input type="search" name="q" results="0" placeholder="Search">
+    <input type="hidden" name="as_sitesearch" value="tripdev.com">
+  </form>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Categories</h3>
+  <ul class="entry">
+  
+    <li><a href="/build/">Build</a><small>15</small></li>
+    <li><a href="/travel/">Travel</a><small>9</small></li>
+    <li><a href="/think/">Think</a><small>16</small></li>
+  
+    
+  
+    
+  
+  </ul>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Tags</h3>
+  <ul class="entry">
+  
+    <li><a href="/tags/3d/">3d</a><small>1</small></li>
+  
+    <li><a href="/tags/agents/">agents</a><small>3</small></li>
+  
+    <li><a href="/tags/ai/">ai</a><small>20</small></li>
+  
+    <li><a href="/tags/ai-agents/">ai-agents</a><small>1</small></li>
+  
+    <li><a href="/tags/ai-tools/">ai-tools</a><small>1</small></li>
+  
+    <li><a href="/tags/airlines/">airlines</a><small>1</small></li>
+  
+    <li><a href="/tags/automation/">automation</a><small>2</small></li>
+  
+    <li><a href="/tags/china/">china</a><small>1</small></li>
+  
+    <li><a href="/tags/computer-vision/">computer-vision</a><small>1</small></li>
+  
+    <li><a href="/tags/dev-tools/">dev-tools</a><small>1</small></li>
+  
+    <li><a href="/tags/engineering/">engineering</a><small>1</small></li>
+  
+    <li><a href="/tags/entry-requirements/">entry-requirements</a><small>2</small></li>
+  
+    <li><a href="/tags/esim/">esim</a><small>1</small></li>
+  
+    <li><a href="/tags/etias/">etias</a><small>1</small></li>
+  
+    <li><a href="/tags/experiments/">experiments</a><small>6</small></li>
+  
+    <li><a href="/tags/fare-prediction/">fare-prediction</a><small>1</small></li>
+  
+    <li><a href="/tags/flights/">flights</a><small>1</small></li>
+  
+    <li><a href="/tags/future/">future</a><small>7</small></li>
+  
+    <li><a href="/tags/game-development/">game-development</a><small>1</small></li>
+  
+    <li><a href="/tags/gemini/">gemini</a><small>1</small></li>
+  
+    <li><a href="/tags/geo/">geo</a><small>2</small></li>
+  
+    <li><a href="/tags/github-pages/">github-pages</a><small>2</small></li>
+  
+    <li><a href="/tags/hexo/">hexo</a><small>1</small></li>
+  
+    <li><a href="/tags/hopper/">hopper</a><small>1</small></li>
+  
+    <li><a href="/tags/indie-dev/">indie-dev</a><small>3</small></li>
+  
+    <li><a href="/tags/local-ai/">local-ai</a><small>1</small></li>
+  
+    <li><a href="/tags/longform/">longform</a><small>4</small></li>
+  
+    <li><a href="/tags/ownership/">ownership</a><small>1</small></li>
+  
+    <li><a href="/tags/philosophy/">philosophy</a><small>2</small></li>
+  
+    <li><a href="/tags/platforms/">platforms</a><small>1</small></li>
+  
+    <li><a href="/tags/pricing/">pricing</a><small>2</small></li>
+  
+    <li><a href="/tags/programming-languages/">programming-languages</a><small>1</small></li>
+  
+    <li><a href="/tags/prototyping/">prototyping</a><small>1</small></li>
+  
+    <li><a href="/tags/rag/">rag</a><small>1</small></li>
+  
+    <li><a href="/tags/retrieval/">retrieval</a><small>1</small></li>
+  
+    <li><a href="/tags/science/">science</a><small>1</small></li>
+  
+    <li><a href="/tags/search/">search</a><small>1</small></li>
+  
+    <li><a href="/tags/seo/">seo</a><small>3</small></li>
+  
+    <li><a href="/tags/starlink/">starlink</a><small>1</small></li>
+  
+    <li><a href="/tags/static-sites/">static-sites</a><small>1</small></li>
+  
+    <li><a href="/tags/tdac/">tdac</a><small>1</small></li>
+  
+    <li><a href="/tags/tokyo/">tokyo</a><small>1</small></li>
+  
+    <li><a href="/tags/tools/">tools</a><small>3</small></li>
+  
+    <li><a href="/tags/translation/">translation</a><small>1</small></li>
+  
+    <li><a href="/tags/travel/">travel</a><small>3</small></li>
+  
+    <li><a href="/tags/travel-policy/">travel-policy</a><small>5</small></li>
+  
+    <li><a href="/tags/travel-tech/">travel-tech</a><small>3</small></li>
+  
+    <li><a href="/tags/trip-planning/">trip-planning</a><small>2</small></li>
+  
+    <li><a href="/tags/trust/">trust</a><small>2</small></li>
+  
+    <li><a href="/tags/uk-eta/">uk-eta</a><small>1</small></li>
+  
+    <li><a href="/tags/verification/">verification</a><small>1</small></li>
+  
+    <li><a href="/tags/video/">video</a><small>1</small></li>
+  
+    <li><a href="/tags/visa/">visa</a><small>1</small></li>
+  
+    <li><a href="/tags/wifi/">wifi</a><small>1</small></li>
+  
+    <li><a href="/tags/workflow/">workflow</a><small>3</small></li>
+  
+  </ul>
+</div>
+
+
+  
+  <div class="widget widget-archives">
+    <h3 class="title">Archives</h3>
+    <div class="entry">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">35</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="tripdev-footer-main"><div><div class="tripdev-footer-brandline"><img src="/images/tripdev-logo.svg" alt="TripDev logo"/>TripDev</div><div class="tripdev-footer-tagline">Building and traveling in the AI era</div><p class="tripdev-footer-desc">A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</p></div><div class="tripdev-footer-col"><h4>Explore</h4><ul><li><a href="/build/">Build</a></li><li><a href="/travel/">Travel</a></li><li><a href="/think/">Think</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about/">About</a></li></ul></div><div class="tripdev-footer-col"><h4>Follow</h4><ul><li><a href="/atom.xml">Atom feed</a></li><li><a href="/rss2.xml">RSS feed</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/archives/">Archives</a></li></ul></div></div><div class="tripdev-footer-bottom"><span>&copy; 2026 TripDev &middot; top tier human. All rights reserved.</span><span>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a></span></div></footer>
+  
+<script src="/js/jquery-3.4.1.min.js"></script>
+
+
+<script src="/js/jquery.imagesloaded.min.js"></script>
+
+
+<script src="/js/gallery.js"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+<script>
+(function($){
+  $('.fancybox').fancybox();
+})(jQuery);
+</script>
+
+
+<div class="tripdev-ad-rail tripdev-ad-rail-left" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="tripdev-ad-rail tripdev-ad-rail-right" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div></body>
+</html>
