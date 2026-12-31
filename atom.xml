@@ -10,7 +10,22 @@
   <rights>All rights reserved 2026, top tier human</rights>
   <subtitle>Building and traveling in the AI era</subtitle>
   <title>TripDev</title>
-  <updated>2026-12-30T17:20:00.000Z</updated>
+  <updated>2026-12-30T23:14:00.000Z</updated>
+  <entry>
+    <author>
+      <name>top tier human</name>
+    </author>
+    <category term="Build" scheme="https://tripdev.com/categories/build/"/>
+    <category term="ai" scheme="https://tripdev.com/tags/ai/"/>
+    <category term="agents" scheme="https://tripdev.com/tags/agents/"/>
+    <category term="dev-tools" scheme="https://tripdev.com/tags/dev-tools/"/>
+    <id>https://tripdev.com/2026/12/30/ADE%20Tools%20Layered%20Cockpits%20vs%20Engines%20December%202026/</id>
+    <link href="https://tripdev.com/2026/12/30/ADE%20Tools%20Layered%20Cockpits%20vs%20Engines%20December%202026/"/>
+    <published>2026-12-30T23:14:00.000Z</published>
+    <summary>Claude Code is an engine; T3 Code, Mira, Kettu and Orca are cockpits. A layered map of agentic development environments — what each layer sells, what it depends on, what it costs — checked 2026-12-31.</summary>
+    <title>ADE Tools, Layered: Cockpits vs Engines, December 2026</title>
+    <updated>2026-12-30T23:14:00.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>top tier human</name>
@@ -260,8 +275,8 @@
     </author>
     <category term="Build" scheme="https://tripdev.com/categories/build/"/>
     <category term="ai" scheme="https://tripdev.com/tags/ai/"/>
-    <category term="3d" scheme="https://tripdev.com/tags/3d/"/>
     <category term="agents" scheme="https://tripdev.com/tags/agents/"/>
+    <category term="3d" scheme="https://tripdev.com/tags/3d/"/>
     <id>https://tripdev.com/2026/12/25/I%20Replaced%20Headless%20Blender%20with%20a%20Small%20Rust%20Binary%20and%20Let%20an%20Agent%20Model%20a%20Part/</id>
     <link href="https://tripdev.com/2026/12/25/I%20Replaced%20Headless%20Blender%20with%20a%20Small%20Rust%20Binary%20and%20Let%20an%20Agent%20Model%20a%20Part/"/>
     <published>2026-12-25T17:00:00.000Z</published>

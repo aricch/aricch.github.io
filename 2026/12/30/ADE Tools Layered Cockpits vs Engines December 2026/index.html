@@ -1,0 +1,661 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <title>ADE Tools, Layered: Cockpits vs Engines, December 2026 | TripDev</title>
+  <meta name="author" content="top tier human">
+  
+  <meta name="description" content="Claude Code is an engine; T3 Code, Mira, Kettu and Orca are cockpits. A layered map of agentic development environments — what each layer sells, what it depends on, what it costs — checked 2026-12-31.">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <meta property="og:title" content="ADE Tools, Layered: Cockpits vs Engines, December 2026"/>
+  <meta property="og:site_name" content="TripDev"/>
+
+  
+    <meta property="og:image" content=""/>
+  
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/tripdev-logo.svg">
+  <meta name="theme-color" content="#eef6f5">
+  
+    <link rel="alternate" href="/atom.xml" title="TripDev" type="application/atom+xml"><link rel="alternate" href="/rss2.xml" title="TripDev" type="application/rss+xml">
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+
+<meta name="generator" content="Hexo 8.1.0">
+<style>
+:root{
+  --td-navy:#102a43;
+  --td-navy-2:#163a5c;
+  --td-teal:#0d9488;
+  --td-teal-dark:#0b7285;
+  --td-amber:#f59e0b;
+  --td-ink:#243b53;
+  --td-body:#334e68;
+  --td-muted:#627d98;
+  --td-border:#dbe4ea;
+  --td-card-shadow:0 10px 30px rgba(16,42,67,.08);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 420px at 15% -80px, rgba(13,148,136,.14), rgba(13,148,136,0) 60%),
+    radial-gradient(900px 420px at 85% -80px, rgba(16,42,67,.12), rgba(16,42,67,0) 60%),
+    linear-gradient(180deg,#e9eff3 0,#f3f5f7 460px);
+  color:var(--td-body);
+  font-size:15px;
+}
+::selection{background:rgba(13,148,136,.28)}
+a{color:var(--td-teal-dark)}
+a:hover{color:var(--td-teal);text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid rgba(245,158,11,.65);outline-offset:2px}
+
+/* ---- Brand header bar ---- */
+#header{
+  position:static;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  box-sizing:border-box;
+  margin:22px auto 34px;padding:16px 22px;
+  background:linear-gradient(120deg,#ffffff 0%,#eef6f5 60%,#e7f0f4 130%);
+  border:1px solid #cfdee6;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(16,42,67,.13);
+  text-shadow:none;
+}
+#header .alignleft{float:none;display:flex;align-items:center;gap:14px;min-width:0}
+.tripdev-logo{flex:0 0 auto;line-height:0;border-radius:13px}
+.tripdev-logo img{width:52px;height:52px;border-radius:13px;box-shadow:0 6px 16px rgba(16,42,67,.25)}
+#header h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+#header h1 a{color:var(--td-navy)}
+#header h1 a:hover{color:var(--td-teal-dark);text-decoration:none}
+#header h2{margin-top:5px;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.02em}
+#header h2 a{color:#0f766e}
+#header h2 a:hover{color:var(--td-navy);text-decoration:none}
+#header #main-nav{float:none;font-family:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1}
+#header #main-nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+#header #main-nav li{float:none;margin:0}
+#header #main-nav a{
+  display:inline-block;padding:9px 14px;border-radius:999px;
+  color:#33566e;font-size:14.5px;font-weight:700;letter-spacing:.01em;
+  transition:background .15s ease,color .15s ease;
+}
+#header #main-nav a:hover{background:#e0eeeb;color:var(--td-navy);text-decoration:none}
+#header #main-nav a.tripdev-nav-active{background:var(--td-teal);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.35)}
+#header #main-nav a.tripdev-nav-active:hover{background:#0f766e;color:#fff}
+
+/* ---- Cards, articles, sidebar ---- */
+article,#sidebar .widget{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);
+}
+article header .title{font-weight:750;letter-spacing:-.01em}
+article header .title a{color:var(--td-navy)}
+article header .title a:hover{color:var(--td-teal-dark)}
+article header time{color:var(--td-teal);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.82em}
+article .entry{font-size:15.5px;line-height:1.75;color:var(--td-body)}
+article .entry h1,article .entry h2{color:var(--td-navy);font-weight:750;border-bottom:2px solid rgba(13,148,136,.25)}
+article .entry h3,article .entry h4{color:var(--td-navy);font-weight:700}
+article .entry blockquote{
+  border:none;border-left:4px solid var(--td-amber);background:#fffaf0;
+  padding:14px 22px;text-align:left;border-radius:0 12px 12px 0;
+}
+article footer{border-top:1px solid var(--td-border)}
+article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
+#sidebar .widget .title{
+  color:var(--td-navy);font-weight:750;font-size:1.02em;
+  border-bottom:1px solid var(--td-border);position:relative;padding-left:34px;
+}
+#sidebar .widget .title:before{
+  content:"";position:absolute;left:20px;top:50%;transform:translateY(-50%);
+  width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--td-teal),var(--td-amber));
+}
+#sidebar .widget .entry{font-size:.95em}
+#sidebar .search input{
+  border:1px solid var(--td-border);border-radius:12px;padding:12px 15px;
+  box-shadow:var(--td-card-shadow);color:var(--td-ink);
+}
+#sidebar .search input:focus{border-color:var(--td-teal);outline:none;box-shadow:0 0 0 3px rgba(13,148,136,.22)}
+#pagination a{border-radius:10px;background:#fff;border:1px solid var(--td-border);color:var(--td-navy);font-weight:700;box-shadow:var(--td-card-shadow)}
+#pagination a:hover{background:var(--td-navy);color:#fff}
+
+/* ---- Comments card (match article cards) ---- */
+#comment{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);padding:22px 26px;margin-bottom:34px;
+}
+#comment .title{color:var(--td-navy);font-weight:750;font-size:1.25em;margin-bottom:12px}
+
+/* ---- Footer ---- */
+#footer{
+  box-sizing:border-box;margin:8px auto 44px;padding:20px 24px;
+  background:linear-gradient(120deg,#eef6f5,#e7f0f4);
+  border:1px solid #cfdee6;
+  border-radius:16px;color:#486581;text-align:center;text-shadow:none;
+  box-shadow:0 10px 26px rgba(16,42,67,.10);
+}
+#footer a{color:var(--td-navy);font-weight:700}
+.tripdev-footer-main{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px;text-align:left;padding:6px 6px 18px}
+.tripdev-footer-brandline{display:flex;align-items:center;gap:10px;color:var(--td-navy);font-size:1.2em;font-weight:800}
+.tripdev-footer-brandline img{width:34px;height:34px;border-radius:9px}
+.tripdev-footer-tagline{margin-top:2px;color:var(--td-teal-dark);font-weight:650}
+.tripdev-footer-desc{margin:10px 0 0;color:var(--td-muted);line-height:1.6;max-width:42ch}
+.tripdev-footer-col h4{margin:2px 0 12px;font-size:.82em;letter-spacing:.12em;text-transform:uppercase;color:var(--td-muted)}
+.tripdev-footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.tripdev-footer-col a{color:var(--td-body);font-weight:600;text-decoration:none}
+.tripdev-footer-col a:hover{color:var(--td-teal);text-decoration:underline}
+.tripdev-footer-bottom{border-top:1px solid var(--td-border);padding:16px 6px 2px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;color:var(--td-muted);font-size:.92em;text-align:left}
+.tripdev-footer-bottom a{color:var(--td-teal-dark);font-weight:650;text-decoration:none}
+.tripdev-footer-bottom a:hover{text-decoration:underline}
+@media screen and (max-width:760px){
+  .tripdev-footer-main{grid-template-columns:1fr;gap:20px}
+  .tripdev-footer-bottom{flex-direction:column;gap:4px}
+}
+/* ---- Small screens ---- */
+@media screen and (max-width:760px){
+  #header{flex-direction:column;align-items:flex-start;gap:14px;padding:16px 18px;top:8px;border-radius:16px}
+  #header h1{font-size:29px}
+  .tripdev-logo img{width:44px;height:44px}
+  #header #main-nav a{padding:8px 11px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #header #main-nav a{transition:none}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tripdev.com/#organization","name":"TripDev","url":"https://tripdev.com/","logo":{"@type":"ImageObject","url":"https://tripdev.com/images/tripdev-logo.svg"}},{"@type":"WebSite","@id":"https://tripdev.com/#website","name":"TripDev","alternateName":["tripdev.com","TripDev — Building and traveling in the AI era"],"url":"https://tripdev.com/","description":"A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.","publisher":{"@id":"https://tripdev.com/#organization"},"inLanguage":"en"},{"@type":"BlogPosting","@id":"https://tripdev.com/2026/12/30/ADE Tools Layered Cockpits vs Engines December 2026/#article","headline":"ADE Tools, Layered: Cockpits vs Engines, December 2026","description":"Claude Code is an engine; T3 Code, Mira, Kettu and Orca are cockpits. A layered map of agentic development environments — what each layer sells, what it depends on, what it costs — checked 2026-12-31.","datePublished":"2026-12-30","author":{"@type":"Person","name":"top tier human"},"publisher":{"@id":"https://tripdev.com/#organization"},"isPartOf":{"@id":"https://tripdev.com/#website"},"mainEntityOfPage":"https://tripdev.com/2026/12/30/ADE Tools Layered Cockpits vs Engines December 2026/","inLanguage":"en"}]}</script>
+<style>
+.tripdev-ad-rail{display:none;overflow:hidden}
+@media (min-width:1520px){
+  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
+}
+@media (min-width:1760px){
+  .tripdev-ad-rail{width:160px}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
+}
+.tripdev-ad-rail ins{display:block;width:100%;height:600px}
+.tripdev-ad-bottom{margin:24px 0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>  <link rel="canonical" href="https://tripdev.com/2026/12/30/ADE%20Tools%20Layered%20Cockpits%20vs%20Engines%20December%202026/">
+</head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft"><a class="tripdev-logo" href="/" aria-label="TripDev home"><img src="/images/tripdev-logo.svg" alt="TripDev logo" width="52" height="52"></a>
+  <h1><a href="/">TripDev</a></h1>
+  <h2><a href="/">Building and traveling in the AI era</a></h2>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/">Home</a></li>
+    
+      
+    
+      <li><a href="/build/">Build</a></li>
+    
+      <li><a href="/travel/">Travel</a></li>
+    
+      <li><a href="/think/">Think</a></li>
+    
+      <li><a href="/tools/">Tools</a></li>
+    
+      <li><a href="/about/">About</a></li>
+    
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div id="content" class="inner">
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="post-ADE Tools Layered Cockpits vs Engines December 2026" class="h-entry post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+        <div class="icon"></div>
+        <time class="dt-published" datetime="2026-12-30T23:14:00.000Z"><a href="/2026/12/30/ADE%20Tools%20Layered%20Cockpits%20vs%20Engines%20December%202026/">2026-12-30</a></time>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">ADE Tools, Layered: Cockpits vs Engines, December 2026</h1>
+  
+
+    </header>
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p>Claude Code is an engine. T3 Code, Mira, Kettu and Orca are cockpits. They are not the same kind of thing, and ranking them on one list is the most common mistake in ADE (agentic development environment) comparisons. The short version, as of 2026-12-31: pick one orchestration cockpit, point it at the one to three agent engines you already pay for, and budget for the engines — the cockpit is often free, the fleet is not.</p>
+<p>This is a layered framework plus a pricing fine-print check, not a hands-on review. No tool here was run on a real repository for this piece. The T3 Code, Mira and Kettu homepages, Orca’s GitHub repository, and Warp’s ADE definition were checked live on 2026-12-31; GitHub figures for those projects and Mira’s pricing page come from same-day web indexing. Everything else — most prices and quotas — comes from December 2026 second-hand tracking that cites vendor pages, and is labelled as such below. This market changes weekly. Recheck any price on the vendor’s pricing page the day you buy.</p>
+<span id="more"></span>
+
+<h2 id="First-separate-the-layers"><a href="#First-separate-the-layers" class="headerlink" title="First, separate the layers"></a>First, separate the layers</h2><p>Two questions sort the whole field: what does it sell you, and what does it depend on? Warp popularized the term ADE in June 2025; its definition page (published 2026-08-31, updated 2026-10-06, checked 2026-12-31) calls an ADE development tooling built around AI coding agents as first-class participants, with the developer supervising, steering and taking over. This piece narrows that definition to the orchestration layer, because that is where the confusion lives.</p>
+<p><strong>A · Orchestration layer &#x2F; fleet ADE.</strong> These command several models and bots at once. What you buy is the cockpit: parallel sessions, worktree or container isolation, a coordinator that splits work, a review inbox and diff view, merge and PR flow, scheduled tasks, phone remote control. What it depends on is layer B — the engines and their subscriptions. Without an engine, a cockpit runs nothing. Examples: T3 Code, Mira, Kettu, Orca, JetBrains Air, the Antigravity app, Devin Desktop’s Command Center, Cursor&#x2F;Grok Build’s Agents Window, Trae’s Agent mode. Typical combinations: Orca + Claude Code, T3 + Codex, Mira + Claude Code&#x2F;Codex, Kettu + any of its 52 engines.</p>
+<p><strong>B · Single-agent engines.</strong> The thing being commanded. You buy one agent — a model plus harness plus tools — working in your terminal or editor, and it depends on a model subscription or API key. Calling these ADEs is a miscategorization: they are engines, not the fleet layer. Claude Code’s agent teams and Codex&#x2F;OpenCode subagents are parallelism inside one vendor’s engine, not cross-vendor fleet orchestration. Examples: Claude Code, Codex CLI, OpenCode, Amp, Gemini CLI, Pi, Copilot CLI, Kimi Code, Qwen Code, Cline, goose.</p>
+<p><strong>C · AI IDEs with agents.</strong> You buy an editor — completion, debugging, refactoring — plus an agent panel, depending on its own model plan and&#x2F;or layer B engines. The boundary is porous: Cursor itself is an IDE, and only its Agents Window belongs to layer A; per second-hand sources it does not merge output or stop two agents writing the same file, so coordination stays your job. Windsurf no longer exists: Cognition renamed it Devin Desktop on 2026-06-02. Examples: Cursor&#x2F;Grok Build, Trae (IDE mode), Kiro, Zed, Devin Desktop.</p>
+<p><strong>D · Cloud &#x2F; async agents.</strong> You buy an agent running in the vendor’s VM or container, usually triggered from GitHub, Slack or Linear, returning a PR. They depend on repository access plus vendor quota. They are execution targets, not cockpits — layer A tools increasingly launch and supervise them. Examples: Devin Cloud, Copilot Coding Agent, Codex Cloud, Cursor&#x2F;Grok Build Cloud Agents, Antigravity cloud tasks, Mira cloud spaces, Orca cloud VMs.</p>
+<p><strong>E · App generators (not ADEs).</strong> You buy “one sentence in, a running app out” — scaffolding, preview, hosting, often database and login. They depend on nothing you already have; the environment is theirs. Listing them as ADEs confuses “AI writes code” with “a development environment for your repository”. The sane flow is generator for v1, migrate into a repo, continue with layers A+B. Examples: Lovable, Bolt.new, v0, Replit Agent, Emergent, Base44.</p>
+<p>The two main layers mesh like this: the cockpit itself writes no code and mostly ships no model. It splits the goal, hands pieces to different engines running in isolated worktrees, and diffs come back to you for review and merge. Merging is still a human job — Mira says so explicitly, and T3, Orca and Kettu give you diff&#x2F;PR tooling, not automatic merging.</p>
+<h2 id="The-selection-rule"><a href="#The-selection-rule" class="headerlink" title="The selection rule"></a>The selection rule</h2><p>Most answers have the same shape: <strong>one layer A cockpit plus one to three layer B engines you already pay for</strong> — Orca + Claude Code + Codex, T3 Code + Claude Code + Grok Build, Mira + Claude Code + Codex. Do not buy a second cockpit to fix the first. If you have no agent subscription yet, buy an engine first; a cockpit with nothing to command is furniture.</p>
+<p>Within that shape: free cockpit with phone approvals, T3 Code; widest coverage or self-hosting, Kettu; fleet scale and bots, Orca; coordinator splitting work by default for a small team, Mira; strongest single agent, Claude Code; already paying for ChatGPT, Codex; live in the editor, Cursor&#x2F;Grok Build; hand off tickets and wait for PRs, Devin or Copilot Coding Agent; open, cheap, private, Orca + OpenCode&#x2F;Cline BYOK; prototype without coding, Lovable&#x2F;Bolt&#x2F;v0&#x2F;Replit — not an ADE.</p>
+<h2 id="The-main-tools-with-verification-status"><a href="#The-main-tools-with-verification-status" class="headerlink" title="The main tools, with verification status"></a>The main tools, with verification status</h2><p>Entry price is the tool itself. A $0 cockpit or BYOK engine excludes the agent subscriptions and API bills you pay separately. Prices are USD, before tax.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Layer</th>
+<th>Entry price</th>
+<th>Open source</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T3 Code</td>
+<td>A cockpit</td>
+<td>$0</td>
+<td>MIT</td>
+<td>Homepage checked live 2026-12-31; GitHub figures indexed same day</td>
+</tr>
+<tr>
+<td>Mira (ex-Mirasim)</td>
+<td>A cockpit</td>
+<td>$0 &#x2F; $19&#x2F;mo and up</td>
+<td>No</td>
+<td>Homepage checked live 2026-12-31; pricing page indexed same day</td>
+</tr>
+<tr>
+<td>Kettu</td>
+<td>A cockpit</td>
+<td>$0</td>
+<td>AGPL-3.0</td>
+<td>Homepage checked live 2026-12-31 (v0.2.1); GitHub indexed same day</td>
+</tr>
+<tr>
+<td>Orca (Stably AI)</td>
+<td>A cockpit</td>
+<td>$0</td>
+<td>MIT</td>
+<td>GitHub checked 2026-12-31: 226,409 stars</td>
+</tr>
+<tr>
+<td>JetBrains Air</td>
+<td>A cockpit</td>
+<td>via JetBrains AI credits ($10&#x2F;mo and up, second-hand)</td>
+<td>No</td>
+<td>December second-hand tracking</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>B engine</td>
+<td>$20&#x2F;mo and up</td>
+<td>No</td>
+<td>December second-hand tracking</td>
+</tr>
+<tr>
+<td>OpenAI Codex</td>
+<td>B engine</td>
+<td>$20&#x2F;mo and up</td>
+<td>CLI Apache-2.0</td>
+<td>December second-hand tracking</td>
+</tr>
+<tr>
+<td>OpenCode</td>
+<td>B engine</td>
+<td>$0 (optional Go $10&#x2F;mo)</td>
+<td>MIT</td>
+<td>December second-hand tracking</td>
+</tr>
+<tr>
+<td>Cline</td>
+<td>B engine</td>
+<td>$0 BYOK (ClinePass $9.99&#x2F;mo, status disputed)</td>
+<td>Apache-2.0</td>
+<td>December second-hand tracking</td>
+</tr>
+<tr>
+<td>Cursor → Grok Build</td>
+<td>C IDE (Agents Window &#x3D; A)</td>
+<td>$8&#x2F;mo and up (new tiers)</td>
+<td>No</td>
+<td>December second-hand tracking</td>
+</tr>
+<tr>
+<td>Devin Desktop (ex-Windsurf)</td>
+<td>C IDE + A board</td>
+<td>$20&#x2F;mo and up</td>
+<td>No</td>
+<td>December second-hand tracking</td>
+</tr>
+<tr>
+<td>Kiro</td>
+<td>C IDE</td>
+<td>$20&#x2F;mo and up</td>
+<td>No</td>
+<td>December second-hand tracking</td>
+</tr>
+<tr>
+<td>GitHub Copilot</td>
+<td>C&#x2F;D</td>
+<td>$10&#x2F;mo and up</td>
+<td>No</td>
+<td>December second-hand tracking</td>
+</tr>
+<tr>
+<td>Devin Cloud</td>
+<td>D async</td>
+<td>$20&#x2F;mo and up</td>
+<td>No</td>
+<td>December second-hand tracking</td>
+</tr>
+<tr>
+<td>Google Antigravity</td>
+<td>A&#x2F;B&#x2F;D mix</td>
+<td>$0 &#x2F; $19.99&#x2F;mo and up</td>
+<td>No</td>
+<td>December second-hand tracking</td>
+</tr>
+<tr>
+<td>Lovable &#x2F; Bolt &#x2F; v0 &#x2F; Replit</td>
+<td>E generators</td>
+<td>$20–30&#x2F;mo</td>
+<td>No</td>
+<td>December second-hand tracking</td>
+</tr>
+</tbody></table>
+<p>A few notes the table cannot carry. T3 Code is a free MIT control plane over agents already installed on your machine — desktop, web and phone — and does not resell tokens; its GitHub index showed 118,606 stars on 2026-12-31 while its own homepage said “108k+”, so treat the magnitude as real and the exact figure as unsettled. Mira is the only one of the three newer cockpits whose coordinator, Mira Bot, is present by default in every space, splitting work and surfacing only decisions; it is proprietary, renamed from Mirasim on 2026-12-02, and explicitly does not merge for you. Kettu runs 52 agents side by side in one window with automatic worktrees and a self-hosted encrypted relay; it is also the youngest here, repository created 2026-10-20, 3,723 stars at indexing. Orca is the most mature fleet tool of the layer — one worktree per agent, one prompt fanned out, diffs compared, winner merged — MIT, no paid tier, coordinator still an Experimental setting.</p>
+<p>On the engine side, second-hand December tracking puts Claude Code at $20&#x2F;mo Pro (annual $17), $100 Max, $200 Ultra, with a five-hour rolling limit that parallel sessions drain roughly ten times faster from the same pool. Codex starts at $20&#x2F;mo Plus with full features, and since 2026-12-14 shares one usage pool with ChatGPT. OpenCode is the open BYOK engine: the agent is $0, you pay model vendors directly. Cursor’s rename to Grok Build (2026-11-30, after SpaceX’s reported acquisition of Anysphere) brought new $8&#x2F;$30&#x2F;$100&#x2F;$200 tiers per December reports; old $20 Pro pricing is legacy for existing users, and whether new buyers can still get it is disputed between sources.</p>
+<h2 id="Cost-20-buys-one-agent-a-fleet-multiplies"><a href="#Cost-20-buys-one-agent-a-fleet-multiplies" class="headerlink" title="Cost: $20 buys one agent, a fleet multiplies"></a>Cost: $20 buys one agent, a fleet multiplies</h2><p>Layering splits the bill in two. The cockpit bill is small: T3, Kettu and Orca are $0, Mira $0–19&#x2F;mo and up. The engine bill follows a rule of thumb — $20&#x2F;mo buys one good agent subscription: Claude Pro, Codex Plus, Devin Pro, Kiro Pro; Cursor Premium is $30. A fleet multiplies the second bill, either as stacked subscriptions (cockpit $0 + N × $20) or as token burn, when parallel subagents drain one quota pool N times faster. Budget for the parallel scenario, not the single-agent one, and do not mistake a free cockpit for a $0 total.</p>
+<p>Two calculators here price that second bill: the <a href="https://tripdev.com/llm-token-cost-calculator/">LLM token and agent cost calculator</a> for the token volume parallel sessions consume, and the <a href="https://tripdev.com/self-hosted-llm-vram-calculator/">self-hosted LLM vs API and VRAM calculator</a> for whether your GPU fits an open model and where break-even sits. Both use dated, editable prices.</p>
+<p>Watch the fine print on “unlimited”: it almost always refers to completion or Tab. Agent usage is metered by quota, credits or tokens everywhere. Read the quota, not the headline.</p>
+<h2 id="2026-renames-acquisitions-shutdowns"><a href="#2026-renames-acquisitions-shutdowns" class="headerlink" title="2026: renames, acquisitions, shutdowns"></a>2026: renames, acquisitions, shutdowns</h2><p>The biggest variable this year was not features but ownership. Guides budgeting by old names and old prices are mostly expired.</p>
+<ul>
+<li>2026-02-08 — T3 Code repository created; Orca’s followed on 2026-03-17, JetBrains Air public preview on 2026-03-09.</li>
+<li>2026-04-14 — Devin retired its $500&#x2F;mo Team tier; self-serve pricing moved from ACUs to quota plus credits.</li>
+<li>2026-05-15 — Roo Code shut down, repository archived at v3.54.0; team moved to Roomote, community fork ZooCode continues the line.</li>
+<li>2026-05-19 — Google Antigravity 2.0 became a multi-agent platform; on 2026-06-18 it absorbed Gemini CLI personal accounts.</li>
+<li>2026-06-01&#x2F;02 — Copilot moved to AI-credit billing; Windsurf renamed Devin Desktop, Cascade retired 2026-07-01.</li>
+<li>2026-08-14 — SpaceX reportedly completed acquiring Cursor’s parent Anysphere (December reports say about $60B in stock; second-hand).</li>
+<li>2026-09 — Trae doubled new-subscription prices (Pro $10 → $20); OpenCode v2.0 shipped; Devin’s own SWE-2 model landed 2026-09-10.</li>
+<li>2026-10 — TraeCode and TraeWork merged (10-09); Augment Code acquired by Harness; Factory Droid 1.0 (10-29); Jules announced wind-down (10-29); Kettu repository created 2026-10-20.</li>
+<li>2026-11-19 — Orca Bots and Devin Bots launched the same day: bots that take goals and open their own sessions became a layer of their own.</li>
+<li>2026-11-30 — Cursor renamed Grok Build, pricing pivoting to the Grok&#x2F;Composer model pool.</li>
+<li>2026-12-02 — Mirasim renamed Mira, moved to mira.pro.</li>
+<li>2026-12-31 — Jules shut down (read-only since 11-11); Orca verified at 226,409 stars, MIT.</li>
+</ul>
+<p>Model names churned just as fast — GPT-5 to GPT-6, Claude 5.5 to 5.6, Gemini 4 variants — so any guide from before November 2026 is probably wrong on models and prices alike.</p>
+<h2 id="Open-questions-kept-open"><a href="#Open-questions-kept-open" class="headerlink" title="Open questions, kept open"></a>Open questions, kept open</h2><p>These had no settled answer at snapshot time. Confirm each before buying or migrating; they mark the edge of second-hand tracking.</p>
+<ul>
+<li><strong>Prices not rechecked vendor by vendor on 2026-12-31.</strong> Cursor&#x2F;Grok Build, Devin, Claude, Codex, Antigravity, Kiro, Copilot, Amp, Factory, OpenCode, Cline, Trae and Zed prices rest on December 1–28 second-hand tracking citing vendor pages. Prices, quotas and model lists change weekly.</li>
+<li><strong>Three source conflicts.</strong> ClinePass: one source says sales stopped 2026-12-16 (Replit acquisition), others still list $9.99&#x2F;mo as current — check cline.bot&#x2F;pricing. Junie Lite expiry: JetBrains site&#x2F;FAQ say the offer ends 2026-12-31, docs say it does not expire. Cursor legacy plans: whether new users can buy $20 Pro &#x2F; $60 Pro+, and whether third-party models remain on each tier, differs between sources.</li>
+<li><strong>Quota black boxes.</strong> Devin, Amp and Factory publish tier names and multipliers, not token or message counts, so per-task cost cannot be derived from public pages. Antigravity and Copilot quotas are likewise not fully public.</li>
+<li><strong>T3 Code unknowns.</strong> Latest stable version is unsettled (second-hand sources conflict, v0.1.x vs v0.2.x; 1,026 releases indexed). A November telemetry controversy — analytics code reportedly reading hashed account IDs from local Codex&#x2F;Claude files, reportedly stopped in v0.1.12 on 11-25 — appears only in second-hand reporting and was not verified against T3’s official changelog. T3 Connect machine limits (free tier reportedly 3) are likewise second-hand only.</li>
+<li><strong>Mira unknowns.</strong> Claims that Mira Bot works only through Claude Code and Codex, an 8KB&#x2F;24-hop relay limit, and version v0.0.881 are second-hand only. Its Product Hunt rank conflicts between the homepage badge (first of the day) and second-hand reporting (second on 12-06). Mira’s claimed token multiples versus Cursor&#x2F;OpenCode are vendor marketing, not independently verified.</li>
+<li><strong>Kettu licensing.</strong> The repository is AGPL-3.0 with a LICENSE-EXCEPTION file; a second-hand review (checked 12-28) says some UI components are proprietary rather than AGPL. The exception file itself was not read for this piece. Container&#x2F;VM isolation appears only in second-hand sources; the README says worktrees.</li>
+<li><strong>Orca connectors and agy terms.</strong> Privacy&#x2F;retention of Orca’s hosted Slack&#x2F;Linear&#x2F;GitHub connectors, and how strictly Antigravity’s consumer terms against wrapping the agy CLI in third-party software are enforced, rest on second-hand reporting, not Orca’s public README. Orca star counts through December ranged from about 180k to 226k — read them as magnitude only. Stars are not quality or stability either way.</li>
+<li><strong>No hands-on testing.</strong> Nothing here was run. Pros and cons synthesize vendor documentation and December 2026 reviews. Before committing, try the free tier or an $8–20 entry plan on your own repository, in your main language, at your repo’s scale, for a week.</li>
+</ul>
+<h2 id="Sources"><a href="#Sources" class="headerlink" title="Sources"></a>Sources</h2><p>First-hand, checked live or indexed 2026-12-31: T3 Code homepage (t3.codes) and GitHub (github.com&#x2F;pingdotgg&#x2F;t3code); Mira homepage and pricing (mira.pro, mira.pro&#x2F;pricing) and its 2026-12-05 orchestration comparison post; Kettu homepage (kettu.sh, v0.2.1) and GitHub (github.com&#x2F;KettuAI&#x2F;Kettu); Orca GitHub (github.com&#x2F;stablyai&#x2F;orca, fetched 2026-12-31 03:34 UTC) and orca.dev; Warp, “What Is an Agentic Development Environment (ADE)?” (warp.dev, published 2026-08-31, updated 2026-10-06).</p>
+<p>Second-hand, December 2026 tracking citing vendor pages at their check dates, by tool: Cursor&#x2F;Grok Build (ainewground, aitoolsexaminer, techonplay, aiunfiltered); Windsurf&#x2F;Devin Desktop (gappsy, digitalbydefault); Devin (lizard.build, neuralminute, aistackguides); Claude Code (agentgid, su8.codes, cloudzero); Codex (turboai, codeai, corpoagents); Antigravity&#x2F;Jules (acceptallhq, completeaitools, cloudzero); Junie&#x2F;Air (ide.tools, blog.jetbrains.com&#x2F;air, agentscamp); Kiro (better-design, inferrealm, toolask); Copilot (aitoolsexaminer, promptwises, codeai); Amp (whichaicoder, software-lifecycle, tooltier); Factory&#x2F;Droid (reveneau, sydla); OpenCode (inferrealm, jonathanai, pondero); Cline&#x2F;Roo (reviewramble, futurecraft, codurvy); Trae (better-design, theaiagentindex, app-duo); Zed and app generators (subhorizon, acceptallhq, swapfire); T3 second-hand (gitr3kt, agentintellect — including the unverified telemetry claim); Mira second-hand (aiagentslist, chatgate, aifly.tools); Kettu second-hand (aifrontierpost, dbggr.dev — including the licensing claim). Domains are .com unless shown.</p>
+<p>Snapshot date 2026-12-31. If you are reading this later, assume prices and names have moved and recheck before buying.</p>
+
+      
+    </div>
+    <footer>
+      
+        
+  
+  <div class="categories">
+    <a href="/build/">Build</a>
+  </div>
+
+        
+  
+  <div class="tags">
+    <a href="/tags/ai/">ai</a>, <a href="/tags/agents/">agents</a>, <a href="/tags/dev-tools/">dev-tools</a>
+  </div>
+
+      
+      <div class="clearfix"></div>
+    </footer>
+  </div>
+
+<aside class="tripdev-newsletter" style="margin:2rem 0;padding:1.25rem 1.5rem;border:1px solid #cfe3e0;border-radius:12px;background:#f4faf9;">
+  <p style="margin:0 0 .35rem;font-weight:700;color:#123a4d;">The TripDev weekly</p>
+  <p style="margin:0 0 .9rem;color:#3d5a66;">One email a week: hands-on AI tool tests, travel fine print worth knowing, and one essay worth your time. No spam, unsubscribe anytime.</p>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/tripdev" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/tripdev','popupwindow')" style="display:flex;gap:.5rem;flex-wrap:wrap;">
+    <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 220px;padding:.55rem .8rem;border:1px solid #b9d4d0;border-radius:8px;font:inherit;">
+    <button type="submit" style="padding:.55rem 1.1rem;border:0;border-radius:8px;background:#0f766e;color:#fff;font:inherit;font-weight:600;cursor:pointer;">Subscribe</button>
+  </form>
+</aside>
+</article>
+
+
+<section id="comment">
+  <h1 class="title">Comments</h1>
+
+  
+      
+
+<script src="https://giscus.app/client.js" data-repo="aricch/aricch.github.io" data-repo-id="MDEwOlJlcG9zaXRvcnkxNzgyMDM5NTQ=" data-category="Announcements" data-category-id="DIC_kwDOCp8tMs4DOa4J" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="light" data-lang="en" crossorigin="anonymous" async></script>
+      
+  
+</section>
+<div class="tripdev-ad-bottom">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+  <div class="search">
+  <form action="//google.com/search" method="get" accept-charset="utf-8">
+    <input type="search" name="q" results="0" placeholder="Search">
+    <input type="hidden" name="as_sitesearch" value="tripdev.com">
+  </form>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Categories</h3>
+  <ul class="entry">
+  
+    <li><a href="/build/">Build</a><small>15</small></li>
+    <li><a href="/travel/">Travel</a><small>9</small></li>
+    <li><a href="/think/">Think</a><small>16</small></li>
+  
+    
+  
+    
+  
+  </ul>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Tags</h3>
+  <ul class="entry">
+  
+    <li><a href="/tags/3d/">3d</a><small>1</small></li>
+  
+    <li><a href="/tags/agents/">agents</a><small>3</small></li>
+  
+    <li><a href="/tags/ai/">ai</a><small>20</small></li>
+  
+    <li><a href="/tags/ai-agents/">ai-agents</a><small>1</small></li>
+  
+    <li><a href="/tags/ai-tools/">ai-tools</a><small>1</small></li>
+  
+    <li><a href="/tags/airlines/">airlines</a><small>1</small></li>
+  
+    <li><a href="/tags/automation/">automation</a><small>2</small></li>
+  
+    <li><a href="/tags/china/">china</a><small>1</small></li>
+  
+    <li><a href="/tags/computer-vision/">computer-vision</a><small>1</small></li>
+  
+    <li><a href="/tags/dev-tools/">dev-tools</a><small>1</small></li>
+  
+    <li><a href="/tags/engineering/">engineering</a><small>1</small></li>
+  
+    <li><a href="/tags/entry-requirements/">entry-requirements</a><small>2</small></li>
+  
+    <li><a href="/tags/esim/">esim</a><small>1</small></li>
+  
+    <li><a href="/tags/etias/">etias</a><small>1</small></li>
+  
+    <li><a href="/tags/experiments/">experiments</a><small>6</small></li>
+  
+    <li><a href="/tags/fare-prediction/">fare-prediction</a><small>1</small></li>
+  
+    <li><a href="/tags/flights/">flights</a><small>1</small></li>
+  
+    <li><a href="/tags/future/">future</a><small>7</small></li>
+  
+    <li><a href="/tags/game-development/">game-development</a><small>1</small></li>
+  
+    <li><a href="/tags/gemini/">gemini</a><small>1</small></li>
+  
+    <li><a href="/tags/geo/">geo</a><small>2</small></li>
+  
+    <li><a href="/tags/github-pages/">github-pages</a><small>2</small></li>
+  
+    <li><a href="/tags/hexo/">hexo</a><small>1</small></li>
+  
+    <li><a href="/tags/hopper/">hopper</a><small>1</small></li>
+  
+    <li><a href="/tags/indie-dev/">indie-dev</a><small>3</small></li>
+  
+    <li><a href="/tags/local-ai/">local-ai</a><small>1</small></li>
+  
+    <li><a href="/tags/longform/">longform</a><small>4</small></li>
+  
+    <li><a href="/tags/ownership/">ownership</a><small>1</small></li>
+  
+    <li><a href="/tags/philosophy/">philosophy</a><small>2</small></li>
+  
+    <li><a href="/tags/platforms/">platforms</a><small>1</small></li>
+  
+    <li><a href="/tags/pricing/">pricing</a><small>2</small></li>
+  
+    <li><a href="/tags/programming-languages/">programming-languages</a><small>1</small></li>
+  
+    <li><a href="/tags/prototyping/">prototyping</a><small>1</small></li>
+  
+    <li><a href="/tags/rag/">rag</a><small>1</small></li>
+  
+    <li><a href="/tags/retrieval/">retrieval</a><small>1</small></li>
+  
+    <li><a href="/tags/science/">science</a><small>1</small></li>
+  
+    <li><a href="/tags/search/">search</a><small>1</small></li>
+  
+    <li><a href="/tags/seo/">seo</a><small>3</small></li>
+  
+    <li><a href="/tags/starlink/">starlink</a><small>1</small></li>
+  
+    <li><a href="/tags/static-sites/">static-sites</a><small>1</small></li>
+  
+    <li><a href="/tags/tdac/">tdac</a><small>1</small></li>
+  
+    <li><a href="/tags/tokyo/">tokyo</a><small>1</small></li>
+  
+    <li><a href="/tags/tools/">tools</a><small>3</small></li>
+  
+    <li><a href="/tags/translation/">translation</a><small>1</small></li>
+  
+    <li><a href="/tags/travel/">travel</a><small>3</small></li>
+  
+    <li><a href="/tags/travel-policy/">travel-policy</a><small>5</small></li>
+  
+    <li><a href="/tags/travel-tech/">travel-tech</a><small>3</small></li>
+  
+    <li><a href="/tags/trip-planning/">trip-planning</a><small>2</small></li>
+  
+    <li><a href="/tags/trust/">trust</a><small>2</small></li>
+  
+    <li><a href="/tags/uk-eta/">uk-eta</a><small>1</small></li>
+  
+    <li><a href="/tags/verification/">verification</a><small>1</small></li>
+  
+    <li><a href="/tags/video/">video</a><small>1</small></li>
+  
+    <li><a href="/tags/visa/">visa</a><small>1</small></li>
+  
+    <li><a href="/tags/wifi/">wifi</a><small>1</small></li>
+  
+    <li><a href="/tags/workflow/">workflow</a><small>3</small></li>
+  
+  </ul>
+</div>
+
+
+  
+  <div class="widget widget-archives">
+    <h3 class="title">Archives</h3>
+    <div class="entry">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">35</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="tripdev-footer-main"><div><div class="tripdev-footer-brandline"><img src="/images/tripdev-logo.svg" alt="TripDev logo"/>TripDev</div><div class="tripdev-footer-tagline">Building and traveling in the AI era</div><p class="tripdev-footer-desc">A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</p></div><div class="tripdev-footer-col"><h4>Explore</h4><ul><li><a href="/build/">Build</a></li><li><a href="/travel/">Travel</a></li><li><a href="/think/">Think</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about/">About</a></li></ul></div><div class="tripdev-footer-col"><h4>Follow</h4><ul><li><a href="/atom.xml">Atom feed</a></li><li><a href="/rss2.xml">RSS feed</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/archives/">Archives</a></li></ul></div></div><div class="tripdev-footer-bottom"><span>&copy; 2026 TripDev &middot; top tier human. All rights reserved.</span><span>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &middot; Hosted on <a href="https://www.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a></span></div></footer>
+  
+<script src="/js/jquery-3.4.1.min.js"></script>
+
+
+<script src="/js/jquery.imagesloaded.min.js"></script>
+
+
+<script src="/js/gallery.js"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+<script>
+(function($){
+  $('.fancybox').fancybox();
+})(jQuery);
+</script>
+
+
+<div class="tripdev-ad-rail tripdev-ad-rail-left" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="tripdev-ad-rail tripdev-ad-rail-right" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div></body>
+</html>
