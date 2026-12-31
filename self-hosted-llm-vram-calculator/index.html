@@ -29,22 +29,7 @@
   <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
   
 
-<meta name="generator" content="Hexo 8.1.0">
-<style>
-.tripdev-ad-rail{display:none}
-@media (min-width:1520px){
-  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
-  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
-  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
-}
-@media (min-width:1760px){
-  .tripdev-ad-rail{width:160px}
-  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
-  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
-}
-.tripdev-ad-rail ins{display:block;width:100%;height:600px}
-.tripdev-ad-bottom{margin:24px 0 8px}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>  <link rel="canonical" href="https://tripdev.com/self-hosted-llm-vram-calculator/">
+<meta name="generator" content="Hexo 8.1.0">  <link rel="canonical" href="https://tripdev.com/self-hosted-llm-vram-calculator/">
 
 <style>
 :root{
@@ -185,7 +170,22 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   #header #main-nav a{transition:none}
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tripdev.com/#organization","name":"TripDev","url":"https://tripdev.com/","logo":{"@type":"ImageObject","url":"https://tripdev.com/images/tripdev-logo.svg"}},{"@type":"WebSite","@id":"https://tripdev.com/#website","name":"TripDev","alternateName":["tripdev.com","TripDev — Building and traveling in the AI era"],"url":"https://tripdev.com/","description":"A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.","publisher":{"@id":"https://tripdev.com/#organization"},"inLanguage":"en"}]}</script></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tripdev.com/#organization","name":"TripDev","url":"https://tripdev.com/","logo":{"@type":"ImageObject","url":"https://tripdev.com/images/tripdev-logo.svg"}},{"@type":"WebSite","@id":"https://tripdev.com/#website","name":"TripDev","alternateName":["tripdev.com","TripDev — Building and traveling in the AI era"],"url":"https://tripdev.com/","description":"A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.","publisher":{"@id":"https://tripdev.com/#organization"},"inLanguage":"en"}]}</script>
+<style>
+.tripdev-ad-rail{display:none}
+@media (min-width:1520px){
+  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
+}
+@media (min-width:1760px){
+  .tripdev-ad-rail{width:160px}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
+}
+.tripdev-ad-rail ins{display:block;width:100%;height:600px}
+.tripdev-ad-bottom{margin:24px 0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script></head>
 
 
 <body>
@@ -610,7 +610,7 @@ var SHV = (function () {
 <p><strong>Does quantization hurt quality enough to matter?</strong> llama.cpp’s own docs note quantization may introduce accuracy loss, measured by perplexity or KL divergence, minimized with an importance matrix. Q4_K_M is the common default because the loss is usually small; Q3 and below need task-level testing, and the cost saving from a smaller quant is worthless if the smaller model fails the task — the same per-successful-task logic as our <a href="/llm-token-cost-calculator/">agent cost calculator</a>.</p>
 <p><strong>Cloud GPU or buy?</strong> Renting converts the fixed-cost problem into a per-hour one: at the from-price of $0.34&#x2F;hour, a rented 4090 generating 73 hours a month costs about $25 with no idle bill and no resale risk, which beats owning at low utilization and loses at high. The crossover is exactly the break-even the tool computes — run both modes with your numbers.</p>
 <p><strong>What utilization should I enter?</strong> Your generating hours divided by powered-on hours, from logs if you have them. A personal assistant used an hour a day on an always-on machine is about 4%. A batch pipeline that runs all night is 30–50%. If you do not know, enter 5% and see whether the purchase still survives; optimism here is the most expensive input on the page.</p>
-<h2 id="Related-TripDev-tools-and-reading"><a href="#Related-TripDev-tools-and-reading" class="headerlink" title="Related TripDev tools and reading"></a>Related TripDev tools and reading</h2><p>Price the API side properly — cache, batch, retries, cost per successful task — with the <a href="/llm-token-cost-calculator/">LLM Token Counter and Agent Cost Calculator</a>, which shares this page’s price table. The decision framework behind the numbers is in <a href="/2026/12/22/Local%20Models%20After%20the%20Ladder%20News%20A%20Decision%20Framework%20Not%20a%20Benchmark/">Local Models After the Ladder News</a>, and why verification, not generation, becomes the bottleneck is <a href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/">Checking the Agent Is the New Job</a>. More in the <a href="/build/">Build column</a> and on the <a href="/tools/">Tools page</a>. Embedding this calculator in a forum post, wiki or README: use the embed button above — the code carries your current parameters, so readers land on your numbers, not the defaults.</p>
+<h2 id="Related-TripDev-tools-and-reading"><a href="#Related-TripDev-tools-and-reading" class="headerlink" title="Related TripDev tools and reading"></a>Related TripDev tools and reading</h2><p>Price the API side properly — cache, batch, retries, cost per successful task — with the <a href="/llm-token-cost-calculator/">LLM Token Counter and Agent Cost Calculator</a>, which shares this page’s price table. The decision framework behind the numbers is in <a href="/2026/12/22/Local%20Models%20After%20the%20Ladder%20News%20A%20Decision%20Framework%20Not%20a%20Benchmark/">Local Models After the Ladder News</a>, and why verification, not generation, becomes the bottleneck is <a href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/">Checking the Agent Is the New Job</a>. Scheduling the overnight batch run itself — and converting it between crontab, GitHub Actions, Kubernetes and systemd without the OR-rule or UTC surprises — is the <a href="/cron-expression-converter/">Cron Expression Explainer and Dialect Converter</a>. More in the <a href="/build/">Build column</a> and on the <a href="/tools/">Tools page</a>. Embedding this calculator in a forum post, wiki or README: use the embed button above — the code carries your current parameters, so readers land on your numbers, not the defaults.</p>
 <p><em>Vendor memory specs, llama.cpp bits-per-weight, RunPod from-prices and API list prices checked 30 December 2026 against the sources linked above. Purchase prices, wattages and throughputs in presets are editable assumptions, not measurements or quotes. This page is arithmetic, not financial advice. One weekly email with hands-on tests and fine print: <a target="_blank" rel="noopener" href="https://buttondown.com/tripdev">subscribe here</a>.</em></p>
 
       

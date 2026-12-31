@@ -1,0 +1,1091 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <title>Cron Expression Explainer and Dialect Converter | TripDev</title>
+  <meta name="author" content="top tier human">
+  
+  <meta name="description" content="Paste a cron expression and get a plain-English explanation, the next 10 run times in your time zone with daylight-saving skips and repeats flagged, and the same schedule converted between crontab, GitHub Actions, Kubernetes CronJob and systemd timer OnCalendar — with the cases that cannot convert exactly called out. Runs in your browser.">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <meta property="og:title" content="Cron Expression Explainer and Dialect Converter"/>
+  <meta property="og:site_name" content="TripDev"/>
+
+  
+    <meta property="og:image" content=""/>
+  
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/tripdev-logo.svg">
+  <meta name="theme-color" content="#eef6f5">
+  
+    <link rel="alternate" href="/atom.xml" title="TripDev" type="application/atom+xml"><link rel="alternate" href="/rss2.xml" title="TripDev" type="application/rss+xml">
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+
+<meta name="generator" content="Hexo 8.1.0">  <link rel="canonical" href="https://tripdev.com/cron-expression-converter/">
+
+<style>
+:root{
+  --td-navy:#102a43;
+  --td-navy-2:#163a5c;
+  --td-teal:#0d9488;
+  --td-teal-dark:#0b7285;
+  --td-amber:#f59e0b;
+  --td-ink:#243b53;
+  --td-body:#334e68;
+  --td-muted:#627d98;
+  --td-border:#dbe4ea;
+  --td-card-shadow:0 10px 30px rgba(16,42,67,.08);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 420px at 15% -80px, rgba(13,148,136,.14), rgba(13,148,136,0) 60%),
+    radial-gradient(900px 420px at 85% -80px, rgba(16,42,67,.12), rgba(16,42,67,0) 60%),
+    linear-gradient(180deg,#e9eff3 0,#f3f5f7 460px);
+  color:var(--td-body);
+  font-size:15px;
+}
+::selection{background:rgba(13,148,136,.28)}
+a{color:var(--td-teal-dark)}
+a:hover{color:var(--td-teal);text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid rgba(245,158,11,.65);outline-offset:2px}
+
+/* ---- Brand header bar ---- */
+#header{
+  position:static;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  box-sizing:border-box;
+  margin:22px auto 34px;padding:16px 22px;
+  background:linear-gradient(120deg,#ffffff 0%,#eef6f5 60%,#e7f0f4 130%);
+  border:1px solid #cfdee6;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(16,42,67,.13);
+  text-shadow:none;
+}
+#header .alignleft{float:none;display:flex;align-items:center;gap:14px;min-width:0}
+.tripdev-logo{flex:0 0 auto;line-height:0;border-radius:13px}
+.tripdev-logo img{width:52px;height:52px;border-radius:13px;box-shadow:0 6px 16px rgba(16,42,67,.25)}
+#header h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+#header h1 a{color:var(--td-navy)}
+#header h1 a:hover{color:var(--td-teal-dark);text-decoration:none}
+#header h2{margin-top:5px;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.02em}
+#header h2 a{color:#0f766e}
+#header h2 a:hover{color:var(--td-navy);text-decoration:none}
+#header #main-nav{float:none;font-family:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1}
+#header #main-nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+#header #main-nav li{float:none;margin:0}
+#header #main-nav a{
+  display:inline-block;padding:9px 14px;border-radius:999px;
+  color:#33566e;font-size:14.5px;font-weight:700;letter-spacing:.01em;
+  transition:background .15s ease,color .15s ease;
+}
+#header #main-nav a:hover{background:#e0eeeb;color:var(--td-navy);text-decoration:none}
+#header #main-nav a.tripdev-nav-active{background:var(--td-teal);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.35)}
+#header #main-nav a.tripdev-nav-active:hover{background:#0f766e;color:#fff}
+
+/* ---- Cards, articles, sidebar ---- */
+article,#sidebar .widget{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);
+}
+article header .title{font-weight:750;letter-spacing:-.01em}
+article header .title a{color:var(--td-navy)}
+article header .title a:hover{color:var(--td-teal-dark)}
+article header time{color:var(--td-teal);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.82em}
+article .entry{font-size:15.5px;line-height:1.75;color:var(--td-body)}
+article .entry h1,article .entry h2{color:var(--td-navy);font-weight:750;border-bottom:2px solid rgba(13,148,136,.25)}
+article .entry h3,article .entry h4{color:var(--td-navy);font-weight:700}
+article .entry blockquote{
+  border:none;border-left:4px solid var(--td-amber);background:#fffaf0;
+  padding:14px 22px;text-align:left;border-radius:0 12px 12px 0;
+}
+article footer{border-top:1px solid var(--td-border)}
+article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
+#sidebar .widget .title{
+  color:var(--td-navy);font-weight:750;font-size:1.02em;
+  border-bottom:1px solid var(--td-border);position:relative;padding-left:34px;
+}
+#sidebar .widget .title:before{
+  content:"";position:absolute;left:20px;top:50%;transform:translateY(-50%);
+  width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--td-teal),var(--td-amber));
+}
+#sidebar .widget .entry{font-size:.95em}
+#sidebar .search input{
+  border:1px solid var(--td-border);border-radius:12px;padding:12px 15px;
+  box-shadow:var(--td-card-shadow);color:var(--td-ink);
+}
+#sidebar .search input:focus{border-color:var(--td-teal);outline:none;box-shadow:0 0 0 3px rgba(13,148,136,.22)}
+#pagination a{border-radius:10px;background:#fff;border:1px solid var(--td-border);color:var(--td-navy);font-weight:700;box-shadow:var(--td-card-shadow)}
+#pagination a:hover{background:var(--td-navy);color:#fff}
+
+/* ---- Comments card (match article cards) ---- */
+#comment{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);padding:22px 26px;margin-bottom:34px;
+}
+#comment .title{color:var(--td-navy);font-weight:750;font-size:1.25em;margin-bottom:12px}
+
+/* ---- Footer ---- */
+#footer{
+  box-sizing:border-box;margin:8px auto 44px;padding:20px 24px;
+  background:linear-gradient(120deg,#eef6f5,#e7f0f4);
+  border:1px solid #cfdee6;
+  border-radius:16px;color:#486581;text-align:center;text-shadow:none;
+  box-shadow:0 10px 26px rgba(16,42,67,.10);
+}
+#footer a{color:var(--td-navy);font-weight:700}
+.tripdev-footer-main{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px;text-align:left;padding:6px 6px 18px}
+.tripdev-footer-brandline{display:flex;align-items:center;gap:10px;color:var(--td-navy);font-size:1.2em;font-weight:800}
+.tripdev-footer-brandline img{width:34px;height:34px;border-radius:9px}
+.tripdev-footer-tagline{margin-top:2px;color:var(--td-teal-dark);font-weight:650}
+.tripdev-footer-desc{margin:10px 0 0;color:var(--td-muted);line-height:1.6;max-width:42ch}
+.tripdev-footer-col h4{margin:2px 0 12px;font-size:.82em;letter-spacing:.12em;text-transform:uppercase;color:var(--td-muted)}
+.tripdev-footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.tripdev-footer-col a{color:var(--td-body);font-weight:600;text-decoration:none}
+.tripdev-footer-col a:hover{color:var(--td-teal);text-decoration:underline}
+.tripdev-footer-bottom{border-top:1px solid var(--td-border);padding:16px 6px 2px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;color:var(--td-muted);font-size:.92em;text-align:left}
+.tripdev-footer-bottom a{color:var(--td-teal-dark);font-weight:650;text-decoration:none}
+.tripdev-footer-bottom a:hover{text-decoration:underline}
+@media screen and (max-width:760px){
+  .tripdev-footer-main{grid-template-columns:1fr;gap:20px}
+  .tripdev-footer-bottom{flex-direction:column;gap:4px}
+}
+/* ---- Small screens ---- */
+@media screen and (max-width:760px){
+  #header{flex-direction:column;align-items:flex-start;gap:14px;padding:16px 18px;top:8px;border-radius:16px}
+  #header h1{font-size:29px}
+  .tripdev-logo img{width:44px;height:44px}
+  #header #main-nav a{padding:8px 11px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #header #main-nav a{transition:none}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tripdev.com/#organization","name":"TripDev","url":"https://tripdev.com/","logo":{"@type":"ImageObject","url":"https://tripdev.com/images/tripdev-logo.svg"}},{"@type":"WebSite","@id":"https://tripdev.com/#website","name":"TripDev","alternateName":["tripdev.com","TripDev — Building and traveling in the AI era"],"url":"https://tripdev.com/","description":"A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.","publisher":{"@id":"https://tripdev.com/#organization"},"inLanguage":"en"}]}</script>
+<style>
+.tripdev-ad-rail{display:none}
+@media (min-width:1520px){
+  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
+}
+@media (min-width:1760px){
+  .tripdev-ad-rail{width:160px}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
+}
+.tripdev-ad-rail ins{display:block;width:100%;height:600px}
+.tripdev-ad-bottom{margin:24px 0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script></head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft"><a class="tripdev-logo" href="/" aria-label="TripDev home"><img src="/images/tripdev-logo.svg" alt="TripDev logo" width="52" height="52"></a>
+  <h1><a href="/">TripDev</a></h1>
+  <h2><a href="/">Building and traveling in the AI era</a></h2>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/">Home</a></li>
+    
+      
+    
+      <li><a href="/build/">Build</a></li>
+    
+      <li><a href="/travel/">Travel</a></li>
+    
+      <li><a href="/think/">Think</a></li>
+    
+      <li><a href="/tools/">Tools</a></li>
+    
+      <li><a href="/about/">About</a></li>
+    
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div id="content" class="inner">
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="page-" class="h-entry page" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">Cron Expression Explainer and Dialect Converter</h1>
+  
+
+    </header>
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p>Most cron tools generate an expression from dropdowns. This one starts from the expression you already have — the one in a crontab, a workflow file or a CronJob manifest — and answers the three questions that actually bite: what does it really mean, when does it next run in a named time zone, and what does the same schedule look like in the other three dialects people move between. Paste it below. The explanation, the next 10 runs (daylight-saving skips and repeated hours flagged, not hidden) and all four conversions update as you type, and the share link carries the expression and zone so a teammate opens the same answer. Everything runs in your browser; nothing is sent anywhere.</p>
+<div id="crn" style="margin:1.5rem 0;padding:1.25rem 1.5rem;border:1px solid #cfe3e0;border-radius:12px;background:#f4faf9;">
+<p style="margin:0 0 .5rem;"><label style="font-weight:700;color:#123a4d;">Cron expression
+<input type="text" id="crn-expr" spellcheck="false" style="display:block;width:100%;max-width:32rem;margin-top:.35rem;padding:.5rem;border:1px solid #b9d4d0;border-radius:6px;font-family:monospace;font-size:1.05rem;"></label></p>
+<p id="crn-presets" style="margin:0 0 .5rem;"></p>
+<p style="margin:0 0 .75rem;"><label>Time zone <select id="crn-tz" style="max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></select></label></p>
+<div id="crn-fields" style="margin:0 0 .75rem;overflow-x:auto;"></div>
+<p id="crn-conclusion" style="margin:0 0 .5rem;font-weight:600;color:#123a4d;"></p>
+<div id="crn-warnings" style="margin:0 0 .75rem;"></div>
+<div id="crn-runs" style="overflow-x:auto;margin:0 0 .75rem;"></div>
+<div id="crn-dialects"></div>
+<p style="margin:.75rem 0 0;"><button type="button" id="crn-share" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;margin:0 .4rem .4rem 0;">Copy share link</button></p>
+<p id="crn-note" style="margin:.5rem 0 0;font-size:.9rem;word-break:break-all;"></p>
+</div>
+
+<script>
+// Cron expression explainer & dialect converter core. Pure front-end, no deps.
+// Semantics follow cronie crontab(5): DOM/DOW OR rule applies only when BOTH
+// day fields are restricted (contain no '*'); a stepped field like */2 counts
+// as unrestricted, so both fields must then match.
+var CRON = (function () {
+  var MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  var MONTH_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DOWS = ['sun','mon','tue','wed','thu','fri','sat'];
+  var DOW_FULL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var NICK = {
+    '@hourly':'0 * * * *', '@daily':'0 0 * * *', '@midnight':'0 0 * * *',
+    '@weekly':'0 0 * * 0', '@monthly':'0 0 1 * *',
+    '@yearly':'0 0 1 1 *', '@annually':'0 0 1 1 *'
+  };
+  var FIELDS = [
+    {key:'minute', label:'Minute', min:0, max:59},
+    {key:'hour', label:'Hour', min:0, max:23},
+    {key:'dom', label:'Day of month', min:1, max:31},
+    {key:'month', label:'Month', min:1, max:12, names:MONTHS, nameBase:1},
+    {key:'dow', label:'Day of week', min:0, max:7, names:DOWS, nameBase:0}
+  ];
+  var TIMEZONES = ['UTC','America/Los_Angeles','America/Denver','America/Chicago','America/New_York',
+    'America/Toronto','America/Mexico_City','America/Sao_Paulo','Atlantic/Reykjavik','Europe/London',
+    'Europe/Paris','Europe/Berlin','Europe/Madrid','Europe/Rome','Europe/Amsterdam','Europe/Warsaw',
+    'Europe/Istanbul','Africa/Cairo','Africa/Johannesburg','Asia/Dubai','Asia/Karachi','Asia/Kolkata',
+    'Asia/Kathmandu','Asia/Dhaka','Asia/Bangkok','Asia/Singapore','Asia/Shanghai','Asia/Taipei',
+    'Asia/Hong_Kong','Asia/Tokyo','Asia/Seoul','Australia/Perth','Australia/Sydney','Pacific/Auckland'];
+  var PRESETS = [
+    {label:'Every 15 min, weekdays', expr:'*/15 * * * 1-5'},
+    {label:'Weekdays 09:00', expr:'0 9 * * 1-5'},
+    {label:'Daily 02:30 (DST trap)', expr:'30 2 * * *'},
+    {label:'1st & 15th + Fridays (OR rule)', expr:'30 4 1,15 * 5'},
+    {label:'Every 6 hours', expr:'0 */6 * * *'},
+    {label:'Monthly, 1st 03:17', expr:'17 3 1 * *'},
+    {label:'Leap day', expr:'0 0 29 2 *'},
+    {label:'@daily', expr:'@daily'}
+  ];
+
+  function err(fieldIdx, msg) {
+    return {ok:false, error:{field:fieldIdx,
+      fieldLabel: fieldIdx>=0 ? FIELDS[fieldIdx].label : 'Expression', message:msg}};
+  }
+
+  function parseValue(tok, f, fieldIdx) {
+    if (/^\d+$/.test(tok)) return {v:parseInt(tok,10)};
+    if (f.names) {
+      var i = f.names.indexOf(tok.toLowerCase().slice(0,3));
+      if (i>=0 && /^[a-zA-Z]+$/.test(tok)) return {v:i+f.nameBase};
+    }
+    if (/[?LW#]/.test(tok)) return {e:'"'+tok+'" uses Quartz/Spring syntax (?, L, W, #), which crontab, GitHub Actions and Kubernetes do not accept'};
+    if (f.names) return {e:'"'+tok+'" is not a number or a name ('+f.names.join(', ')+')'};
+    return {e:'"'+tok+'" is not a number'};
+  }
+
+  function parseField(text, fieldIdx) {
+    var f = FIELDS[fieldIdx], values = {}, parts = text.split(',');
+    for (var p=0;p<parts.length;p++) {
+      var part = parts[p];
+      if (!part) return {e:'empty item in list (check for a stray comma)'};
+      var step = 1, base = part, slash = part.indexOf('/');
+      if (slash>=0) {
+        base = part.slice(0,slash);
+        var s = part.slice(slash+1);
+        if (!/^\d+$/.test(s) || parseInt(s,10)<1) return {e:'step "/'+s+'" must be a positive number'};
+        step = parseInt(s,10);
+        if (!base) return {e:'missing value before "/'+s+'"'};
+      }
+      var lo, hi;
+      if (base==='*') { lo=f.min; hi=(f.key==='dow'?6:f.max); }
+      else if (base.indexOf('-')>0) {
+        var ab = base.split('-');
+        if (ab.length!==2) return {e:'"'+base+'" is not a valid range'};
+        var a=parseValue(ab[0],f,fieldIdx), b=parseValue(ab[1],f,fieldIdx);
+        if (a.e) return a; if (b.e) return b;
+        lo=a.v; hi=b.v;
+        if (lo>hi) return {e:'range "'+base+'" runs backwards ('+lo+' > '+hi+'); cron ranges do not wrap'};
+      } else {
+        var one=parseValue(base,f,fieldIdx);
+        if (one.e) return one;
+        lo=one.v; hi=(slash>=0 ? (f.key==='dow'?6:f.max) : one.v);
+      }
+      if (lo<f.min || hi>f.max) return {e:'value out of range: '+f.label.toLowerCase()+' must be '+f.min+'–'+f.max+(f.key==='dow'?' (0 and 7 are Sunday)':'')};
+      for (var v=lo; v<=hi; v+=step) values[f.key==='dow' && v===7 ? 0 : v]=true;
+    }
+    var set = Object.keys(values).map(Number).sort(function(x,y){return x-y;});
+    if (!set.length) return {e:'matches nothing'};
+    return {set:set, star:text.indexOf('*')>=0, text:text};
+  }
+
+  function parse(expr) {
+    if (typeof expr!=='string' || !expr.trim()) return err(-1,'Enter a five-field cron expression, e.g. 30 4 1,15 * 5');
+    var raw = expr.trim().replace(/\s+/g,' ');
+    if (raw.charAt(0)==='@') {
+      var nick = raw.toLowerCase();
+      if (nick==='@reboot') return {ok:true, reboot:true, raw:raw, expr:null,
+        warnings:['@reboot is not a schedule: it runs once when cron starts. It has no next-run times and no GitHub Actions or Kubernetes equivalent.']};
+      if (NICK[nick]) {
+        var inner = parse(NICK[nick]);
+        inner.raw = raw; inner.nickname = nick;
+        return inner;
+      }
+      return err(-1,'Unknown nickname "'+raw+'". Supported: '+Object.keys(NICK).join(', ')+', @reboot');
+    }
+    var fields = raw.split(' ');
+    if (fields.length!==5) {
+      var hint = fields.length===6
+        ? 'Six fields usually means a seconds (or year) field from Quartz/Spring. crontab, GitHub Actions and Kubernetes use five fields: minute hour day-of-month month day-of-week.'
+        : 'Expected 5 fields (minute hour day-of-month month day-of-week), got '+fields.length+'.';
+      return err(-1,hint);
+    }
+    var parsed = {ok:true, raw:raw, expr:raw, fields:[]};
+    for (var i=0;i<5;i++) {
+      var pf = parseField(fields[i], i);
+      if (pf.e) return err(i, pf.e);
+      pf.key=FIELDS[i].key; pf.label=FIELDS[i].label;
+      parsed.fields.push(pf);
+      parsed[FIELDS[i].key]=pf;
+    }
+    parsed.orRule = !parsed.dom.star && !parsed.dow.star;
+    parsed.warnings = warnings(parsed);
+    return parsed;
+  }
+
+  function monthDays(m) { return [31,29,31,30,31,30,31,31,30,31,30,31][m-1]; }
+
+  function warnings(p) {
+    var w=[];
+    if (p.orRule) w.push('Day-of-month AND day-of-week are both restricted, so cron\'s OR rule applies: it runs when EITHER matches, not only when both do.');
+    if ((p.dom.star && p.dom.text!=='*') || (p.dow.star && p.dow.text!=='*'))
+      w.push('A stepped day field (like */2) still contains "*", so cron counts it as unrestricted: both day fields must match (no OR rule).');
+    // impossible / partly impossible dates (only when dom restricted and no OR rescue)
+    if (!p.dom.star && !p.orRule) {
+      var possible=false, partial=false;
+      p.month.set.forEach(function(m){
+        var okDay = p.dom.set.some(function(d){return d<=monthDays(m);});
+        if (okDay) possible=true; else partial=true;
+      });
+      if (!possible) w.push('This date never occurs (e.g. February 30/31): the job will never run.');
+      else if (partial) w.push('In some selected months the day does not exist (e.g. the 31st in April); those months are skipped.');
+      if (p.dom.set.indexOf(29)>=0 && p.month.set.length===1 && p.month.set[0]===2)
+        w.push('February 29 exists only in leap years, so this runs roughly every four years.');
+    }
+    if (p.dow.text.split(/[,\/-]/).indexOf('7')>=0)
+      w.push('Day-of-week 7 means Sunday in crontab, but GitHub Actions and Kubernetes only accept 0–6; the conversions below rewrite 7 as 0.');
+    // uneven steps
+    [['minute',60],['hour',24]].forEach(function(pair){
+      var t=p[pair[0]].text, m=/^\*\/(\d+)$/.exec(t);
+      if (m && pair[1]%parseInt(m[1],10)!==0)
+        w.push('Step '+t+' in the '+pair[0]+' field does not divide '+pair[1]+', so the gap is uneven at the boundary (steps restart every '+(pair[0]==='minute'?'hour':'day')+').');
+    });
+    if (p.hour.set.some(function(h){return h>=1&&h<=3;}) && p.minute.set.length<60)
+      w.push('A run time between 01:00 and 03:59 can fall in the daylight-saving jump: skipped in spring, repeated in autumn (behaviour differs by scheduler — see the dialect notes).');
+    return w;
+  }
+
+  function fmtList(set, names) {
+    return set.map(function(v){return names?names[v]:v;}).join(', ');
+  }
+  function isFull(set, lo, hi) { return set.length===hi-lo+1; }
+  function stepOf(set) {
+    if (set.length<3) return null;
+    var d=set[1]-set[0];
+    for (var i=2;i<set.length;i++) if (set[i]-set[i-1]!==d) return null;
+    return d;
+  }
+
+  function explain(p) {
+    if (p.reboot) return 'Runs once, when the cron daemon starts (@reboot). Not a repeating schedule.';
+    var time;
+    var minFull=isFull(p.minute.set,0,59), hourFull=isFull(p.hour.set,0,23);
+    var minStep=stepOf(p.minute.set), hourStep=stepOf(p.hour.set);
+    function hh(h){return (h<10?'0':'')+h;}
+    if (minFull && hourFull) time='Every minute';
+    else if (p.minute.set.length===1 && p.hour.set.length===1)
+      time='At '+hh(p.hour.set[0])+':'+hh(p.minute.set[0]);
+    else if (minStep && p.minute.set[0]===0 && hourFull)
+      time='Every '+minStep+' minutes';
+    else if (p.minute.set.length===1 && hourStep && p.hour.set[0]===0)
+      time='At minute '+p.minute.set[0]+' of every '+hourStep+'th hour';
+    else if (p.minute.set.length===1 && hourFull)
+      time='At minute '+p.minute.set[0]+' of every hour';
+    else if (minFull && p.hour.set.length===1)
+      time='Every minute of hour '+hh(p.hour.set[0]);
+    else {
+      var times=[];
+      p.hour.set.forEach(function(h){p.minute.set.forEach(function(m){times.push(hh(h)+':'+hh(m));});});
+      time = times.length<=8 ? 'At '+times.join(', ')
+        : 'At minutes '+fmtList(p.minute.set)+' of hours '+fmtList(p.hour.set);
+    }
+    var domFull=isFull(p.dom.set,1,31), dowFull=isFull(p.dow.set,0,6);
+    var domTxt = domFull ? null : 'on day '+fmtList(p.dom.set)+' of the month';
+    var dowTxt = dowFull ? null : 'on '+fmtList(p.dow.set,DOW_FULL);
+    var day;
+    if (p.orRule) day = domTxt+' OR '+dowTxt+' (either match runs it)';
+    else if (domTxt && dowTxt) day = domTxt+' when that is '+dowTxt.replace(/^on /,'a ');
+    else day = domTxt || dowTxt || 'every day';
+    var mon = isFull(p.month.set,1,12) ? '' :
+      ', in '+p.month.set.map(function(m){return MONTH_FULL[m-1];}).join(', ');
+    return time+', '+day+mon+'.';
+  }
+
+  // --- timezone helpers (Intl / IANA) ---
+  var fmtCache={};
+  function parts(ms, tz) {
+    var f = fmtCache[tz] || (fmtCache[tz]=new Intl.DateTimeFormat('en-US',{
+      timeZone:tz, year:'numeric',month:'2-digit',day:'2-digit',
+      hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',weekday:'short'}));
+    var o={}, arr=f.formatToParts(new Date(ms));
+    for (var i=0;i<arr.length;i++) o[arr[i].type]=arr[i].value;
+    return {year:+o.year, month:+o.month, day:+o.day, hour:+o.hour%24, minute:+o.minute,
+      dow:DOWS.indexOf(String(o.weekday).toLowerCase().slice(0,3))};
+  }
+  function offsetMin(ms, tz) {
+    var p=parts(ms,tz);
+    var asUTC=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,0);
+    return Math.round((asUTC-Math.floor(ms/60000)*60000)/60000);
+  }
+  // wall-clock time in tz -> possible UTC instants (0 = skipped by DST, 2 = repeated)
+  function wallToUTC(y,mo,d,h,mi,tz) {
+    var wall=Date.UTC(y,mo-1,d,h,mi,0), out=[], seen={};
+    [-14*3600e3,-3*3600e3,0,3*3600e3,14*3600e3].forEach(function(shift){
+      var utc=wall-offsetMin(wall+shift,tz)*60000;
+      var p=parts(utc,tz);
+      if (p.year===y&&p.month===mo&&p.day===d&&p.hour===h&&p.minute===mi&&!seen[utc]) {
+        seen[utc]=1; out.push(utc);
+      }
+    });
+    return out.sort(function(a,b){return a-b;});
+  }
+
+  function dayMatches(p, y, mo, d) {
+    if (p.month.set.indexOf(mo)<0) return false;
+    var dow=new Date(Date.UTC(y,mo-1,d)).getUTCDay();
+    var domOk=p.dom.set.indexOf(d)>=0, dowOk=p.dow.set.indexOf(dow)>=0;
+    return p.orRule ? (domOk||dowOk) : (domOk&&dowOk);
+  }
+
+  function nextRuns(p, tz, fromMs, count) {
+    count=count||10;
+    var runs=[], skipped=[];
+    if (p.reboot) return {runs:runs, skipped:skipped};
+    var start=parts(fromMs,tz);
+    var cursor=Date.UTC(start.year,start.month-1,start.day);
+    var maxDays=366*45;
+    for (var i=0;i<maxDays && runs.length<count;i++) {
+      var dt=new Date(cursor+i*86400e3);
+      var y=dt.getUTCFullYear(), mo=dt.getUTCMonth()+1, d=dt.getUTCDate();
+      if (!dayMatches(p,y,mo,d)) continue;
+      for (var hi=0;hi<p.hour.set.length && runs.length<count;hi++) {
+        for (var mi=0;mi<p.minute.set.length && runs.length<count;mi++) {
+          var h=p.hour.set[hi], m=p.minute.set[mi];
+          var instants=wallToUTC(y,mo,d,h,m,tz);
+          if (!instants.length) {
+            var wall=Date.UTC(y,mo-1,d,h,m,0);
+            if (wall>fromMs-86400e3 && skipped.length<5)
+              skipped.push({year:y,month:mo,day:d,hour:h,minute:m});
+            continue;
+          }
+          instants.forEach(function(utc){
+            if (utc>fromMs && runs.length<count) {
+              var off=offsetMin(utc,tz);
+              runs.push({ms:utc, year:y,month:mo,day:d,hour:h,minute:m,
+                dow:new Date(Date.UTC(y,mo-1,d)).getUTCDay(), offsetMin:off,
+                dst: instants.length>1 ? 'repeated'
+                     : (offsetMin(utc-86400e3,tz)!==off || offsetMin(utc+86400e3,tz)!==off)
+                       ? 'transition' : null});
+            }
+          });
+        }
+      }
+    }
+    runs.sort(function(a,b){return a.ms-b.ms;});
+    return {runs:runs.slice(0,count), skipped:skipped};
+  }
+
+  function minGapMinutes(p) {
+    var r=nextRuns(p,'UTC',Date.UTC(2027,0,4,0,0,0),30).runs, gap=Infinity;
+    for (var i=1;i<r.length;i++) gap=Math.min(gap,(r[i].ms-r[i-1].ms)/60000);
+    return gap;
+  }
+
+  // --- dialect conversion ---
+  function normalizedExpr(p, forDialect) {
+    // expand nickname, rewrite dow 7 -> 0 where needed; keep user's other text
+    var f=p.fields.map(function(x){return x.text;});
+    if (forDialect==='github'||forDialect==='k8s') {
+      f[4]=f[4].replace(/(^|[,\/-])7(?=$|[,\/-])/g,'$10');
+    }
+    return f.join(' ');
+  }
+
+  function systemdField(set, lo, hi, pad) {
+    function n(v){return pad&&v<10?'0'+v:''+v;}
+    if (isFull(set,lo,hi)) return '*';
+    var step=stepOf(set);
+    if (step && set[0]===lo && set[set.length-1]+step>hi) return n(lo)+'/'+step;
+    // contiguous range
+    if (set.length>2 && set[set.length-1]-set[0]===set.length-1)
+      return n(set[0])+'..'+n(set[set.length-1]);
+    return set.map(n).join(',');
+  }
+  function systemdWeekdays(set) {
+    var names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    if (isFull(set,0,6)) return '';
+    // contiguous Mon..Fri style (systemd ranges run Mon..Sun order; only use safe ones)
+    var sorted=set.slice().sort(function(a,b){return ((a+6)%7)-((b+6)%7);});
+    if (sorted.length>2 && sorted.every(function(v,i){return i===0||((v+6)%7)===((sorted[i-1]+6)%7)+1;}))
+      return names[sorted[0]]+'..'+names[sorted[sorted.length-1]]+' ';
+    return set.map(function(v){return names[v];}).join(',')+' ';
+  }
+  function systemdLines(p, tz) {
+    var suffix = tz==='UTC' ? ' UTC' : ' '+tz;
+    var time = systemdField(p.hour.set,0,23,true)+':'+systemdField(p.minute.set,0,59,true)+':00';
+    var month = systemdField(p.month.set,1,12,true);
+    var dom = systemdField(p.dom.set,1,31,true);
+    var date = '*-'+month+'-'+dom;
+    var dow = systemdWeekdays(p.dow.set);
+    if (p.orRule) {
+      // systemd weekday+date is AND; cron OR needs two lines (timer fires on any)
+      return ['OnCalendar='+'*-'+month+'-'+dom+' '+time+suffix,
+              'OnCalendar='+dow+'*-'+month+'-* '+time+suffix];
+    }
+    return ['OnCalendar='+dow+date+' '+time+suffix];
+  }
+
+  function dialects(p, tz) {
+    tz = tz || 'UTC';
+    var out={};
+    if (p.reboot) {
+      out.crontab={text:'@reboot /path/to/command', notes:['Runs once at cron startup.']};
+      out.github={text:'', notes:['No equivalent: GitHub Actions has no @reboot trigger. Use workflow_dispatch or a schedule instead — not the same thing.']};
+      out.k8s={text:'', notes:['No equivalent: a CronJob is always a repeating schedule.']};
+      out.systemd={text:'[Timer]\nOnBootSec=1min\n# closest equivalent: runs shortly after boot, not exactly at cron startup', notes:['Approximation only: OnBootSec is relative to boot, and Persistent=/AccuracySec= still apply.']};
+      return out;
+    }
+    var expr=normalizedExpr(p,'crontab');
+    out.crontab={
+      text:(tz!=='UTC' ? 'CRON_TZ='+tz+'\n' : '')+expr+' /path/to/command',
+      notes:[ tz!=='UTC'
+        ? 'CRON_TZ is a cronie extension: it sets the zone for the lines below it. Without it, times are the machine\'s local time. Check your cron supports it.'
+        : 'Times are the machine\'s local time unless CRON_TZ is set — on a UTC server this line is UTC, on a laptop it is not.',
+        'A time skipped by daylight saving never matches (job does not run that day); a repeated time runs twice (cronie crontab(5)).']
+    };
+    var ghNotes=['Scheduled workflows run in UTC by default; the timezone key above pins them to '+tz+'. Older GitHub Enterprise Server versions may not support the timezone key — check your version, or convert the hour to UTC by hand (which then drifts an hour at DST changes).',
+      'Runs only from the default branch, can be delayed under load (top of the hour is worst) and queued runs can be dropped. In a public repo, schedules are disabled after 60 days without activity.'];
+    if (p.nickname) ghNotes.push('GitHub does not support '+p.nickname+'-style nicknames, so the expanded five fields are used.');
+    var gap=minGapMinutes(p);
+    if (gap<5) ghNotes.push('NOT EQUIVALENT: this schedule fires every '+gap+' minute(s), but GitHub\'s shortest interval is once every 5 minutes.');
+    if (p.hour.set.some(function(h){return h>=1&&h<=3;}))
+      ghNotes.push('With a timezone set, a spring-forward skipped time advances to the next valid time (02:30 becomes 03:00) instead of being skipped as in crontab.');
+    out.github={
+      text:'on:\n  schedule:\n    - cron: \''+normalizedExpr(p,'github')+'\''+(tz!=='UTC'?'\n      timezone: \''+tz+'\'':''),
+      notes:ghNotes
+    };
+    var kNotes=['Without spec.timeZone, the schedule is read in the kube-controller-manager\'s local time zone — often UTC on managed clusters, but not yours to assume. Set it explicitly (stable since Kubernetes 1.27).',
+      'Do not put CRON_TZ= or TZ= inside spec.schedule; the API server rejects it. Missed runs are not all replayed: at most the most recent one starts, subject to startingDeadlineSeconds.'];
+    if (p.nickname) kNotes.push('Kubernetes accepts macros like @daily, but the expanded form is shown so the schedule is unambiguous.');
+    out.k8s={
+      text:'spec:\n  schedule: "'+normalizedExpr(p,'k8s')+'"\n  timeZone: "'+(tz==='UTC'?'Etc/UTC':tz)+'"',
+      notes:kNotes
+    };
+    var sNotes=['systemd weekday + date must BOTH match (AND), unlike cron\'s OR rule'+(p.orRule?': that is why two OnCalendar lines are generated — a timer fires when any line elapses, which reproduces cron exactly.':'.'),
+      'AccuracySec defaults to 1 minute: the timer may start anywhere in the minute after the stated time. AccuracySec=1s is included; drop it if coalesced wake-ups matter more.',
+      'Verify on the target machine with: systemd-analyze calendar --iterations=5 \'<expression>\''];
+    if (p.nickname==='@weekly') sNotes.push('Careful: cron @weekly is Sunday 00:00, systemd\'s own "weekly" shorthand is Monday 00:00. The explicit form above keeps Sunday.');
+    out.systemd={
+      text:'[Timer]\n'+systemdLines(p,tz).join('\n')+'\nAccuracySec=1s\n# Persistent=true  # optional: catch up a run missed while the machine was off',
+      notes:sNotes
+    };
+    return out;
+  }
+
+  function encodeShare(expr, tz) {
+    return 'expr='+encodeURIComponent(expr)+'&tz='+encodeURIComponent(tz);
+  }
+  function decodeShare(search) {
+    var out={expr:'*/15 * * * 1-5', tz:'UTC'};
+    try {
+      var q=new URLSearchParams(search||'');
+      if (q.get('expr')) out.expr=q.get('expr').slice(0,120);
+      if (q.get('tz') && TIMEZONES.indexOf(q.get('tz'))>=0) out.tz=q.get('tz');
+      else if (q.get('tz')) { try { new Intl.DateTimeFormat('en-US',{timeZone:q.get('tz')}); out.tz=q.get('tz'); } catch(e){} }
+    } catch(e){}
+    return out;
+  }
+
+  return {parse:parse, explain:explain, nextRuns:nextRuns, dialects:dialects,
+    encodeShare:encodeShare, decodeShare:decodeShare, offsetMin:offsetMin,
+    TIMEZONES:TIMEZONES, PRESETS:PRESETS, FIELDS:FIELDS,
+    MONTH_FULL:MONTH_FULL, DOW_FULL:DOW_FULL};
+})();
+
+(function(){
+ function el(id){return document.getElementById(id);}
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+ var st=CRON.decodeShare(window.location.search);
+ var DIALECTS=[['crontab','crontab (Linux / cronie)'],['github','GitHub Actions'],
+   ['k8s','Kubernetes CronJob'],['systemd','systemd timer (OnCalendar)']];
+ el('crn-tz').innerHTML=CRON.TIMEZONES.map(function(tz){
+   return '<option value="'+tz+'"'+(tz===st.tz?' selected':'')+'>'+tz+'</option>';}).join('');
+ if(CRON.TIMEZONES.indexOf(st.tz)<0)
+   el('crn-tz').innerHTML+='<option value="'+esc(st.tz)+'" selected>'+esc(st.tz)+'</option>';
+ el('crn-tz').value=st.tz;
+ el('crn-expr').value=st.expr;
+ el('crn-presets').innerHTML=CRON.PRESETS.map(function(p,i){
+   return '<button type="button" data-crn-preset="'+i+'" style="padding:.3rem .6rem;border:1px solid #b9d4d0;border-radius:999px;background:#fff;cursor:pointer;margin:0 .3rem .3rem 0;font-size:.85rem;">'+esc(p.label)+'</button>';}).join('');
+ Array.prototype.forEach.call(document.querySelectorAll('[data-crn-preset]'),function(b){
+   b.addEventListener('click',function(){
+     el('crn-expr').value=CRON.PRESETS[+b.getAttribute('data-crn-preset')].expr;update();});
+ });
+ function pad(n){return (n<10?'0':'')+n;}
+ function fmtOff(m){var s=m<0?'−':'+',a=Math.abs(m);return 'UTC'+s+pad(Math.floor(a/60))+':'+pad(a%60);}
+ function copyText(t,msg){
+   function done(){el('crn-note').textContent=msg;}
+   if(navigator.clipboard&&navigator.clipboard.writeText){
+     navigator.clipboard.writeText(t).then(done,function(){el('crn-note').textContent=t;});
+   }else{el('crn-note').textContent=t;}
+ }
+ function shareUrl(){return window.location.origin+window.location.pathname+'?'+
+   CRON.encodeShare(el('crn-expr').value.trim(),el('crn-tz').value);}
+ function update(){
+   var expr=el('crn-expr').value, tz=el('crn-tz').value;
+   var p=CRON.parse(expr);
+   if(!p.ok){
+     var raw=expr.trim().split(/\s+/);
+     el('crn-fields').innerHTML=CRON.FIELDS.map(function(f,i){
+       var bad=p.error.field===i;
+       return '<span style="display:inline-block;margin:0 .4rem .4rem 0;padding:.35rem .6rem;border-radius:8px;border:1px solid '+
+         (bad?'#c0392b':'#b9d4d0')+';background:'+(bad?'#fdecea':'#fff')+';">'+
+         '<small style="display:block;color:#5a7a72;">'+f.label+'</small><code>'+esc(raw[i]||'—')+'</code></span>';}).join('');
+     el('crn-conclusion').textContent='Invalid expression — '+p.error.fieldLabel+': '+p.error.message;
+     el('crn-warnings').innerHTML='';el('crn-runs').innerHTML='';el('crn-dialects').innerHTML='';
+     return;
+   }
+   if(p.reboot){
+     el('crn-fields').innerHTML='';
+     el('crn-conclusion').textContent=CRON.explain(p);
+     el('crn-warnings').innerHTML=p.warnings.map(function(w){
+       return '<p style="margin:0 0 .4rem;padding:.5rem .8rem;border-radius:8px;background:#fdf0d5;">⚠ '+esc(w)+'</p>';}).join('');
+     el('crn-runs').innerHTML='<p style="margin:0;">No next-run times: @reboot is not a repeating schedule.</p>';
+   }else{
+     el('crn-fields').innerHTML=p.fields.map(function(f){
+       return '<span style="display:inline-block;margin:0 .4rem .4rem 0;padding:.35rem .6rem;border-radius:8px;border:1px solid #b9d4d0;background:#fff;">'+
+         '<small style="display:block;color:#5a7a72;">'+f.label+'</small><code>'+esc(f.text)+'</code></span>';}).join('');
+     el('crn-conclusion').textContent=CRON.explain(p)+' (times in '+tz+')';
+     el('crn-warnings').innerHTML=p.warnings.map(function(w){
+       return '<p style="margin:0 0 .4rem;padding:.5rem .8rem;border-radius:8px;background:#fdf0d5;">⚠ '+esc(w)+'</p>';}).join('');
+     var nr=CRON.nextRuns(p,tz,Date.now(),10);
+     var rows=nr.runs.map(function(r){
+       var utc=new Date(r.ms).toISOString().slice(0,16).replace('T',' ');
+       var flag=r.dst==='repeated'?' ⚠ repeated hour (DST fall-back)':
+                r.dst==='transition'?' ⚠ DST change within a day':'';
+       return '<tr><td style="padding:.35rem .6rem;border:1px solid #d7e6e3;">'+
+         CRON.DOW_FULL[r.dow].slice(0,3)+' '+r.year+'-'+pad(r.month)+'-'+pad(r.day)+' '+pad(r.hour)+':'+pad(r.minute)+'</td>'+
+         '<td style="padding:.35rem .6rem;border:1px solid #d7e6e3;">'+fmtOff(r.offsetMin)+'</td>'+
+         '<td style="padding:.35rem .6rem;border:1px solid #d7e6e3;">'+utc+' UTC'+flag+'</td></tr>';}).join('');
+     el('crn-runs').innerHTML='<p style="margin:0 0 .35rem;font-weight:700;color:#123a4d;">Next 10 runs</p>'+
+       (nr.runs.length?'<table style="border-collapse:collapse;min-width:30rem;"><thead><tr>'+
+       ['Local ('+tz+')','Offset','UTC'].map(function(h){
+         return '<th style="padding:.35rem .6rem;border:1px solid #d7e6e3;text-align:left;background:#e8f3f1;">'+h+'</th>';}).join('')+
+       '</tr></thead><tbody>'+rows+'</tbody></table>'
+       :'<p style="margin:0;">No runs in the next 45 years — check the warnings above.</p>')+
+       nr.skipped.map(function(s){
+         return '<p style="margin:.4rem 0 0;padding:.5rem .8rem;border-radius:8px;background:#fdecea;">⚠ Skipped by daylight saving: '+
+           s.year+'-'+pad(s.month)+'-'+pad(s.day)+' '+pad(s.hour)+':'+pad(s.minute)+' does not exist in '+tz+
+           ' (clocks jump forward). crontab does not run it that day; GitHub Actions with a timezone advances it to the next valid time.</p>';}).join('');
+   }
+   var d=CRON.dialects(p,tz);
+   el('crn-dialects').innerHTML='<p style="margin:.75rem 0 .35rem;font-weight:700;color:#123a4d;">Same schedule, four dialects</p>'+
+     DIALECTS.map(function(pair){
+       var dd=d[pair[0]];
+       return '<p style="margin:.75rem 0 .3rem;font-weight:600;">'+pair[1]+
+         (dd.text?' <button type="button" data-crn-copy="'+pair[0]+'" style="padding:.2rem .6rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;font-size:.85rem;">Copy</button>':'')+'</p>'+
+         (dd.text?'<pre style="background:#0f2a33;color:#e6f4f1;padding:.8rem 1rem;border-radius:8px;overflow-x:auto;font-size:.88rem;white-space:pre;">'+esc(dd.text)+'</pre>':'')+
+         dd.notes.map(function(n){return '<p style="margin:0 0 .3rem;font-size:.92rem;">• '+esc(n)+'</p>';}).join('');
+     }).join('');
+   Array.prototype.forEach.call(document.querySelectorAll('[data-crn-copy]'),function(b){
+     b.addEventListener('click',function(){
+       copyText(d[b.getAttribute('data-crn-copy')].text,'Copied — paste it where it belongs, then re-check the notes under it.');});
+   });
+ }
+ el('crn-expr').addEventListener('input',update);
+ el('crn-tz').addEventListener('change',update);
+ el('crn-share').addEventListener('click',function(){copyText(shareUrl(),'Share link copied: '+shareUrl());});
+ update();
+})();
+
+</script>
+
+<h2 id="Field-cheat-sheet"><a href="#Field-cheat-sheet" class="headerlink" title="Field cheat sheet"></a>Field cheat sheet</h2><p>A cron expression is five fields: <code>minute hour day-of-month month day-of-week</code>. Each field accepts <code>*</code> (every value), lists (<code>1,15</code>), ranges (<code>1-5</code>, inclusive, never wrapping), and steps (<code>*/15</code>, <code>9-17/2</code>, <code>20/15</code> meaning 20, 35, 50).</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Values</th>
+<th>Names</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Minute</td>
+<td>0–59</td>
+<td>—</td>
+<td>Steps restart every hour: <code>*/35</code> is :00 and :35, not every 35 minutes</td>
+</tr>
+<tr>
+<td>Hour</td>
+<td>0–23</td>
+<td>—</td>
+<td>24-hour clock; 0 is midnight</td>
+</tr>
+<tr>
+<td>Day of month</td>
+<td>1–31</td>
+<td>—</td>
+<td>A day the month lacks (31 in April) simply never matches</td>
+</tr>
+<tr>
+<td>Month</td>
+<td>1–12</td>
+<td>JAN–DEC</td>
+<td>Names are case-insensitive; ranges and lists of names work in cronie</td>
+</tr>
+<tr>
+<td>Day of week</td>
+<td>0–7</td>
+<td>SUN–SAT</td>
+<td>0 and 7 are both Sunday in crontab; GitHub Actions and Kubernetes accept only 0–6</td>
+</tr>
+</tbody></table>
+<p>Nicknames replace all five fields in crontab and Kubernetes: <code>@hourly</code> (<code>0 * * * *</code>), <code>@daily</code>&#x2F;<code>@midnight</code> (<code>0 0 * * *</code>), <code>@weekly</code> (<code>0 0 * * 0</code>, Sunday), <code>@monthly</code> (<code>0 0 1 * *</code>), <code>@yearly</code>&#x2F;<code>@annually</code> (<code>0 0 1 1 *</code>), plus <code>@reboot</code>, which is not a schedule at all. GitHub Actions supports none of them. There is no seconds field, no year field, and no <code>?</code>, <code>L</code>, <code>W</code> or <code>#</code> — those are Quartz&#x2F;Spring, and pasting a six-field expression into any of the four systems here is an error, which the tool above will point at field by field.</p>
+<h2 id="The-four-dialects-side-by-side"><a href="#The-four-dialects-side-by-side" class="headerlink" title="The four dialects, side by side"></a>The four dialects, side by side</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>crontab (cronie)</th>
+<th>GitHub Actions</th>
+<th>Kubernetes CronJob</th>
+<th>systemd timer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Syntax</td>
+<td>Five fields + command</td>
+<td>Five fields, quoted YAML string</td>
+<td>Five fields in <code>spec.schedule</code></td>
+<td><code>OnCalendar=</code> calendar expression</td>
+</tr>
+<tr>
+<td>Time zone</td>
+<td>Machine local time; <code>CRON_TZ=</code> extension per table</td>
+<td><strong>UTC by default</strong>; optional <code>timezone:</code> IANA key</td>
+<td><code>spec.timeZone</code>; without it, the controller manager’s zone</td>
+<td>Machine local time, or an IANA zone &#x2F; <code>UTC</code> suffix on the expression</td>
+</tr>
+<tr>
+<td>Sunday</td>
+<td>0 or 7</td>
+<td>0 only</td>
+<td>0 only</td>
+<td><code>Sun</code> by name</td>
+</tr>
+<tr>
+<td>Nicknames</td>
+<td><code>@daily</code> etc., plus <code>@reboot</code></td>
+<td>None</td>
+<td><code>@daily</code> etc., no <code>@reboot</code></td>
+<td>Own shorthands — <code>weekly</code> is <strong>Monday</strong>, not Sunday</td>
+</tr>
+<tr>
+<td>Day fields</td>
+<td>OR rule when both restricted</td>
+<td>Same five-field semantics</td>
+<td>Same five-field semantics</td>
+<td>Weekday AND date must both match</td>
+</tr>
+<tr>
+<td>Minimum interval</td>
+<td>1 minute</td>
+<td><strong>5 minutes</strong></td>
+<td>1 minute</td>
+<td>Seconds exist, but <code>AccuracySec</code> defaults to 1 minute</td>
+</tr>
+<tr>
+<td>Missed runs</td>
+<td>Not caught up</td>
+<td>Can be delayed, queued runs can be dropped; public repos auto-disable after 60 quiet days</td>
+<td>At most the most recent missed run starts, subject to <code>startingDeadlineSeconds</code></td>
+<td><code>Persistent=true</code> catches up one missed run after downtime</td>
+</tr>
+<tr>
+<td>DST skipped time</td>
+<td>Never matches, job does not run</td>
+<td>With <code>timezone:</code> set, advances to the next valid time (02:30 → 03:00)</td>
+<td>Depends on the zone rules in the controller</td>
+<td>Test on the machine with <code>systemd-analyze calendar</code></td>
+</tr>
+</tbody></table>
+<p>Rules checked 30 December 2026 against the official documentation: <a target="_blank" rel="noopener" href="https://www.man7.org/linux/man-pages/man5/crontab.5.html">crontab(5)</a>, <a target="_blank" rel="noopener" href="https://docs.github.com/en/enterprise-server@3.15/actions/reference/workflows-and-actions/workflow-syntax">GitHub Docs — workflow syntax, <code>on.schedule</code></a> and <a target="_blank" rel="noopener" href="https://docs.github.com/en/enterprise-server@3.17/actions/reference/workflows-and-actions/events-that-trigger-workflows">events that trigger workflows</a>, <a target="_blank" rel="noopener" href="https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones">Kubernetes CronJob</a>, <a target="_blank" rel="noopener" href="https://www.man7.org/linux/man-pages/man7/systemd.time.7.html">systemd.time(7)</a> and <a target="_blank" rel="noopener" href="https://www.man7.org/linux/man-pages/man5/systemd.timer.5.html">systemd.timer(5)</a>. One correction to a lot of older advice, including some of ours: GitHub Actions is no longer UTC-only. Current GitHub Docs say scheduled workflows run in UTC <em>by default</em> and accept an optional <code>timezone:</code> IANA key — but plenty of existing workflows (and older GitHub Enterprise Server versions) still assume UTC, so the converter always shows which assumption it made.</p>
+<h2 id="The-three-traps"><a href="#The-three-traps" class="headerlink" title="The three traps"></a>The three traps</h2><p><strong>1. The DOM&#x2F;DOW OR rule.</strong> When day-of-month <em>and</em> day-of-week are both restricted, cron runs the job when <em>either</em> matches. <code>30 4 1,15 * 5</code> is 04:30 on the 1st and 15th <em>plus every Friday</em> — not “Fridays that fall on the 1st or 15th”, which is what most people meant. The subtle half: a field containing <code>*</code> counts as unrestricted even when stepped, so <code>0 0 */2 * 1</code> is Mondays with an odd date (both must match), while <code>0 0 1-31/2 * 1</code> — same days, no asterisk — flips back to OR and runs on every odd day plus every Monday. systemd has no OR rule at all: weekday and date are AND, so converting an OR schedule takes two <code>OnCalendar=</code> lines, which the converter generates for you.</p>
+<p><strong>2. Whose clock?</strong> The same <code>0 9 * * 1-5</code> is 09:00 wherever the scheduler thinks it lives: the server’s local zone for crontab and systemd, UTC for GitHub Actions unless you add <code>timezone:</code>, and the kube-controller-manager’s zone for a CronJob without <code>spec.timeZone</code> (often UTC on managed clusters, but that is an accident of the control plane, not a promise). Converting the hour to UTC by hand fixes today and breaks at the next DST change — a 09:00 Berlin job written as <code>0 8 * * 1-5</code> UTC runs at 10:00 Berlin all summer. Name the zone in whichever dialect you land on; every output above does.</p>
+<p><strong>3. DST jump days.</strong> A daily 02:30 job in America&#x2F;New_York does not exist on spring-forward Sunday: crontab skips it that day, GitHub Actions with a timezone advances it to 03:00, and in autumn the 01:30 job happens twice and crontab runs it twice. The next-runs table flags both cases for your expression and zone. The robust fixes are boring: schedule outside 01:00–03:59 local, or schedule in UTC, or make the job idempotent so a double run is harmless and a skipped run is caught by the next one. If the job must run exactly once a day, that last property matters more than the expression.</p>
+<h2 id="FAQ"><a href="#FAQ" class="headerlink" title="FAQ"></a>FAQ</h2><p><strong>Why does my GitHub Actions schedule run at the wrong hour?</strong><br>Almost certainly UTC: without a <code>timezone:</code> key the expression is read in UTC, so <code>0 9 * * 1-5</code> is 09:00 UTC, which is 04:00 or 05:00 in New York depending on the season. Add <code>timezone: &#39;America/New_York&#39;</code> beside the cron line (current GitHub Docs), or accept UTC and convert deliberately. Also check the workflow is on the default branch — schedules only run from there — and, in a public repo, that 60 days without activity have not auto-disabled it.</p>
+<p><strong>Can I run a GitHub Actions workflow every minute?</strong><br>No. The shortest interval GitHub documents is once every 5 minutes, and runs can still be delayed under load or dropped from the queue, especially at the top of the hour. Pick an odd minute (<code>17</code>, not <code>0</code>) and do not build anything that needs minute precision on it. The converter flags sub-5-minute schedules as not equivalent.</p>
+<p><strong>How do I convert cron to a systemd timer?</strong><br>Map the fields onto <code>OnCalendar=</code>: weekday names first, then <code>*-month-day</code>, then <code>hour:minute:00</code>, with <code>..</code> for ranges and <code>/</code> for repetitions — <code>0 9 * * 1-5</code> becomes <code>OnCalendar=Mon..Fri *-*-* 09:00:00</code>. Watch the two semantic gaps: systemd’s weekday+date is AND (cron’s OR needs two lines), and <code>AccuracySec</code> defaults to a full minute, so add <code>AccuracySec=1s</code> if the start second matters. Verify with <code>systemd-analyze calendar --iterations=5</code> on the target machine before deleting the crontab line.</p>
+<p><strong>What time zone does a Kubernetes CronJob use?</strong><br>Whatever <code>spec.timeZone</code> says — set it, even to <code>Etc/UTC</code>, so the answer does not depend on the control plane. Without it the schedule follows the kube-controller-manager’s local zone. The field is stable since Kubernetes 1.27; putting <code>CRON_TZ=</code> inside <code>spec.schedule</code> is rejected by the API server.</p>
+<p><strong>Why did my monthly job skip a month?</strong><br><code>0 0 31 * *</code> never fires in February, April, June, September or November, because those months have no 31st, and cron does not clamp to the last day. Use the 28th, or systemd’s <code>*-*~01</code> (last day of the month) if you are on timers — plain cron has no last-day syntax.</p>
+<p><strong>What does the share link contain?</strong><br>Only the expression and the time zone. Whoever opens it sees the same explanation, next runs and conversions.</p>
+<h2 id="Related-TripDev-tools-and-reading"><a href="#Related-TripDev-tools-and-reading" class="headerlink" title="Related TripDev tools and reading"></a>Related TripDev tools and reading</h2><p>Scheduling a local model overnight is the self-hosted version of this problem: the <a href="/self-hosted-llm-vram-calculator/">Self-Hosted LLM vs API Calculator</a> works out whether the hardware is worth it, and this page works out when the batch job actually fires. For human schedules across zones, the <a href="/timezone-meeting-planner/">Time Zone Meeting Planner</a> ranks slots with the same IANA&#x2F;DST machinery. On the site-engineering side, <a href="/2026/12/21/GitHub%20Actions%20for%20Hexo%20Publish%20by%20Pushing%20Not%20by%20Copying%20Files/">GitHub Actions for Hexo: Publish by Pushing</a> is how this site deploys, and <a href="/2026/12/30/Source%20Repo%20vs%20Generated%20Repo%20The%20Hexo%20Mistake%20That%20Eats%20Your%20Changes/">Source Repo vs Generated Repo</a> is the mistake that eats scheduled changes. More in the <a href="/build/">Build column</a> and on the <a href="/tools/">Tools page</a>.</p>
+<p><em>Rules checked against the official documentation linked above on 30 December 2026. One weekly email with hands-on tests and fine print worth knowing: <a target="_blank" rel="noopener" href="https://buttondown.com/tripdev">subscribe here</a>.</em></p>
+
+      
+    </div>
+    <footer>
+      
+        
+        
+      
+      <div class="clearfix"></div>
+    </footer>
+  </div>
+</article>
+
+
+<section id="comment">
+  <h1 class="title">Comments</h1>
+
+  
+      
+
+<script src="https://giscus.app/client.js" data-repo="aricch/aricch.github.io" data-repo-id="MDEwOlJlcG9zaXRvcnkxNzgyMDM5NTQ=" data-category="Announcements" data-category-id="DIC_kwDOCp8tMs4DOa4J" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="light" data-lang="en" crossorigin="anonymous" async></script>
+      
+  
+</section>
+<div class="tripdev-ad-bottom">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+  <div class="search">
+  <form action="//google.com/search" method="get" accept-charset="utf-8">
+    <input type="search" name="q" results="0" placeholder="Search">
+    <input type="hidden" name="as_sitesearch" value="tripdev.com">
+  </form>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Categories</h3>
+  <ul class="entry">
+  
+    <li><a href="/build/">Build</a><small>14</small></li>
+    <li><a href="/travel/">Travel</a><small>9</small></li>
+    <li><a href="/think/">Think</a><small>16</small></li>
+  
+    
+  
+    
+  
+  </ul>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Tags</h3>
+  <ul class="entry">
+  
+    <li><a href="/tags/3d/">3d</a><small>1</small></li>
+  
+    <li><a href="/tags/agents/">agents</a><small>2</small></li>
+  
+    <li><a href="/tags/ai/">ai</a><small>19</small></li>
+  
+    <li><a href="/tags/ai-agents/">ai-agents</a><small>1</small></li>
+  
+    <li><a href="/tags/ai-tools/">ai-tools</a><small>1</small></li>
+  
+    <li><a href="/tags/airlines/">airlines</a><small>1</small></li>
+  
+    <li><a href="/tags/automation/">automation</a><small>2</small></li>
+  
+    <li><a href="/tags/china/">china</a><small>1</small></li>
+  
+    <li><a href="/tags/computer-vision/">computer-vision</a><small>1</small></li>
+  
+    <li><a href="/tags/engineering/">engineering</a><small>1</small></li>
+  
+    <li><a href="/tags/entry-requirements/">entry-requirements</a><small>2</small></li>
+  
+    <li><a href="/tags/esim/">esim</a><small>1</small></li>
+  
+    <li><a href="/tags/etias/">etias</a><small>1</small></li>
+  
+    <li><a href="/tags/experiments/">experiments</a><small>6</small></li>
+  
+    <li><a href="/tags/fare-prediction/">fare-prediction</a><small>1</small></li>
+  
+    <li><a href="/tags/flights/">flights</a><small>1</small></li>
+  
+    <li><a href="/tags/future/">future</a><small>7</small></li>
+  
+    <li><a href="/tags/game-development/">game-development</a><small>1</small></li>
+  
+    <li><a href="/tags/gemini/">gemini</a><small>1</small></li>
+  
+    <li><a href="/tags/geo/">geo</a><small>2</small></li>
+  
+    <li><a href="/tags/github-pages/">github-pages</a><small>2</small></li>
+  
+    <li><a href="/tags/hexo/">hexo</a><small>1</small></li>
+  
+    <li><a href="/tags/hopper/">hopper</a><small>1</small></li>
+  
+    <li><a href="/tags/indie-dev/">indie-dev</a><small>3</small></li>
+  
+    <li><a href="/tags/local-ai/">local-ai</a><small>1</small></li>
+  
+    <li><a href="/tags/longform/">longform</a><small>4</small></li>
+  
+    <li><a href="/tags/ownership/">ownership</a><small>1</small></li>
+  
+    <li><a href="/tags/philosophy/">philosophy</a><small>2</small></li>
+  
+    <li><a href="/tags/platforms/">platforms</a><small>1</small></li>
+  
+    <li><a href="/tags/pricing/">pricing</a><small>2</small></li>
+  
+    <li><a href="/tags/programming-languages/">programming-languages</a><small>1</small></li>
+  
+    <li><a href="/tags/prototyping/">prototyping</a><small>1</small></li>
+  
+    <li><a href="/tags/rag/">rag</a><small>1</small></li>
+  
+    <li><a href="/tags/retrieval/">retrieval</a><small>1</small></li>
+  
+    <li><a href="/tags/science/">science</a><small>1</small></li>
+  
+    <li><a href="/tags/search/">search</a><small>1</small></li>
+  
+    <li><a href="/tags/seo/">seo</a><small>3</small></li>
+  
+    <li><a href="/tags/starlink/">starlink</a><small>1</small></li>
+  
+    <li><a href="/tags/static-sites/">static-sites</a><small>1</small></li>
+  
+    <li><a href="/tags/tdac/">tdac</a><small>1</small></li>
+  
+    <li><a href="/tags/tokyo/">tokyo</a><small>1</small></li>
+  
+    <li><a href="/tags/tools/">tools</a><small>3</small></li>
+  
+    <li><a href="/tags/translation/">translation</a><small>1</small></li>
+  
+    <li><a href="/tags/travel/">travel</a><small>3</small></li>
+  
+    <li><a href="/tags/travel-policy/">travel-policy</a><small>5</small></li>
+  
+    <li><a href="/tags/travel-tech/">travel-tech</a><small>3</small></li>
+  
+    <li><a href="/tags/trip-planning/">trip-planning</a><small>2</small></li>
+  
+    <li><a href="/tags/trust/">trust</a><small>2</small></li>
+  
+    <li><a href="/tags/uk-eta/">uk-eta</a><small>1</small></li>
+  
+    <li><a href="/tags/verification/">verification</a><small>1</small></li>
+  
+    <li><a href="/tags/video/">video</a><small>1</small></li>
+  
+    <li><a href="/tags/visa/">visa</a><small>1</small></li>
+  
+    <li><a href="/tags/wifi/">wifi</a><small>1</small></li>
+  
+    <li><a href="/tags/workflow/">workflow</a><small>3</small></li>
+  
+  </ul>
+</div>
+
+
+  
+  <div class="widget widget-archives">
+    <h3 class="title">Archives</h3>
+    <div class="entry">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">34</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="tripdev-footer-main"><div><div class="tripdev-footer-brandline"><img src="/images/tripdev-logo.svg" alt="TripDev logo"/>TripDev</div><div class="tripdev-footer-tagline">Building and traveling in the AI era</div><p class="tripdev-footer-desc">A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</p></div><div class="tripdev-footer-col"><h4>Explore</h4><ul><li><a href="/build/">Build</a></li><li><a href="/travel/">Travel</a></li><li><a href="/think/">Think</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about/">About</a></li></ul></div><div class="tripdev-footer-col"><h4>Follow</h4><ul><li><a href="/atom.xml">Atom feed</a></li><li><a href="/rss2.xml">RSS feed</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/archives/">Archives</a></li></ul></div></div><div class="tripdev-footer-bottom"><span>&copy; 2026 TripDev &middot; top tier human. All rights reserved.</span><span>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &middot; Hosted on <a href="https://www.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a></span></div></footer>
+  
+<script src="/js/jquery-3.4.1.min.js"></script>
+
+
+<script src="/js/jquery.imagesloaded.min.js"></script>
+
+
+<script src="/js/gallery.js"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+<script>
+(function($){
+  $('.fancybox').fancybox();
+})(jQuery);
+</script>
+
+
+<div class="tripdev-ad-rail tripdev-ad-rail-left" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="tripdev-ad-rail tripdev-ad-rail-right" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div></body>
+</html>
