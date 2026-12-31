@@ -953,12 +953,46 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   var input = document.getElementById('ascii-filter');
   if (!input) return;
   var note = document.getElementById('ascii-filter-note');
+  // Character names/aliases by decimal code, so "apostrophe", "space" or
+  // "digit seven" find their rows even though the tables show glyphs only.
+  var NAMES = {
+    32: 'space', 33: 'exclamation mark exclamation point bang',
+    34: 'quotation mark double quote', 35: 'number sign hash pound',
+    36: 'dollar sign', 37: 'percent sign percent', 38: 'ampersand',
+    39: 'apostrophe single quote', 40: 'left parenthesis open paren',
+    41: 'right parenthesis close paren', 42: 'asterisk star',
+    43: 'plus sign plus', 44: 'comma', 45: 'hyphen minus dash',
+    46: 'full stop period dot', 47: 'solidus slash forward slash',
+    58: 'colon', 59: 'semicolon', 60: 'less-than sign less than',
+    61: 'equals sign equals', 62: 'greater-than sign greater than',
+    63: 'question mark', 64: 'commercial at at sign',
+    91: 'left square bracket open bracket', 92: 'reverse solidus backslash',
+    93: 'right square bracket close bracket', 94: 'circumflex accent caret',
+    95: 'low line underscore', 96: 'grave accent backtick backquote',
+    123: 'left curly bracket left brace open brace', 124: 'vertical line pipe bar',
+    125: 'right curly bracket right brace close brace', 126: 'tilde'
+  };
+  var DIGITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+  for (var i = 0; i < 10; i++) NAMES[48 + i] = 'digit ' + DIGITS[i];
+  for (var c = 0; c < 26; c++) {
+    var letter = String.fromCharCode(97 + c);
+    NAMES[65 + c] = 'capital letter ' + letter + ' uppercase ' + letter;
+    NAMES[97 + c] = 'small letter ' + letter + ' lowercase ' + letter;
+  }
   var rows = Array.prototype.slice.call(document.querySelectorAll('table tbody tr'));
+  rows.forEach(function (r) {
+    var extra = [];
+    Array.prototype.forEach.call(r.querySelectorAll('td'), function (td) {
+      var v = td.textContent.trim();
+      if (/^\d+$/.test(v) && NAMES[Number(v)]) extra.push(NAMES[Number(v)]);
+    });
+    r.setAttribute('data-search', (r.textContent + ' ' + extra.join(' ')).toLowerCase());
+  });
   input.addEventListener('input', function () {
     var q = input.value.trim().toLowerCase();
     var shown = 0;
     rows.forEach(function (r) {
-      var hit = !q || r.textContent.toLowerCase().indexOf(q) >= 0;
+      var hit = !q || r.getAttribute('data-search').indexOf(q) >= 0;
       r.style.display = hit ? '' : 'none';
       if (hit) shown++;
     });

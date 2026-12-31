@@ -242,6 +242,7 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
 <div id="crn-dialects"></div>
 <p style="margin:.75rem 0 0;"><button type="button" id="crn-share" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;margin:0 .4rem .4rem 0;">Copy share link</button></p>
 <p id="crn-note" style="margin:.5rem 0 0;font-size:.9rem;word-break:break-all;"></p>
+<p id="crn-share-note" style="margin:.25rem 0 0;font-size:.9rem;word-break:break-all;"></p>
 </div>
 
 <script>
@@ -588,7 +589,9 @@ var CRON = (function () {
         : 'Times are the machine\'s local time unless CRON_TZ is set — on a UTC server this line is UTC, on a laptop it is not.',
         'A time skipped by daylight saving never matches (job does not run that day); a repeated time runs twice (cronie crontab(5)).']
     };
-    var ghNotes=['Scheduled workflows run in UTC by default; the timezone key above pins them to '+tz+'. Older GitHub Enterprise Server versions may not support the timezone key — check your version, or convert the hour to UTC by hand (which then drifts an hour at DST changes).',
+    var ghNotes=[tz!=='UTC'
+      ? 'Scheduled workflows run in UTC by default; the timezone key above pins them to '+tz+'. Older GitHub Enterprise Server versions may not support the timezone key — check your version, or convert the hour to UTC by hand (which then drifts an hour at DST changes).'
+      : 'Scheduled workflows run in UTC by default, and no timezone key is needed while you stay in UTC. Pick a time zone above and the key appears; older GitHub Enterprise Server versions may not support it.',
       'Runs only from the default branch, can be delayed under load (top of the hour is worst) and queued runs can be dropped. In a public repo, schedules are disabled after 60 days without activity.'];
     if (p.nickname) ghNotes.push('GitHub does not support '+p.nickname+'-style nicknames, so the expanded five fields are used.');
     var gap=minGapMinutes(p);
@@ -666,6 +669,7 @@ var CRON = (function () {
  function shareUrl(){return window.location.origin+window.location.pathname+'?'+
    CRON.encodeShare(el('crn-expr').value.trim(),el('crn-tz').value);}
  function update(){
+   el('crn-share-note').textContent=shareUrl();
    var expr=el('crn-expr').value, tz=el('crn-tz').value;
    var p=CRON.parse(expr);
    if(!p.ok){

@@ -678,15 +678,24 @@ if (typeof module !== 'undefined' && module.exports) {
       return a.r.perTask - b.r.perTask;
     });
     var selR = agentCost(sel, p);
+    // Name every model tied for cheapest (within display rounding), not
+    // just the first after sorting — ties happen at the small-model end.
+    var metric = function (x) { return p.success > 0 ? x.r.perSuccessful : x.r.perTask; };
+    var bestVal = metric(results[0]);
+    var tied = results.filter(function (x) {
+      return isFinite(metric(x)) && Math.abs(metric(x) - bestVal) <= Math.max(0.00005, Math.abs(bestVal) * 0.001);
+    });
+    var tiedNames = tied.map(function (x) { return x.m.name; }).join(' and ');
+    var tiedSuffix = tied.length > 1 ? ' (tied)' : '';
     $('lc-conclusion').textContent =
       'At these settings, ' + sel.name + ' costs ' + fmtUSD(selR.perTask) + ' per task and ' +
       fmtUSD(selR.perSuccessful) + ' per successful task (' + fmtUSD(selR.monthly) + '/month at ' +
       p.tasksPerMonth.toLocaleString('en-US') + ' tasks). ' +
       (p.success > 0
-        ? 'Cheapest of the ' + models.length + ' models here: ' + results[0].m.name +
-          ' at ' + fmtUSD(results[0].r.perSuccessful) + ' per successful task. '
+        ? 'Cheapest of the ' + models.length + ' models here: ' + tiedNames +
+          ' at ' + fmtUSD(bestVal) + ' per successful task' + tiedSuffix + '. '
         : 'At a 0% success rate there is no cost per successful task; cheapest per attempt here: ' +
-          results[0].m.name + ' at ' + fmtUSD(results[0].r.perTask) + ' per task. ') +
+          tiedNames + ' at ' + fmtUSD(bestVal) + ' per task' + tiedSuffix + '. ') +
       'Total billed input per task: ' +
       Math.round(selR.totalInput).toLocaleString('en-US') + ' tokens across ' +
       Math.floor(p.steps) + ' steps — that resending is the whole story below.';

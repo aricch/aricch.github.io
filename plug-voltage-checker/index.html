@@ -515,7 +515,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PVC;
         '<td style="padding:.35rem;border-top:1px solid #d7e8e5;">' + plugCell + '</td>' +
         '<td style="padding:.35rem;border-top:1px solid #d7e8e5;">' + (devCell || '—') + '</td></tr>';
     });
-    res.innerHTML = html + '</tbody></table>';
+    var jpNote = '';
+    if (dests.some(function (c) { return c.id === 'jp'; })) {
+      jpNote = '<p style="margin:.6rem 0 0;padding:.5rem .8rem;border-radius:8px;background:#fdf0d5;">' +
+        '\u26a0 Japan runs on <strong>100 V</strong> \u2014 the lowest supply voltage in this table ' +
+        '(50 Hz in the east, 60 Hz in the west). Dual-voltage 100\u2013240 V chargers are fine. ' +
+        'A 220\u2013240 V-only device will be underpowered there (a dryer barely warms); ' +
+        'a 100\u2013127 V-only device runs weak rather than burning. When in doubt, leave single-voltage heating tools home.</p>';
+    }
+    res.innerHTML = html + '</tbody></table>' + jpNote;
     var packItems = r.adapters.map(function (a) {
       return '<li>☐ Type ' + a.type + ' plug adapter — ' + a.countries.join(', ') + '</li>';
     });
@@ -550,8 +558,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PVC;
     var devs = selectedDevices();
     if (devs.length) q += '&dev=' + devs.map(function (d) { return d.id + ':' + d.label; }).join(',');
     var url = location.origin + location.pathname + q;
-    $('pvc-share-note').textContent = url;
-    if (navigator.clipboard) navigator.clipboard.writeText(url);
+    var btn = $('pvc-share');
+    function feedback(ok) {
+      $('pvc-share-note').textContent = (ok ? 'Copied: ' : 'Copy this link: ') + url;
+      btn.textContent = ok ? 'Copied \u2713' : 'Copy share link';
+      if (ok) setTimeout(function () { btn.textContent = 'Copy share link'; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { feedback(true); }, function () { feedback(false); });
+    } else feedback(false);
   });
   $('pvc-print').addEventListener('click', function () { window.print(); });
   var init = PVC.parseShare(location.search, COUNTRIES.map(function (c) { return c.id; }), DEVICES.map(function (d) { return d.id; }));

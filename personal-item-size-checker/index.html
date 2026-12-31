@@ -369,11 +369,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PIC;
     return AIRLINES.filter(function (a) { return ids.indexOf(a.id) >= 0; });
   }
   function fmt(n) { return (Math.round(n * 10) / 10).toString(); }
+  // Canonical bag size in cm. Unit toggles only re-display it (rounded to
+  // 0.1 in the input); the exact cm values survive cm->in->cm untouched.
+  // Only a real edit of a side input replaces the canonical values.
+  var canonicalCm = null;
   function readBag() {
     var unit = $('pic-unit').value;
     var raw = [$('pic-d1').value, $('pic-d2').value, $('pic-d3').value].map(Number);
     if (!PIC.validDims(raw)) return null;
-    var cm = raw.map(function (v) { return PIC.toCm(v, unit); });
+    var cm;
+    if (canonicalCm && raw.every(function (v, i) { return fmt(v) === fmt(PIC.fromCm(canonicalCm[i], unit)); })) {
+      cm = canonicalCm.slice();
+    } else {
+      cm = raw.map(function (v) { return PIC.toCm(v, unit); });
+      canonicalCm = cm.slice();
+    }
     var wRaw = $('pic-w').value === '' ? null : Number($('pic-w').value);
     var wKg = (wRaw != null && isFinite(wRaw) && wRaw > 0) ? ($('pic-wunit').value === 'lb' ? wRaw * 0.45359237 : wRaw) : null;
     return { cm: cm, wKg: wKg, unit: unit };
@@ -438,11 +448,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PIC;
     });
     res.innerHTML = html + '</tbody></table>';
   }
-  ['pic-d1','pic-d2','pic-d3','pic-w'].forEach(function (id) { $(id).addEventListener('input', update); });
+  ['pic-d1','pic-d2','pic-d3'].forEach(function (id) {
+    $(id).addEventListener('input', function () { canonicalCm = null; update(); });
+  });
+  $('pic-w').addEventListener('input', update);
   ['pic-wunit'].forEach(function (id) { $(id).addEventListener('change', update); });
   $('pic-unit').addEventListener('change', function () {
     var to = $('pic-unit').value, from = to === 'in' ? 'cm' : 'in';
-    ['pic-d1','pic-d2','pic-d3'].forEach(function (id) {
+    ['pic-d1','pic-d2','pic-d3'].forEach(function (id, i) {
+      if (canonicalCm) { $(id).value = fmt(PIC.fromCm(canonicalCm[i], to)); return; }
       var v = Number($(id).value);
       if (isFinite(v) && v > 0) $(id).value = fmt(PIC.fromCm(PIC.toCm(v, from), to));
     });
@@ -451,6 +465,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PIC;
   document.querySelectorAll('[data-preset]').forEach(function (b) {
     b.addEventListener('click', function () {
       var cm = b.getAttribute('data-preset').split(',').map(Number);
+      canonicalCm = cm.slice();
       var unit = $('pic-unit').value;
       ['pic-d1','pic-d2','pic-d3'].forEach(function (id, i) { $(id).value = fmt(PIC.fromCm(cm[i], unit)); });
       update();
@@ -464,11 +479,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = PIC;
     var sel = selected();
     if (sel.length) q += '&a=' + sel.map(function (a) { return a.id; }).join(',');
     var url = location.origin + location.pathname + q;
-    $('pic-share-note').textContent = url;
-    if (navigator.clipboard) navigator.clipboard.writeText(url);
+    var btn = $('pic-share');
+    function feedback(ok) {
+      $('pic-share-note').textContent = (ok ? 'Copied: ' : 'Copy this link: ') + url;
+      btn.textContent = ok ? 'Copied \u2713' : 'Copy share link';
+      if (ok) setTimeout(function () { btn.textContent = 'Copy share link'; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { feedback(true); }, function () { feedback(false); });
+    } else feedback(false);
   });
   var init = PIC.parseShare(location.search);
   if (init.dims) {
+    canonicalCm = init.dims.slice();
     var unit = init.unit || 'cm';
     $('pic-unit').value = unit;
     ['pic-d1','pic-d2','pic-d3'].forEach(function (id, i) { $(id).value = fmt(PIC.fromCm(init.dims[i], unit)); });
