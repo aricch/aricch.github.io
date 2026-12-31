@@ -1,0 +1,848 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <title>Self-Hosted LLM vs API Cost Calculator: VRAM Fit and Break-Even Tokens | TripDev</title>
+  <meta name="author" content="top tier human">
+  
+  <meta name="description" content="Will a 32B or 70B model fit in 24 GB of VRAM at Q4_K_M, KV cache included — and is self-hosting actually cheaper than the API? Enter parameters, quantization, context, hardware, electricity, throughput and utilization to get the fit verdict, break-even tokens per month and payback period. Vendor specs and API prices checked 30 December 2026, everything editable.">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <meta property="og:title" content="Self-Hosted LLM vs API Cost Calculator: VRAM Fit and Break-Even Tokens"/>
+  <meta property="og:site_name" content="TripDev"/>
+
+  
+    <meta property="og:image" content=""/>
+  
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/tripdev-logo.svg">
+  <meta name="theme-color" content="#eef6f5">
+  
+    <link rel="alternate" href="/atom.xml" title="TripDev" type="application/atom+xml"><link rel="alternate" href="/rss2.xml" title="TripDev" type="application/rss+xml">
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+
+<meta name="generator" content="Hexo 8.1.0">  <link rel="canonical" href="https://tripdev.com/self-hosted-llm-vram-calculator/">
+
+<style>
+.tripdev-ad-rail{display:none}
+@media (min-width:1520px){
+  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
+}
+@media (min-width:1760px){
+  .tripdev-ad-rail{width:160px}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
+}
+.tripdev-ad-rail ins{display:block;width:100%;height:600px}
+.tripdev-ad-bottom{margin:24px 0 8px}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<style>
+:root{
+  --td-navy:#102a43;
+  --td-navy-2:#163a5c;
+  --td-teal:#0d9488;
+  --td-teal-dark:#0b7285;
+  --td-amber:#f59e0b;
+  --td-ink:#243b53;
+  --td-body:#334e68;
+  --td-muted:#627d98;
+  --td-border:#dbe4ea;
+  --td-card-shadow:0 10px 30px rgba(16,42,67,.08);
+}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 420px at 15% -80px, rgba(13,148,136,.14), rgba(13,148,136,0) 60%),
+    radial-gradient(900px 420px at 85% -80px, rgba(16,42,67,.12), rgba(16,42,67,0) 60%),
+    linear-gradient(180deg,#e9eff3 0,#f3f5f7 460px);
+  color:var(--td-body);
+  font-size:15px;
+}
+::selection{background:rgba(13,148,136,.28)}
+a{color:var(--td-teal-dark)}
+a:hover{color:var(--td-teal);text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid rgba(245,158,11,.65);outline-offset:2px}
+
+/* ---- Brand header bar ---- */
+#header{
+  position:static;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  box-sizing:border-box;
+  margin:22px auto 34px;padding:16px 22px;
+  background:linear-gradient(120deg,#ffffff 0%,#eef6f5 60%,#e7f0f4 130%);
+  border:1px solid #cfdee6;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(16,42,67,.13);
+  text-shadow:none;
+}
+#header .alignleft{float:none;display:flex;align-items:center;gap:14px;min-width:0}
+.tripdev-logo{flex:0 0 auto;line-height:0;border-radius:13px}
+.tripdev-logo img{width:52px;height:52px;border-radius:13px;box-shadow:0 6px 16px rgba(16,42,67,.25)}
+#header h1{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.02em}
+#header h1 a{color:var(--td-navy)}
+#header h1 a:hover{color:var(--td-teal-dark);text-decoration:none}
+#header h2{margin-top:5px;font-size:13px;line-height:1.3;font-weight:600;letter-spacing:.02em}
+#header h2 a{color:#0f766e}
+#header h2 a:hover{color:var(--td-navy);text-decoration:none}
+#header #main-nav{float:none;font-family:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1}
+#header #main-nav ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+#header #main-nav li{float:none;margin:0}
+#header #main-nav a{
+  display:inline-block;padding:9px 14px;border-radius:999px;
+  color:#33566e;font-size:14.5px;font-weight:700;letter-spacing:.01em;
+  transition:background .15s ease,color .15s ease;
+}
+#header #main-nav a:hover{background:#e0eeeb;color:var(--td-navy);text-decoration:none}
+#header #main-nav a.tripdev-nav-active{background:var(--td-teal);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.35)}
+#header #main-nav a.tripdev-nav-active:hover{background:#0f766e;color:#fff}
+
+/* ---- Cards, articles, sidebar ---- */
+article,#sidebar .widget{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);
+}
+article header .title{font-weight:750;letter-spacing:-.01em}
+article header .title a{color:var(--td-navy)}
+article header .title a:hover{color:var(--td-teal-dark)}
+article header time{color:var(--td-teal);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.82em}
+article .entry{font-size:15.5px;line-height:1.75;color:var(--td-body)}
+article .entry h1,article .entry h2{color:var(--td-navy);font-weight:750;border-bottom:2px solid rgba(13,148,136,.25)}
+article .entry h3,article .entry h4{color:var(--td-navy);font-weight:700}
+article .entry blockquote{
+  border:none;border-left:4px solid var(--td-amber);background:#fffaf0;
+  padding:14px 22px;text-align:left;border-radius:0 12px 12px 0;
+}
+article footer{border-top:1px solid var(--td-border)}
+article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
+#sidebar .widget .title{
+  color:var(--td-navy);font-weight:750;font-size:1.02em;
+  border-bottom:1px solid var(--td-border);position:relative;padding-left:34px;
+}
+#sidebar .widget .title:before{
+  content:"";position:absolute;left:20px;top:50%;transform:translateY(-50%);
+  width:5px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--td-teal),var(--td-amber));
+}
+#sidebar .widget .entry{font-size:.95em}
+#sidebar .search input{
+  border:1px solid var(--td-border);border-radius:12px;padding:12px 15px;
+  box-shadow:var(--td-card-shadow);color:var(--td-ink);
+}
+#sidebar .search input:focus{border-color:var(--td-teal);outline:none;box-shadow:0 0 0 3px rgba(13,148,136,.22)}
+#pagination a{border-radius:10px;background:#fff;border:1px solid var(--td-border);color:var(--td-navy);font-weight:700;box-shadow:var(--td-card-shadow)}
+#pagination a:hover{background:var(--td-navy);color:#fff}
+
+/* ---- Comments card (match article cards) ---- */
+#comment{
+  background:#fff;border:1px solid var(--td-border);border-radius:16px;
+  box-shadow:var(--td-card-shadow);padding:22px 26px;margin-bottom:34px;
+}
+#comment .title{color:var(--td-navy);font-weight:750;font-size:1.25em;margin-bottom:12px}
+
+/* ---- Footer ---- */
+#footer{
+  box-sizing:border-box;margin:8px auto 44px;padding:20px 24px;
+  background:linear-gradient(120deg,#eef6f5,#e7f0f4);
+  border:1px solid #cfdee6;
+  border-radius:16px;color:#486581;text-align:center;text-shadow:none;
+  box-shadow:0 10px 26px rgba(16,42,67,.10);
+}
+#footer a{color:var(--td-navy);font-weight:700}
+.tripdev-footer-main{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px;text-align:left;padding:6px 6px 18px}
+.tripdev-footer-brandline{display:flex;align-items:center;gap:10px;color:var(--td-navy);font-size:1.2em;font-weight:800}
+.tripdev-footer-brandline img{width:34px;height:34px;border-radius:9px}
+.tripdev-footer-tagline{margin-top:2px;color:var(--td-teal-dark);font-weight:650}
+.tripdev-footer-desc{margin:10px 0 0;color:var(--td-muted);line-height:1.6;max-width:42ch}
+.tripdev-footer-col h4{margin:2px 0 12px;font-size:.82em;letter-spacing:.12em;text-transform:uppercase;color:var(--td-muted)}
+.tripdev-footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.tripdev-footer-col a{color:var(--td-body);font-weight:600;text-decoration:none}
+.tripdev-footer-col a:hover{color:var(--td-teal);text-decoration:underline}
+.tripdev-footer-bottom{border-top:1px solid var(--td-border);padding:16px 6px 2px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;color:var(--td-muted);font-size:.92em;text-align:left}
+.tripdev-footer-bottom a{color:var(--td-teal-dark);font-weight:650;text-decoration:none}
+.tripdev-footer-bottom a:hover{text-decoration:underline}
+@media screen and (max-width:760px){
+  .tripdev-footer-main{grid-template-columns:1fr;gap:20px}
+  .tripdev-footer-bottom{flex-direction:column;gap:4px}
+}
+/* ---- Small screens ---- */
+@media screen and (max-width:760px){
+  #header{flex-direction:column;align-items:flex-start;gap:14px;padding:16px 18px;top:8px;border-radius:16px}
+  #header h1{font-size:29px}
+  .tripdev-logo img{width:44px;height:44px}
+  #header #main-nav a{padding:8px 11px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #header #main-nav a{transition:none}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tripdev.com/#organization","name":"TripDev","url":"https://tripdev.com/","logo":{"@type":"ImageObject","url":"https://tripdev.com/images/tripdev-logo.svg"}},{"@type":"WebSite","@id":"https://tripdev.com/#website","name":"TripDev","alternateName":["tripdev.com","TripDev — Building and traveling in the AI era"],"url":"https://tripdev.com/","description":"A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.","publisher":{"@id":"https://tripdev.com/#organization"},"inLanguage":"en"}]}</script></head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft"><a class="tripdev-logo" href="/" aria-label="TripDev home"><img src="/images/tripdev-logo.svg" alt="TripDev logo" width="52" height="52"></a>
+  <h1><a href="/">TripDev</a></h1>
+  <h2><a href="/">Building and traveling in the AI era</a></h2>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/">Home</a></li>
+    
+      
+    
+      <li><a href="/build/">Build</a></li>
+    
+      <li><a href="/travel/">Travel</a></li>
+    
+      <li><a href="/think/">Think</a></li>
+    
+      <li><a href="/tools/">Tools</a></li>
+    
+      <li><a href="/about/">About</a></li>
+    
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div id="content" class="inner">
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="page-" class="h-entry page" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">Self-Hosted LLM vs API Cost Calculator: VRAM Fit and Break-Even Tokens</h1>
+  
+
+    </header>
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p>Two questions decide every self-hosting purchase, and they are usually answered separately, badly. <strong>Will it fit?</strong> — weights at your quantization, plus the KV cache your context length actually needs, plus runtime overhead, against the memory you really have. <strong>Is it worth it?</strong> — hardware amortization, electricity including idle, and the utilization you will honestly sustain, against the API bill for the same tokens. This page answers both on one set of numbers. Vendor memory specs, quantization bits-per-weight and API prices were checked on <strong>30 December 2026</strong> against the sources below; purchase prices, wattages and throughputs in the presets are <strong>labelled assumptions, not measurements</strong> — replace them with your card, your meter and your benchmark, because throughput and utilization, not the sticker price, decide the conclusion. Everything runs in your browser; the share link carries only these numbers.</p>
+<div id="shv" style="margin:1.5rem 0;padding:1.25rem 1.5rem;border:1px solid #cfe3e0;border-radius:12px;background:#f4faf9;">
+<p style="margin:0 0 .75rem;font-weight:700;color:#123a4d;">1. The model — will it fit?</p>
+<p style="margin:0 0 .5rem;">
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Parameters (billions) <input type="number" id="shv-params" value="32" step="any" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Quantization <select id="shv-quant" style="padding:.4rem;border:1px solid #b9d4d0;border-radius:6px;max-width:100%;"></select></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Bits/weight (editable) <input type="number" id="shv-bpw" value="4.8944" step="any" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+</p>
+<p style="margin:0 0 .5rem;">
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Context length (tokens) <input type="number" id="shv-context" value="16384" step="1024" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Concurrent sequences <input type="number" id="shv-seqs" value="1" step="1" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">KV cache precision <select id="shv-kvbytes" style="padding:.4rem;border:1px solid #b9d4d0;border-radius:6px;max-width:100%;">
+<option value="2" selected>FP16/BF16 (2 bytes)</option><option value="1">FP8/INT8 (1 byte)</option><option value="0.5">INT4 (0.5 byte)</option></select></label>
+</p>
+<p style="margin:0 0 .5rem;">
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Layers <input type="number" id="shv-layers" value="64" step="1" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">KV heads <input type="number" id="shv-kvheads" value="8" step="1" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Head dim <input type="number" id="shv-headdim" value="128" step="1" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Runtime overhead (GB) <input type="number" id="shv-overhead" value="1.5" step="any" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Usable memory % <input type="number" id="shv-usable" value="92" step="any" min="1" max="100" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+</p>
+<p id="shv-fit" style="margin:0 0 .75rem;font-weight:600;color:#123a4d;"></p>
+<div id="shv-fit-table" style="overflow-x:auto;margin:0 0 1rem;"></div>
+<p style="margin:0 0 .75rem;font-weight:700;color:#123a4d;">2. The hardware — every preset field stays editable</p>
+<p style="margin:0 0 .5rem;"><label style="display:inline-block;margin:0 .9rem .6rem 0;">Preset <select id="shv-hw" style="padding:.4rem;border:1px solid #b9d4d0;border-radius:6px;max-width:100%;"></select></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Mode <select id="shv-mode" style="padding:.4rem;border:1px solid #b9d4d0;border-radius:6px;max-width:100%;"><option value="own">I buy / own it</option><option value="cloud">I rent cloud GPU hours</option></select></label></p>
+<p style="margin:0 0 .5rem;">
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Memory (GB) <input type="number" id="shv-mem" value="32" step="any" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Purchase price ($) <input type="number" id="shv-price" value="2000" step="any" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Resale value at end ($) <input type="number" id="shv-residual" value="0" step="any" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Lifespan (months) <input type="number" id="shv-life" value="36" step="1" min="1" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Cloud price ($/hour) <input type="number" id="shv-cloud" value="0" step="any" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+</p>
+<p style="margin:0 0 .5rem;">
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Load power (W, whole system) <input type="number" id="shv-load" value="575" step="any" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Idle power (W) <input type="number" id="shv-idle" value="35" step="any" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Electricity ($/kWh) <input type="number" id="shv-elec" value="0.20" step="any" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Hours powered on / day <input type="number" id="shv-hours" value="24" step="any" min="0" max="24" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+</p>
+<p style="margin:0 0 .75rem;font-weight:700;color:#123a4d;">3. The workload — throughput and utilization decide the answer</p>
+<p style="margin:0 0 .5rem;">
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Throughput (tokens/sec, measured on your setup) <input type="number" id="shv-tps" value="110" step="any" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Utilization (% of powered-on time actually generating) <input type="number" id="shv-util" value="10" step="any" min="0" max="100" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Output share of tokens % <input type="number" id="shv-outshare" value="25" step="any" min="0" max="100" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+</p>
+<p style="margin:0 0 .75rem;font-weight:700;color:#123a4d;">4. The API you would otherwise pay (official prices checked 30 Dec 2026, editable)</p>
+<p style="margin:0 0 .5rem;"><label style="display:inline-block;margin:0 .9rem .6rem 0;">API model <select id="shv-api" style="padding:.4rem;border:1px solid #b9d4d0;border-radius:6px;max-width:100%;"></select></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Input $/1M <input type="number" id="shv-apiin" value="2" step="any" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label>
+<label style="display:inline-block;margin:0 .9rem .6rem 0;">Output $/1M <input type="number" id="shv-apiout" value="10" step="any" min="0" style="width:7rem;max-width:100%;padding:.35rem;border:1px solid #b9d4d0;border-radius:6px;"></label></p>
+<p id="shv-conclusion" style="margin:0 0 .75rem;font-weight:600;color:#123a4d;"></p>
+<div id="shv-results" style="overflow-x:auto;margin:0 0 .75rem;"></div>
+<p style="margin:0;">
+<button type="button" id="shv-share" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;">Copy share link</button>
+<button type="button" id="shv-embed-btn" style="padding:.4rem .8rem;border:1px solid #0d9488;border-radius:8px;background:#fff;color:#0b6e63;cursor:pointer;margin-left:.5rem;">Copy embed code</button>
+</p>
+<p id="shv-share-note" style="margin:.5rem 0 0;font-size:.9rem;word-break:break-all;"></p>
+</div>
+
+<script>
+var SHV = (function () {
+  var DAYS = 30.44; // average month
+  var QUANTS = [
+    { id:'iq3_m', label:'IQ3_M', bpw:3.7628 }, { id:'q3_k_m', label:'Q3_K_M', bpw:3.9960 },
+    { id:'q4_k_s', label:'Q4_K_S', bpw:4.6672 }, { id:'q4_k_m', label:'Q4_K_M', bpw:4.8944 },
+    { id:'q5_k_m', label:'Q5_K_M', bpw:5.7036 }, { id:'q6_k', label:'Q6_K', bpw:6.5633 },
+    { id:'q8_0', label:'Q8_0', bpw:8.5008 }, { id:'f16', label:'F16 / BF16', bpw:16.0005 },
+    { id:'custom', label:'Custom bits/weight', bpw:4.8944 }
+  ];
+  // memGB from vendor specs checked 2026-12-30; price/watts/tps are editable assumptions.
+  var HARDWARE = [
+    { id:'rtx4060ti16', label:'RTX 4060 Ti 16 GB', mem:16, mode:'own', price:500, loadW:165, idleW:20, tps:35, cloudHr:0 },
+    { id:'rtx4090', label:'RTX 4090 24 GB', mem:24, mode:'own', price:1600, loadW:450, idleW:30, tps:80, cloudHr:0 },
+    { id:'rtx5090', label:'RTX 5090 32 GB', mem:32, mode:'own', price:2000, loadW:575, idleW:35, tps:110, cloudHr:0 },
+    { id:'dual4090', label:'2× RTX 4090 (48 GB total)', mem:48, mode:'own', price:3200, loadW:900, idleW:60, tps:55, cloudHr:0 },
+    { id:'mac64', label:'Mac Studio M4 Max 64 GB unified', mem:64, mode:'own', price:2500, loadW:120, idleW:15, tps:30, cloudHr:0 },
+    { id:'mac96', label:'Mac Studio M3 Ultra 96 GB unified', mem:96, mode:'own', price:4000, loadW:200, idleW:20, tps:45, cloudHr:0 },
+    { id:'mac256', label:'Mac Studio M3 Ultra 256 GB unified', mem:256, mode:'own', price:8000, loadW:220, idleW:20, tps:45, cloudHr:0 },
+    { id:'cloud4090', label:'Cloud RTX 4090 24 GB (RunPod from-price)', mem:24, mode:'cloud', price:0, loadW:0, idleW:0, tps:80, cloudHr:0.34 },
+    { id:'cloud5090', label:'Cloud RTX 5090 32 GB (RunPod from-price)', mem:32, mode:'cloud', price:0, loadW:0, idleW:0, tps:110, cloudHr:0.69 },
+    { id:'custom', label:'Custom hardware', mem:24, mode:'own', price:1600, loadW:450, idleW:30, tps:80, cloudHr:0.34 }
+  ];
+  function num(v, def, lo, hi) { var n = parseFloat(v); if (!isFinite(n)) n = def; return Math.min(hi, Math.max(lo, n)); }
+  function pick(list, id, def) { for (var i=0;i<list.length;i++) if (list[i].id===id) return list[i]; return def; }
+  function sanitize(o) {
+    o = o || {};
+    var hw = pick(HARDWARE, o.hw, HARDWARE[2]);
+    var q = pick(QUANTS, o.quant, QUANTS[3]);
+    return {
+      paramsB: num(o.paramsB, 32, 0, 5000), quant: q.id,
+      bpw: num(o.bpw, q.bpw, 0.1, 64),
+      context: Math.round(num(o.context, 16384, 0, 10000000)),
+      seqs: Math.round(num(o.seqs, 1, 0, 10000)),
+      layers: Math.round(num(o.layers, 64, 0, 1000)),
+      kvHeads: Math.round(num(o.kvHeads, 8, 0, 512)),
+      headDim: Math.round(num(o.headDim, 128, 0, 1024)),
+      kvBytes: num(o.kvBytes, 2, 0.125, 8),
+      overheadGB: num(o.overheadGB, 1.5, 0, 1000),
+      usablePct: num(o.usablePct, 92, 1, 100),
+      hw: hw.id, mode: (o.mode==='cloud'||o.mode==='own') ? o.mode : hw.mode,
+      memGB: num(o.memGB, hw.mem, 0, 100000),
+      price: num(o.price, hw.price, 0, 10000000),
+      residual: num(o.residual, 0, 0, 10000000),
+      lifespanMo: num(o.lifespanMo, 36, 1, 600),
+      loadW: num(o.loadW, hw.loadW, 0, 100000),
+      idleW: num(o.idleW, hw.idleW, 0, 100000),
+      elec: num(o.elec, 0.20, 0, 100),
+      hoursOn: num(o.hoursOn, 24, 0, 24),
+      tps: num(o.tps, hw.tps, 0, 10000000),
+      utilPct: num(o.utilPct, 10, 0, 100),
+      cloudHr: num(o.cloudHr, hw.cloudHr, 0, 10000),
+      apiModel: typeof o.apiModel==='string' ? o.apiModel.slice(0,60) : 'claude-sonnet-5-6',
+      apiIn: num(o.apiIn, 2, 0, 100000), apiOut: num(o.apiOut, 10, 0, 100000),
+      outSharePct: num(o.outSharePct, 25, 0, 100)
+    };
+  }
+  function fit(o) {
+    var weightsGB = o.paramsB * o.bpw / 8;
+    var kvPerToken = 2 * o.layers * o.kvHeads * o.headDim * o.kvBytes; // bytes
+    var kvGB = kvPerToken * o.context * o.seqs / 1e9;
+    var totalGB = weightsGB + kvGB + o.overheadGB;
+    var rows = HARDWARE.filter(function(h){return h.id!=='custom';}).map(function(h){
+      var usable = h.mem * o.usablePct / 100;
+      return { id:h.id, label:h.label, mem:h.mem, usable:usable, headroom:usable-totalGB,
+        verdict: totalGB<=usable ? 'fits' : (totalGB<=h.mem ? 'tight' : 'no') };
+    });
+    var usableSel = o.memGB * o.usablePct / 100;
+    return { weightsGB:weightsGB, kvPerToken:kvPerToken, kvGB:kvGB, totalGB:totalGB,
+      usableSel:usableSel, headroomSel:usableSel-totalGB,
+      verdictSel: totalGB<=usableSel ? 'fits' : (totalGB<=o.memGB ? 'tight' : 'no'), rows:rows };
+  }
+  function cost(o) {
+    var hoursMo = DAYS * o.hoursOn;
+    var genHours = hoursMo * o.utilPct / 100;
+    var tokensMo = o.tps * 3600 * genHours; // tokens produced per month at entered utilization
+    var blended = (1-o.outSharePct/100)*o.apiIn + (o.outSharePct/100)*o.apiOut; // $ per 1M
+    var apiMo = tokensMo/1e6 * blended;
+    var amort = o.mode==='own' ? Math.max(0, o.price-o.residual)/o.lifespanMo : 0;
+    var rent = o.mode==='cloud' ? o.cloudHr * genHours : 0; // rent only generating hours (scale-to-zero assumption, stated)
+    var avgW = o.idleW + (o.loadW-o.idleW)*o.utilPct/100;
+    var elecMo = o.mode==='own' ? avgW/1000 * hoursMo * o.elec : 0;
+    var selfMo = amort + rent + elecMo;
+    var runningMo = rent + elecMo; // excl. amortization, for payback
+    // Break-even utilization: self(u)=fixed + var*u ; api(u)=apiPerUtil*u, u in fraction of hoursOn
+    var fixed = amort + (o.mode==='own' ? o.idleW/1000*hoursMo*o.elec : 0);
+    var varPerU = o.mode==='cloud' ? o.cloudHr*hoursMo
+      : Math.max(0,(o.loadW-o.idleW))/1000*hoursMo*o.elec;
+    var apiPerU = o.tps*3600*hoursMo/1e6*blended;
+    var beUtil = null, beTokens = null, beNote = '';
+    if (apiPerU > varPerU) {
+      beUtil = fixed/(apiPerU-varPerU);
+      if (beUtil > 1) { beNote='above-100'; }
+      beTokens = o.tps*3600*hoursMo*beUtil;
+    } else if (fixed===0 && apiPerU===varPerU) { beUtil=0; beTokens=0; beNote='equal'; }
+    else { beNote='never'; }
+    var paybackMo = null;
+    if (o.mode==='own') {
+      var saving = apiMo - runningMo;
+      paybackMo = (o.price-o.residual<=0) ? 0 : (saving>0 ? (o.price-o.residual)/saving : null);
+    }
+    return { hoursMo:hoursMo, genHours:genHours, tokensMo:tokensMo, blended:blended, apiMo:apiMo,
+      amort:amort, rent:rent, elecMo:elecMo, avgW:avgW, selfMo:selfMo, runningMo:runningMo,
+      fixed:fixed, varPerU:varPerU, apiPerU:apiPerU, beUtil:beUtil, beTokens:beTokens, beNote:beNote,
+      paybackMo:paybackMo, cheaper: selfMo<apiMo?'self':(selfMo>apiMo?'api':'equal'),
+      selfPer1M: tokensMo>0 ? selfMo/(tokensMo/1e6) : null };
+  }
+  var PARAMS = ['paramsB','quant','bpw','context','seqs','layers','kvHeads','headDim','kvBytes','overheadGB','usablePct','hw','mode','memGB','price','residual','lifespanMo','loadW','idleW','elec','hoursOn','tps','utilPct','cloudHr','apiModel','apiIn','apiOut','outSharePct'];
+  function toParams(o){ var s=sanitize(o), p={}; PARAMS.forEach(function(k){p[k]=String(s[k]);}); return p; }
+  function fromParams(p){ var o={}; if(!p) return sanitize(o);
+    PARAMS.forEach(function(k){ if(p[k]!==undefined && p[k]!==null && String(p[k]).length<80) o[k]=p[k]; });
+    return sanitize(o); }
+  return { QUANTS:QUANTS, HARDWARE:HARDWARE, sanitize:sanitize, fit:fit, cost:cost,
+    toParams:toParams, fromParams:fromParams, DAYS:DAYS };
+})();
+
+(function(){
+ var API = [{"id": "gpt-6-3-astra", "name": "GPT-6.3 Astra", "provider": "OpenAI", "input": 8, "output": 40, "source": "https://developers.openai.com/api/docs/pricing"}, {"id": "gpt-6-2-sol", "name": "GPT-6.2 Sol", "provider": "OpenAI", "input": 2, "output": 10, "source": "https://developers.openai.com/api/docs/pricing"}, {"id": "gpt-6-1-terra", "name": "GPT-6.1 Terra", "provider": "OpenAI", "input": 1, "output": 5, "source": "https://developers.openai.com/api/docs/pricing"}, {"id": "gpt-6-luna", "name": "GPT-6 Luna", "provider": "OpenAI", "input": 0.1, "output": 0.5, "source": "https://developers.openai.com/api/docs/pricing"}, {"id": "claude-fable-5-2", "name": "Claude Fable 5.2", "provider": "Anthropic", "input": 8, "output": 40, "source": "https://platform.claude.com/docs/en/about-claude/pricing"}, {"id": "claude-opus-5-6", "name": "Claude Opus 5.6", "provider": "Anthropic", "input": 4, "output": 20, "source": "https://platform.claude.com/docs/en/about-claude/pricing"}, {"id": "claude-sonnet-5-6", "name": "Claude Sonnet 5.6", "provider": "Anthropic", "input": 2, "output": 10, "source": "https://platform.claude.com/docs/en/about-claude/pricing"}, {"id": "claude-haiku-5-5", "name": "Claude Haiku 5.5", "provider": "Anthropic", "input": 0.1, "output": 0.5, "source": "https://platform.claude.com/docs/en/about-claude/pricing"}, {"id": "gemini-4-carbon", "name": "Gemini Carbon", "provider": "Google", "input": 4, "output": 20, "source": "https://ai.google.dev/gemini-api/docs/pricing"}, {"id": "gemini-4-neon", "name": "Gemini Neon", "provider": "Google", "input": 3, "output": 15, "source": "https://ai.google.dev/gemini-api/docs/pricing"}, {"id": "gemini-helium", "name": "Gemini Helium", "provider": "Google", "input": 1.5, "output": 7.5, "source": "https://ai.google.dev/gemini-api/docs/pricing"}, {"id": "gemini-3-5-flash-lite", "name": "Gemini 3.5 Flash-Lite", "provider": "Google", "input": 0.3, "output": 2.5, "source": "https://ai.google.dev/gemini-api/docs/pricing"}, {"id": "deepseek-flash", "name": "DeepSeek V4.1 Flash", "provider": "DeepSeek", "input": 0.3, "output": 1.2, "source": "https://api-docs.deepseek.com/quick_start/pricing"}, {"id": "deepseek-v4-pro", "name": "DeepSeek V4 Pro", "provider": "DeepSeek", "input": 1.32, "output": 3.96, "source": "https://api-docs.deepseek.com/quick_start/pricing"}, {"id": "mistral-large-4", "name": "Mistral Large 4", "provider": "Mistral", "input": 0.7, "output": 2.1, "source": "https://docs.mistral.ai/inference/pricing"}, {"id": "mistral-small-4", "name": "Mistral Small 4", "provider": "Mistral", "input": 0.15, "output": 0.6, "source": "https://docs.mistral.ai/inference/pricing"}];
+ var F={paramsB:'shv-params',quant:'shv-quant',bpw:'shv-bpw',context:'shv-context',seqs:'shv-seqs',
+  layers:'shv-layers',kvHeads:'shv-kvheads',headDim:'shv-headdim',kvBytes:'shv-kvbytes',
+  overheadGB:'shv-overhead',usablePct:'shv-usable',hw:'shv-hw',mode:'shv-mode',memGB:'shv-mem',
+  price:'shv-price',residual:'shv-residual',lifespanMo:'shv-life',cloudHr:'shv-cloud',loadW:'shv-load',
+  idleW:'shv-idle',elec:'shv-elec',hoursOn:'shv-hours',tps:'shv-tps',utilPct:'shv-util',
+  apiModel:'shv-api',apiIn:'shv-apiin',apiOut:'shv-apiout',outSharePct:'shv-outshare'};
+ function el(id){return document.getElementById(id);}
+ if(!el('shv'))return;
+ SHV.QUANTS.forEach(function(q){var o=document.createElement('option');o.value=q.id;
+   o.textContent=q.label+' (~'+q.bpw.toFixed(2)+' bits/weight)';el('shv-quant').appendChild(o);});
+ el('shv-quant').value='q4_k_m';
+ SHV.HARDWARE.forEach(function(h){var o=document.createElement('option');o.value=h.id;
+   o.textContent=h.label;el('shv-hw').appendChild(o);});
+ el('shv-hw').value='rtx5090';
+ API.forEach(function(m){var o=document.createElement('option');o.value=m.id;
+   o.textContent=m.provider+' '+m.name+' ($'+m.input+' / $'+m.output+' per 1M)';el('shv-api').appendChild(o);});
+ el('shv-api').value='claude-sonnet-5-6';
+ function read(){var o={};Object.keys(F).forEach(function(k){o[k]=el(F[k]).value;});return SHV.sanitize(o);}
+ function gb(v){return v.toFixed(2)+' GB';}
+ function money(v){if(v===null||v===undefined||!isFinite(v))return '—';
+   return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+ function big(v){if(v>=1e9)return (v/1e9).toFixed(2)+'B';if(v>=1e6)return (v/1e6).toFixed(1)+'M';
+   if(v>=1e3)return (v/1e3).toFixed(1)+'K';return Math.round(v)+'';}
+ var th='style="text-align:left;padding:.45rem;border-bottom:2px solid #cfe3e0;"';
+ var td='style="padding:.45rem;border-bottom:1px solid #e3efec;"';
+ function update(){
+  var o=read(), f=SHV.fit(o), c=SHV.cost(o);
+  el('shv-fit').textContent='Weights '+gb(f.weightsGB)+' + KV cache '+gb(f.kvGB)+
+   ' ('+(f.kvPerToken/1024).toFixed(0)+' KiB/token × '+o.context.toLocaleString('en-US')+' context × '+o.seqs+
+   ' sequence'+(o.seqs===1?'':'s')+') + overhead '+gb(o.overheadGB)+' = '+gb(f.totalGB)+' total. '+
+   'On the selected '+o.memGB+' GB hardware ('+gb(f.usableSel)+' usable at '+o.usablePct+'%): '+
+   (f.verdictSel==='fits'?'fits, with '+gb(f.headroomSel)+' to spare.':
+    f.verdictSel==='tight'?'tight — it exceeds the usable budget but not the physical memory; expect to fight the OS, display and fragmentation for the last gigabytes.':
+    'does not fit — short by '+gb(-f.headroomSel)+' against the usable budget.');
+  var html='<table style="border-collapse:collapse;min-width:560px;width:100%;background:#fff;"><thead><tr>'+
+   ['Hardware (vendor memory spec)','Memory','Usable at '+o.usablePct+'%','Headroom','Verdict'].map(function(h){return '<th '+th+'>'+h+'</th>';}).join('')+
+   '</tr></thead><tbody>';
+  f.rows.forEach(function(r){var bg=r.verdict==='fits'?'#e6f4f1':(r.verdict==='tight'?'#fff8e6':'#fff');
+   html+='<tr style="background:'+bg+';"><td '+td+'>'+r.label+'</td><td '+td+'>'+r.mem+' GB</td><td '+td+'>'+
+    gb(r.usable)+'</td><td '+td+'>'+(r.headroom>=0?'+':'')+gb(r.headroom)+'</td><td '+td+'>'+
+    (r.verdict==='fits'?'Fits':r.verdict==='tight'?'Tight':'No')+'</td></tr>';});
+  el('shv-fit-table').innerHTML=html+'</tbody></table>';
+  var beTxt;
+  if(c.beNote==='never') beTxt='never — at this throughput and API price, each extra token costs more to generate than to buy, before fixed costs';
+  else if(c.beNote==='above-100') beTxt='above 100% utilization ('+(c.beUtil*100).toFixed(0)+'% of powered-on time, '+big(c.beTokens)+' tokens/month) — physically unreachable on one machine at this throughput';
+  else if(c.beNote==='equal') beTxt='already equal at zero volume';
+  else beTxt=(c.beUtil*100).toFixed(1)+'% utilization, about '+big(c.beTokens)+' tokens/month';
+  var payTxt = o.mode==='cloud' ? 'n/a (rented)' :
+    (c.paybackMo===null ? 'never at this volume — the API bill does not cover even running costs' :
+     c.paybackMo===0 ? 'already owned / no purchase to pay back' : c.paybackMo.toFixed(1)+' months');
+  el('shv-conclusion').textContent=
+   'At '+o.tps+' tok/s and '+o.utilPct+'% utilization you produce about '+big(c.tokensMo)+
+   ' tokens/month. Self-hosting costs '+money(c.selfMo)+'/month all-in'+
+   (c.selfPer1M!==null?' ('+money(c.selfPer1M)+' per 1M tokens)':'')+
+   '; the same volume on the selected API costs '+money(c.apiMo)+'/month (blended '+money(c.blended)+
+   ' per 1M at '+o.outSharePct+'% output). '+
+   (c.cheaper==='self'?'Self-hosting is cheaper on these numbers — if the throughput and utilization are real.':
+    c.cheaper==='api'?'The API is cheaper on these numbers. Do not buy the card for this workload.':
+    'Exactly equal on these numbers.')+
+   ' Break-even: '+beTxt+'. Payback: '+payTxt+'.';
+  var rows=[
+   ['Tokens produced / month', big(c.tokensMo)+' ('+Math.round(c.genHours)+' generating hours)'],
+   ['Hardware amortization / month', o.mode==='own'?money(c.amort)+'  ('+money(Math.max(0,o.price-o.residual))+' over '+o.lifespanMo+' months)':'—'],
+   ['Cloud rent / month', o.mode==='cloud'?money(c.rent)+'  ('+money(o.cloudHr)+'/hr × generating hours only)':'—'],
+   ['Electricity / month', o.mode==='own'?money(c.elecMo)+'  (avg '+c.avgW.toFixed(0)+' W × '+Math.round(c.hoursMo)+' h × $'+o.elec+'/kWh)':'included in rent'],
+   ['Self-host total / month', money(c.selfMo)],
+   ['Self-host cost per 1M tokens', c.selfPer1M!==null?money(c.selfPer1M):'— (no tokens at 0% utilization)'],
+   ['API cost for same volume / month', money(c.apiMo)],
+   ['Break-even utilization', beTxt],
+   ['Payback period', payTxt]];
+  html='<table style="border-collapse:collapse;min-width:520px;width:100%;background:#fff;"><tbody>';
+  rows.forEach(function(r){html+='<tr><td '+td+'><strong>'+r[0]+'</strong></td><td '+td+'>'+r[1]+'</td></tr>';});
+  el('shv-results').innerHTML=html+'</tbody></table>';
+  return o;
+ }
+ Object.keys(F).forEach(function(k){
+  el(F[k]).addEventListener('input',function(){
+   if(k==='quant'){var q=SHV.QUANTS.filter(function(x){return x.id===el(F[k]).value;})[0];
+     if(q&&q.id!=='custom')el('shv-bpw').value=q.bpw;}
+   if(k==='bpw'){el('shv-quant').value='custom';}
+   if(k==='hw'){var h=SHV.HARDWARE.filter(function(x){return x.id===el(F[k]).value;})[0];
+     if(h){el('shv-mode').value=h.mode;el('shv-mem').value=h.mem;el('shv-price').value=h.price;
+       el('shv-load').value=h.loadW;el('shv-idle').value=h.idleW;el('shv-tps').value=h.tps;
+       el('shv-cloud').value=h.cloudHr;}}
+   if(k==='apiModel'){var m=API.filter(function(x){return x.id===el(F[k]).value;})[0];
+     if(m){el('shv-apiin').value=m.input;el('shv-apiout').value=m.output;}}
+   update();
+  });
+ });
+ function shareUrl(){var p=SHV.toParams(read());
+   return location.origin+location.pathname+'?'+Object.keys(p).map(function(k){
+     return encodeURIComponent(k)+'='+encodeURIComponent(p[k]);}).join('&');}
+ el('shv-share').addEventListener('click',function(){var u=shareUrl();
+   el('shv-share-note').textContent=u;
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u);});
+ el('shv-embed-btn').addEventListener('click',function(){
+   var code='<iframe src="'+shareUrl()+'&embed=1" width="100%" height="900" '+
+     'style="border:1px solid #cfe3e0;border-radius:12px;" loading="lazy" '+
+     'title="Self-hosted LLM vs API break-even and VRAM fit calculator"></iframe>';
+   el('shv-share-note').textContent=code;
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code);});
+ if(location.search&&location.search.length>1){
+   var q={};location.search.slice(1).split('&').forEach(function(pair){var i=pair.indexOf('=');
+     if(i>0)q[decodeURIComponent(pair.slice(0,i))]=decodeURIComponent(pair.slice(i+1));});
+   var o=SHV.fromParams(q);
+   Object.keys(F).forEach(function(k){el(F[k]).value=o[k];});
+   if(q.embed==='1'){['header','footer','nav'].forEach(function(s){
+     document.querySelectorAll(s).forEach(function(n){n.style.display='none';});});}
+ }
+ update();
+})();
+
+</script>
+
+<h2 id="The-one-sentence-version"><a href="#The-one-sentence-version" class="headerlink" title="The one-sentence version"></a>The one-sentence version</h2><p>Self-hosting wins at sustained volume on hardware you keep busy, and loses — often by a lot — at the utilization most home setups actually see: on the defaults above (a 32B model at Q4_K_M on a 32 GB card, 110 tok&#x2F;s, 10% utilization) self-hosting costs about $69&#x2F;month against $116 of API for the same 29M tokens and pays back in about 19 months, but drop utilization to 2% and the same machine costs about $62&#x2F;month to produce $23 of API tokens, because amortization and idle power do not care whether you generate anything.</p>
+<h2 id="VRAM-fit-the-numbers-behind-the-table-checked-30-December-2026"><a href="#VRAM-fit-the-numbers-behind-the-table-checked-30-December-2026" class="headerlink" title="VRAM fit: the numbers behind the table, checked 30 December 2026"></a>VRAM fit: the numbers behind the table, checked 30 December 2026</h2><p><strong>Quantization bits per weight</strong> are llama.cpp’s own published figures for Llama 3.1 8B in the <a target="_blank" rel="noopener" href="https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md">llama.cpp quantize README</a>, checked 30 December 2026. They are approximations for other models — the mix of tensors kept at higher precision differs by architecture — which is why the bits&#x2F;weight field stays editable: if you know your GGUF file size, divide it by the parameter count and type the result in.</p>
+<table>
+<thead>
+<tr>
+<th>Quantization</th>
+<th>Bits&#x2F;weight (llama.cpp, Llama 3.1 8B)</th>
+<th>8B weights</th>
+<th>32B weights</th>
+<th>70B weights</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IQ3_M</td>
+<td>3.7628</td>
+<td>3.76 GB</td>
+<td>15.05 GB</td>
+<td>32.92 GB</td>
+</tr>
+<tr>
+<td>Q3_K_M</td>
+<td>3.9960</td>
+<td>4.00 GB</td>
+<td>15.98 GB</td>
+<td>34.97 GB</td>
+</tr>
+<tr>
+<td>Q4_K_S</td>
+<td>4.6672</td>
+<td>4.67 GB</td>
+<td>18.67 GB</td>
+<td>40.84 GB</td>
+</tr>
+<tr>
+<td>Q4_K_M</td>
+<td>4.8944</td>
+<td>4.89 GB</td>
+<td>19.58 GB</td>
+<td>42.83 GB</td>
+</tr>
+<tr>
+<td>Q5_K_M</td>
+<td>5.7036</td>
+<td>5.70 GB</td>
+<td>22.81 GB</td>
+<td>49.91 GB</td>
+</tr>
+<tr>
+<td>Q6_K</td>
+<td>6.5633</td>
+<td>6.56 GB</td>
+<td>26.25 GB</td>
+<td>57.43 GB</td>
+</tr>
+<tr>
+<td>Q8_0</td>
+<td>8.5008</td>
+<td>8.50 GB</td>
+<td>34.00 GB</td>
+<td>74.38 GB</td>
+</tr>
+<tr>
+<td>F16 &#x2F; BF16</td>
+<td>16.0005</td>
+<td>16.00 GB</td>
+<td>64.00 GB</td>
+<td>140.00 GB</td>
+</tr>
+</tbody></table>
+<p>Weights only, decimal GB (1 GB &#x3D; 10^9 bytes, the unit vendors spec memory in; llama.cpp’s table reports GiB, so its Q4_K_M 8B file is 4.58 GiB &#x3D; 4.92 GB — same file, different unit, and mixing the two is how “it should fit” happens). Note the name lies politely: Q4_K_M is not 4 bits per weight, it is about 4.89, because scales and higher-precision tensors ride along. Budgeting 70B × 0.5 bytes &#x3D; 35 GB for a Q4_K_M model undercounts the weights alone by almost 8 GB.</p>
+<p><strong>Hardware memory</strong> is the vendor spec, checked 30 December 2026: <a target="_blank" rel="noopener" href="https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti">RTX 4060 Ti 16 GB</a>, <a target="_blank" rel="noopener" href="https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/">RTX 4090 24 GB GDDR6X</a> (launch price from $1,599 on the same page), <a target="_blank" rel="noopener" href="https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090.html">RTX 5090 32 GB GDDR7</a>, and <a target="_blank" rel="noopener" href="https://support.apple.com/en-sg/122211">Mac Studio (2025)</a> — M4 Max 36 GB configurable to 48&#x2F;64&#x2F;128 GB, M3 Ultra 96 GB configurable to 256 GB, maximum continuous power 480 W for the whole machine. One conflict to disclose: launch-era coverage of the M3 Ultra listed a 512 GB option, but Apple’s tech-specs page as checked on 30 December 2026 lists configurations only up to 256 GB, so there is no 512 GB preset here; if you own one, use Custom and type 512. Two structural warnings the table cannot show: dual consumer cards do not pool memory for free — a model split across two 24 GB cards pays interconnect and layer-split overhead, and some runtimes replicate parts of the KV cache — and Mac unified memory is shared with macOS and every app you have open, which is what the usable-% field is for. The default 92% is a planning margin, not a law; a headless Linux box can run closer to 97%, a desktop driving displays with a browser open should not.</p>
+<p><strong>Cloud presets</strong> are starting rates from <a target="_blank" rel="noopener" href="https://www.runpod.io/lp/rent-cloud-gpus">RunPod’s rent page</a> checked 30 December 2026 — RTX 4090 from $0.34&#x2F;hour, RTX 5090 from $0.69&#x2F;hour, billed for the time the pod runs. “From” is doing work in that sentence: region, tier and availability move the console price, sometimes by multiples, so treat the preset as a floor to edit upward, not a quote.</p>
+<p><strong>API prices</strong> are the same 16-model official list as our <a href="/llm-token-cost-calculator/">LLM token counter and agent cost calculator</a>, checked against vendor pricing pages on 30 December 2026 and editable here. The comparison uses input&#x2F;output list prices only — no prompt-cache or batch discounts — so if your workload caches well or batches, the API side is cheaper than this page shows; lower the price fields to your effective rate. That bias is deliberate and disclosed rather than hidden: it makes self-hosting look <em>better</em> than a cached workload would, so if the API still wins here, it really wins.</p>
+<h2 id="How-the-maths-works"><a href="#How-the-maths-works" class="headerlink" title="How the maths works"></a>How the maths works</h2><p><strong>Fit.</strong> <code>weights GB = parameters (billions) × bits-per-weight ÷ 8</code>. <code>KV cache bytes per token = 2 × layers × KV heads × head dim × bytes per KV value</code> — the 2 is one key vector and one value vector per layer per token. For a Llama-3.1-8B-shaped model (32 layers, 8 KV heads, head dim 128) that is 131,072 bytes &#x3D; 128 KiB per token at FP16, so an 8K context costs about 1.07 GB and a 128K context about 17.2 GB — more than the Q4 weights. For a 70B shape (80 layers, same KV heads) it is 320 KiB per token: 2.68 GB at 8K, 42.9 GB at 128K. This is a simplified model, stated as such: it assumes standard grouped-query attention with a full cache per sequence. Sliding-window attention, MLA-style latent caches, KV quantization beyond the precision selector, and paged-attention block waste all move the real number; read <code>num_hidden_layers</code>, <code>num_key_value_heads</code> and <code>head_dim</code> from your model’s <code>config.json</code> and type them in rather than trusting the defaults, which describe a 64-layer shape. Add runtime overhead (CUDA context, compute buffers, fragmentation — 1.5 GB default, more with large batches or multimodal projectors) and compare against usable memory, not the number on the box. “Tight” means between usable and physical: it may load, and then OOM at 3 a.m. when a longer prompt arrives.</p>
+<p><strong>Cost.</strong> Monthly tokens &#x3D; <code>throughput × 3,600 × hours powered on per day × 30.44 days × utilization</code>. Self-host monthly cost &#x3D; <code>(purchase − resale) ÷ lifespan months</code> + electricity at <code>idle + (load − idle) × utilization</code> watts for every powered-on hour — idle is billed around the clock, which is the entire argument in one term. Cloud mode replaces both with <code>hourly rate × generating hours</code>, assuming you actually stop the pod when idle; a pod left running 24&#x2F;7 costs the rate × 730 hours, so set utilization to 100% to model that mistake honestly. API monthly cost &#x3D; monthly tokens × blended price, where blended mixes input and output prices by your output share. <strong>Break-even utilization</strong> solves self-host(u) &#x3D; API(u): fixed costs (amortization + idle electricity) divided by the per-utilization margin (API value of full-time generation minus variable electricity). If that margin is negative — slow throughput against a cheap API — the answer is “never”, and the tool says so instead of printing a fantasy percentage. <strong>Payback</strong> &#x3D; purchase price ÷ (API bill − running costs excluding amortization); if the API bill does not cover running costs, payback is never, however long the card lasts.</p>
+<p><strong>Worked example</strong> (the defaults): 32B at Q4_K_M &#x3D; 19.58 GB weights; KV at 16K context, 64 layers &#x3D; 4.30 GB; overhead 1.5 GB; total 25.37 GB against 29.44 GB usable on a 32 GB card — fits with about 4.1 GB spare, and would not fit a 24 GB card at this context. At 110 tok&#x2F;s and 10% of 24 hours, that is 28.9M tokens&#x2F;month. Amortization $2,000 ÷ 36 &#x3D; $55.56; average power 35 + 540 × 10% &#x3D; 89 W, electricity 89 W × 731 h × $0.20 &#x3D; $13.00; self-host total $68.56&#x2F;month, $2.37 per 1M tokens. The API at a blended $4.00&#x2F;1M (75% input at $2, 25% output at $10) costs $115.72 for the same volume. Break-even utilization is 5.6% (about 16.3M tokens&#x2F;month); payback is $2,000 ÷ ($115.72 − $13.00) ≈ 19.5 months. Now the sensitivity that matters: halve the real throughput to 55 tok&#x2F;s — long context, big batch, a slower runtime — and break-even utilization roughly doubles while the API bill for your actual volume does not change; halve utilization to 5% and self-hosting loses outright. <strong>The throughput assumption decides the conclusion</strong>, so measure tokens&#x2F;sec on your model, your context length and your concurrency, at the batch size you will really run, and distrust any calculator (including this one) fed with a benchmark screenshot.</p>
+<p>What the model leaves out, deliberately: your time (setup, updates, the evening the driver breaks), downtime and the lack of an SLA, quality differences between the open model you can host and the API model you priced — the comparison is cost for the same token count, not the same answer quality, and pricing a frontier API against a 32B open model is a category error this page cannot fix for you — plus networking, storage, cooling, and the resale risk that next year’s card halves your card’s value. The resale and lifespan fields exist so you can stress-test those last two instead of pretending they are zero.</p>
+<h2 id="When-not-to-self-host"><a href="#When-not-to-self-host" class="headerlink" title="When not to self-host"></a>When not to self-host</h2><ul>
+<li><strong>Your volume is bursty or small.</strong> Below break-even utilization you are paying amortization and idle power to save money you were not spending. The API’s real product is scale-to-zero; a card in your closet does not scale to zero, it idles at 30 W and depreciates.</li>
+<li><strong>You need frontier quality, long context with many concurrent users, or an SLA.</strong> Fit is necessary, not sufficient: a model that loads can still be too slow at your context and concurrency, and “the server is my desktop” is not an availability plan.</li>
+<li><strong>You would buy hardware mainly for this.</strong> If the card also games, renders or trains, allocate only part of the price to inference — lower the purchase field to the share inference should carry. If inference carries all of it, the payback maths above is the honest version.</li>
+<li><strong>Your electricity is expensive or your room is hot.</strong> At $0.40&#x2F;kWh the default example’s electricity doubles and break-even utilization climbs; a 575 W card is also a space heater with opinions about summer.</li>
+<li><strong>You have not measured throughput.</strong> Every “self-hosting is 10× cheaper” claim traces back to an assumed tok&#x2F;s at an assumed utilization. Measure first, buy second — renting the same card by the hour for a weekend (the cloud presets) is the cheapest way to get your real numbers before committing to the purchase row.</li>
+<li><strong>Privacy or offline use is the actual reason.</strong> Then buy it for that reason and say so; it is a legitimate reason that does not need a fake cost justification. Just do not let the cost column pretend it agreed.</li>
+</ul>
+<h2 id="FAQ"><a href="#FAQ" class="headerlink" title="FAQ"></a>FAQ</h2><p><strong>How much VRAM for a 70B model at Q4_K_M?</strong> Weights alone are about 42.8 GB. Add KV cache (2.68 GB at 8K context for an 80-layer shape, 10.7 GB at 32K) and overhead, and the honest answer is a 48 GB dual-card setup running tight, a 64 GB+ Mac, or a smaller quant — not a single 24 GB or 32 GB card. The fit table above recomputes this for your context; try 70 parameters, 80 layers, and watch the verdicts move as context grows.</p>
+<p><strong>Will a 32B Q4_K_M fit on an RTX 4090?</strong> Weights 19.58 GB leaves about 2.5 GB of usable headroom on 24 GB for KV cache and overhead — roughly an 8K context with one sequence, less if the desktop is also using the card. It fits the way a carry-on fits: technically, with sitting on it. A 32 GB card is the comfortable version of the same plan.</p>
+<p><strong>Why is my measured memory higher than the calculator?</strong> Usually one of: GiB&#x2F;GB unit mixing, the display and other apps holding VRAM, CUDA context and compute buffers larger than the overhead allowance, KV cache allocated for maximum context or batch rather than current length, or a multimodal projector and draft model for speculative decoding riding along. Raise overhead and lower usable % until the model matches your <code>nvidia-smi</code>, then trust its extrapolations.</p>
+<p><strong>Does quantization hurt quality enough to matter?</strong> llama.cpp’s own docs note quantization may introduce accuracy loss, measured by perplexity or KL divergence, minimized with an importance matrix. Q4_K_M is the common default because the loss is usually small; Q3 and below need task-level testing, and the cost saving from a smaller quant is worthless if the smaller model fails the task — the same per-successful-task logic as our <a href="/llm-token-cost-calculator/">agent cost calculator</a>.</p>
+<p><strong>Cloud GPU or buy?</strong> Renting converts the fixed-cost problem into a per-hour one: at the from-price of $0.34&#x2F;hour, a rented 4090 generating 73 hours a month costs about $25 with no idle bill and no resale risk, which beats owning at low utilization and loses at high. The crossover is exactly the break-even the tool computes — run both modes with your numbers.</p>
+<p><strong>What utilization should I enter?</strong> Your generating hours divided by powered-on hours, from logs if you have them. A personal assistant used an hour a day on an always-on machine is about 4%. A batch pipeline that runs all night is 30–50%. If you do not know, enter 5% and see whether the purchase still survives; optimism here is the most expensive input on the page.</p>
+<h2 id="Related-TripDev-tools-and-reading"><a href="#Related-TripDev-tools-and-reading" class="headerlink" title="Related TripDev tools and reading"></a>Related TripDev tools and reading</h2><p>Price the API side properly — cache, batch, retries, cost per successful task — with the <a href="/llm-token-cost-calculator/">LLM Token Counter and Agent Cost Calculator</a>, which shares this page’s price table. The decision framework behind the numbers is in <a href="/2026/12/22/Local%20Models%20After%20the%20Ladder%20News%20A%20Decision%20Framework%20Not%20a%20Benchmark/">Local Models After the Ladder News</a>, and why verification, not generation, becomes the bottleneck is <a href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/">Checking the Agent Is the New Job</a>. More in the <a href="/build/">Build column</a> and on the <a href="/tools/">Tools page</a>. Embedding this calculator in a forum post, wiki or README: use the embed button above — the code carries your current parameters, so readers land on your numbers, not the defaults.</p>
+<p><em>Vendor memory specs, llama.cpp bits-per-weight, RunPod from-prices and API list prices checked 30 December 2026 against the sources linked above. Purchase prices, wattages and throughputs in presets are editable assumptions, not measurements or quotes. This page is arithmetic, not financial advice. One weekly email with hands-on tests and fine print: <a target="_blank" rel="noopener" href="https://buttondown.com/tripdev">subscribe here</a>.</em></p>
+
+      
+    </div>
+    <footer>
+      
+        
+        
+      
+      <div class="clearfix"></div>
+    </footer>
+  </div>
+</article>
+
+
+<section id="comment">
+  <h1 class="title">Comments</h1>
+
+  
+      
+
+<script src="https://giscus.app/client.js" data-repo="aricch/aricch.github.io" data-repo-id="MDEwOlJlcG9zaXRvcnkxNzgyMDM5NTQ=" data-category="Announcements" data-category-id="DIC_kwDOCp8tMs4DOa4J" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="light" data-lang="en" crossorigin="anonymous" async></script>
+      
+  
+</section>
+<div class="tripdev-ad-bottom">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+  <div class="search">
+  <form action="//google.com/search" method="get" accept-charset="utf-8">
+    <input type="search" name="q" results="0" placeholder="Search">
+    <input type="hidden" name="as_sitesearch" value="tripdev.com">
+  </form>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Categories</h3>
+  <ul class="entry">
+  
+    <li><a href="/build/">Build</a><small>14</small></li>
+    <li><a href="/travel/">Travel</a><small>9</small></li>
+    <li><a href="/think/">Think</a><small>16</small></li>
+  
+    
+  
+    
+  
+  </ul>
+</div>
+
+
+  
+<div class="widget tag">
+  <h3 class="title">Tags</h3>
+  <ul class="entry">
+  
+    <li><a href="/tags/3d/">3d</a><small>1</small></li>
+  
+    <li><a href="/tags/agents/">agents</a><small>2</small></li>
+  
+    <li><a href="/tags/ai/">ai</a><small>19</small></li>
+  
+    <li><a href="/tags/ai-agents/">ai-agents</a><small>1</small></li>
+  
+    <li><a href="/tags/ai-tools/">ai-tools</a><small>1</small></li>
+  
+    <li><a href="/tags/airlines/">airlines</a><small>1</small></li>
+  
+    <li><a href="/tags/automation/">automation</a><small>2</small></li>
+  
+    <li><a href="/tags/china/">china</a><small>1</small></li>
+  
+    <li><a href="/tags/computer-vision/">computer-vision</a><small>1</small></li>
+  
+    <li><a href="/tags/engineering/">engineering</a><small>1</small></li>
+  
+    <li><a href="/tags/entry-requirements/">entry-requirements</a><small>2</small></li>
+  
+    <li><a href="/tags/esim/">esim</a><small>1</small></li>
+  
+    <li><a href="/tags/etias/">etias</a><small>1</small></li>
+  
+    <li><a href="/tags/experiments/">experiments</a><small>6</small></li>
+  
+    <li><a href="/tags/fare-prediction/">fare-prediction</a><small>1</small></li>
+  
+    <li><a href="/tags/flights/">flights</a><small>1</small></li>
+  
+    <li><a href="/tags/future/">future</a><small>7</small></li>
+  
+    <li><a href="/tags/game-development/">game-development</a><small>1</small></li>
+  
+    <li><a href="/tags/gemini/">gemini</a><small>1</small></li>
+  
+    <li><a href="/tags/geo/">geo</a><small>2</small></li>
+  
+    <li><a href="/tags/github-pages/">github-pages</a><small>2</small></li>
+  
+    <li><a href="/tags/hexo/">hexo</a><small>1</small></li>
+  
+    <li><a href="/tags/hopper/">hopper</a><small>1</small></li>
+  
+    <li><a href="/tags/indie-dev/">indie-dev</a><small>3</small></li>
+  
+    <li><a href="/tags/local-ai/">local-ai</a><small>1</small></li>
+  
+    <li><a href="/tags/longform/">longform</a><small>4</small></li>
+  
+    <li><a href="/tags/ownership/">ownership</a><small>1</small></li>
+  
+    <li><a href="/tags/philosophy/">philosophy</a><small>2</small></li>
+  
+    <li><a href="/tags/platforms/">platforms</a><small>1</small></li>
+  
+    <li><a href="/tags/pricing/">pricing</a><small>2</small></li>
+  
+    <li><a href="/tags/programming-languages/">programming-languages</a><small>1</small></li>
+  
+    <li><a href="/tags/prototyping/">prototyping</a><small>1</small></li>
+  
+    <li><a href="/tags/rag/">rag</a><small>1</small></li>
+  
+    <li><a href="/tags/retrieval/">retrieval</a><small>1</small></li>
+  
+    <li><a href="/tags/science/">science</a><small>1</small></li>
+  
+    <li><a href="/tags/search/">search</a><small>1</small></li>
+  
+    <li><a href="/tags/seo/">seo</a><small>3</small></li>
+  
+    <li><a href="/tags/starlink/">starlink</a><small>1</small></li>
+  
+    <li><a href="/tags/static-sites/">static-sites</a><small>1</small></li>
+  
+    <li><a href="/tags/tdac/">tdac</a><small>1</small></li>
+  
+    <li><a href="/tags/tokyo/">tokyo</a><small>1</small></li>
+  
+    <li><a href="/tags/tools/">tools</a><small>3</small></li>
+  
+    <li><a href="/tags/translation/">translation</a><small>1</small></li>
+  
+    <li><a href="/tags/travel/">travel</a><small>3</small></li>
+  
+    <li><a href="/tags/travel-policy/">travel-policy</a><small>5</small></li>
+  
+    <li><a href="/tags/travel-tech/">travel-tech</a><small>3</small></li>
+  
+    <li><a href="/tags/trip-planning/">trip-planning</a><small>2</small></li>
+  
+    <li><a href="/tags/trust/">trust</a><small>2</small></li>
+  
+    <li><a href="/tags/uk-eta/">uk-eta</a><small>1</small></li>
+  
+    <li><a href="/tags/verification/">verification</a><small>1</small></li>
+  
+    <li><a href="/tags/video/">video</a><small>1</small></li>
+  
+    <li><a href="/tags/visa/">visa</a><small>1</small></li>
+  
+    <li><a href="/tags/wifi/">wifi</a><small>1</small></li>
+  
+    <li><a href="/tags/workflow/">workflow</a><small>3</small></li>
+  
+  </ul>
+</div>
+
+
+  
+  <div class="widget widget-archives">
+    <h3 class="title">Archives</h3>
+    <div class="entry">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a><span class="archive-list-count">34</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/11/">November 2025</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/10/">October 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">April 2019</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/03/">March 2019</a><span class="archive-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="tripdev-footer-main"><div><div class="tripdev-footer-brandline"><img src="/images/tripdev-logo.svg" alt="TripDev logo"/>TripDev</div><div class="tripdev-footer-tagline">Building and traveling in the AI era</div><p class="tripdev-footer-desc">A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.</p></div><div class="tripdev-footer-col"><h4>Explore</h4><ul><li><a href="/build/">Build</a></li><li><a href="/travel/">Travel</a></li><li><a href="/think/">Think</a></li><li><a href="/tools/">Tools</a></li><li><a href="/about/">About</a></li></ul></div><div class="tripdev-footer-col"><h4>Follow</h4><ul><li><a href="/atom.xml">Atom feed</a></li><li><a href="/rss2.xml">RSS feed</a></li><li><a href="/sitemap.xml">Sitemap</a></li><li><a href="/archives/">Archives</a></li></ul></div></div><div class="tripdev-footer-bottom"><span>&copy; 2026 TripDev &middot; top tier human. All rights reserved.</span><span>Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &middot; Hosted on <a href="https://www.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a></span></div></footer>
+  
+<script src="/js/jquery-3.4.1.min.js"></script>
+
+
+<script src="/js/jquery.imagesloaded.min.js"></script>
+
+
+<script src="/js/gallery.js"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+
+<script src="/fancybox/jquery.fancybox.pack.js"></script>
+
+<script>
+(function($){
+  $('.fancybox').fancybox();
+})(jQuery);
+</script>
+
+
+<div class="tripdev-ad-rail tripdev-ad-rail-left" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+<div class="tripdev-ad-rail tripdev-ad-rail-right" aria-hidden="true">
+  <ins class="adsbygoogle"
+       data-ad-client="ca-pub-8197887175563400"
+       data-ad-slot="3201222761"
+       data-ad-format="vertical"
+       data-full-width-responsive="false"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div></body>
+</html>
