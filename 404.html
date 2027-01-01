@@ -31,24 +31,6 @@
 
 <meta name="generator" content="Hexo 8.1.0">
 <style>
-.tripdev-ad-rail{display:none;overflow:hidden}
-@media (min-width:1520px){
-  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
-  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
-  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
-}
-@media (min-width:1760px){
-  .tripdev-ad-rail{width:160px}
-  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
-  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
-}
-.tripdev-ad-rail ins{display:block;width:100%;height:600px}
-.tripdev-ad-bottom{margin:0;min-height:0}
-.tripdev-ad-bottom:has(ins[data-ad-status="filled"]){margin:24px 0 8px}
-.tripdev-ad-bottom ins[data-ad-status="unfilled"]{display:none!important;height:0!important}
-.tripdev-ad-bottom:has(ins[data-ad-status="unfilled"]){display:none}
-</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<style>
 :root{
   --td-navy:#102a43;
   --td-navy-2:#163a5c;
@@ -194,15 +176,37 @@ article .entry h1{font-size:1.7em}
 article .entry h2{font-size:1.42em}
 article .entry table{font-size:.9em}
 article .entry th,article .entry td{padding:.38em .55em}
-#sidebar .archive-list-count,#sidebar .category-list-count,#sidebar .tag-list-count{color:#486581;font-weight:650}
+#sidebar .archive-list-count,#sidebar .category-list-count,#sidebar .tag-list-count,#sidebar .tag small{color:#486581;font-weight:650}
 #sidebar .widget a{color:#334e68}
-#sidebar .search input::placeholder,input::placeholder{color:#52708c;opacity:1}
+#sidebar .search input{font-style:normal;color:#243b53}
+#sidebar .search input::placeholder,input::placeholder{color:#486581;opacity:1;font-style:normal}
+#sidebar .widget:empty,#sidebar .widget:not(:has(.title,.entry,ul,form,a)){display:none}
 .tripdev-footer-desc{color:#3d5a73}
 .tripdev-footer-col h4{color:#486581}
 .tripdev-footer-bottom{color:#486581}
 #pagination{clear:both;margin:30px 0 36px}
 </style>
-</head>
+
+<style>
+.tripdev-ad-rail{display:none;overflow:hidden}
+@media (min-width:1520px){
+  .tripdev-ad-rail{display:block;position:fixed;top:140px;width:120px;z-index:1}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 60px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 60px)}
+}
+@media (min-width:1760px){
+  .tripdev-ad-rail{width:160px}
+  .tripdev-ad-rail-left{left:calc((100vw - 1200px) * 0.2 - 80px)}
+  .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
+}
+.tripdev-ad-rail ins{display:block;width:100%;height:600px}
+.tripdev-ad-rail ins[data-ad-status="unfilled"]{display:none!important;height:0!important}
+.tripdev-ad-rail:has(ins[data-ad-status="unfilled"]){display:none!important}
+.tripdev-ad-bottom{margin:0;min-height:0}
+.tripdev-ad-bottom:has(ins[data-ad-status="filled"]){margin:24px 0 8px}
+.tripdev-ad-bottom ins[data-ad-status="unfilled"]{display:none!important;height:0!important}
+.tripdev-ad-bottom:has(ins[data-ad-status="unfilled"]){display:none}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script></head>
 
 
 <body>
