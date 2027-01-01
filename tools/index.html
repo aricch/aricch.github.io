@@ -43,7 +43,10 @@
   .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
 }
 .tripdev-ad-rail ins{display:block;width:100%;height:600px}
-.tripdev-ad-bottom{margin:24px 0 8px}
+.tripdev-ad-bottom{margin:0;min-height:0}
+.tripdev-ad-bottom:has(ins[data-ad-status="filled"]){margin:24px 0 8px}
+.tripdev-ad-bottom ins[data-ad-status="unfilled"]{display:none!important;height:0!important}
+.tripdev-ad-bottom:has(ins[data-ad-status="unfilled"]){display:none}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>  <link rel="canonical" href="https://tripdev.com/tools/">
 
 <style>
@@ -184,6 +187,21 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   html{scroll-behavior:auto}
   #header #main-nav a{transition:none}
 }
+
+/* ---- Visual fix round 1 (2027-01-01) ---- */
+article .entry{text-align:left}
+article header .title{font-size:2em;line-height:1.2}
+article .entry h1{font-size:1.7em}
+article .entry h2{font-size:1.42em}
+article .entry table{font-size:.9em}
+article .entry th,article .entry td{padding:.38em .55em}
+#sidebar .archive-list-count,#sidebar .category-list-count,#sidebar .tag-list-count{color:#486581;font-weight:650}
+#sidebar .widget a{color:#334e68}
+#sidebar .search input::placeholder,input::placeholder{color:#52708c;opacity:1}
+.tripdev-footer-desc{color:#3d5a73}
+.tripdev-footer-col h4{color:#486581}
+.tripdev-footer-bottom{color:#486581}
+#pagination{clear:both;margin:30px 0 36px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tripdev.com/#organization","name":"TripDev","url":"https://tripdev.com/","logo":{"@type":"ImageObject","url":"https://tripdev.com/images/tripdev-logo.svg"}},{"@type":"WebSite","@id":"https://tripdev.com/#website","name":"TripDev","alternateName":["tripdev.com","TripDev — Building and traveling in the AI era"],"url":"https://tripdev.com/","description":"A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.","publisher":{"@id":"https://tripdev.com/#organization"},"inLanguage":"en"}]}</script></head>
 
@@ -230,6 +248,13 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
     <div class="e-content entry" itemprop="articleBody">
       
         <p>Small things we built because we kept needing them: calculators you can use, and reference tables you can check. Everything here is free, needs no sign-up, and runs entirely in your browser.</p>
+<style>
+article .entry h3{margin:14px 0 0;padding:15px 16px 3px;border:1px solid #dbe4ea;border-bottom:none;border-radius:13px 13px 0 0;background:#fff;font-size:1.12em}
+article .entry h3+p{margin:0;padding:0 16px 15px;border:1px solid #dbe4ea;border-top:none;border-radius:0 0 13px 13px;background:#fff}
+article .entry h3:hover{background:#f4faf9}
+article .entry h3:hover+p{background:#f4faf9}
+</style>
+
 <h2 id="Tools"><a href="#Tools" class="headerlink" title="Tools"></a>Tools</h2><h3 id="Passport-Validity-Checker"><a href="#Passport-Validity-Checker" class="headerlink" title="Passport Validity Checker"></a><a href="/passport-validity-checker/">Passport Validity Checker</a></h3><p>Is your passport valid long enough for this trip? Pick a destination — Thailand, Schengen, the US, Japan and 26 more — enter expiry and trip dates, and get pass or fail, the days you are short, and the date it must be valid until. Includes UK ETA &#x2F; ESTA &#x2F; ETIAS expiry and the Thailand TDAC window.</p>
 <h3 id="LLM-Token-Counter-and-Agent-Cost-Calculator"><a href="#LLM-Token-Counter-and-Agent-Cost-Calculator" class="headerlink" title="LLM Token Counter and Agent Cost Calculator"></a><a href="/llm-token-cost-calculator/">LLM Token Counter and Agent Cost Calculator</a></h3><p>What does your agent cost per successful task? Count a prompt locally, model the loop — steps, context growth, cache hit rate, retries, success rate — and compare 16 models at official prices checked 30 December 2026, every price editable.</p>
 <h3 id="Personal-Item-Size-Checker"><a href="#Personal-Item-Size-Checker" class="headerlink" title="Personal Item Size Checker"></a><a href="/personal-item-size-checker/">Personal Item Size Checker</a></h3><p>Will your bag fit Ryanair’s free 40×30×20 cm box — or easyJet’s, Wizz Air’s, Frontier’s, United Basic Economy’s? Enter three sides in any order and get pass or fail by airline, which side is over and by how many cm, with official limits checked 30 December 2026.</p>

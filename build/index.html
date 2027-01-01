@@ -43,7 +43,10 @@
   .tripdev-ad-rail-right{right:calc((100vw - 1200px) * 0.2 - 80px)}
 }
 .tripdev-ad-rail ins{display:block;width:100%;height:600px}
-.tripdev-ad-bottom{margin:24px 0 8px}
+.tripdev-ad-bottom{margin:0;min-height:0}
+.tripdev-ad-bottom:has(ins[data-ad-status="filled"]){margin:24px 0 8px}
+.tripdev-ad-bottom ins[data-ad-status="unfilled"]{display:none!important;height:0!important}
+.tripdev-ad-bottom:has(ins[data-ad-status="unfilled"]){display:none}
 </style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>  <link rel="canonical" href="https://tripdev.com/build/">
 
 <style>
@@ -184,6 +187,21 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
   html{scroll-behavior:auto}
   #header #main-nav a{transition:none}
 }
+
+/* ---- Visual fix round 1 (2027-01-01) ---- */
+article .entry{text-align:left}
+article header .title{font-size:2em;line-height:1.2}
+article .entry h1{font-size:1.7em}
+article .entry h2{font-size:1.42em}
+article .entry table{font-size:.9em}
+article .entry th,article .entry td{padding:.38em .55em}
+#sidebar .archive-list-count,#sidebar .category-list-count,#sidebar .tag-list-count{color:#486581;font-weight:650}
+#sidebar .widget a{color:#334e68}
+#sidebar .search input::placeholder,input::placeholder{color:#52708c;opacity:1}
+.tripdev-footer-desc{color:#3d5a73}
+.tripdev-footer-col h4{color:#486581}
+.tripdev-footer-bottom{color:#486581}
+#pagination{clear:both;margin:30px 0 36px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tripdev.com/#organization","name":"TripDev","url":"https://tripdev.com/","logo":{"@type":"ImageObject","url":"https://tripdev.com/images/tripdev-logo.svg"}},{"@type":"WebSite","@id":"https://tripdev.com/#website","name":"TripDev","alternateName":["tripdev.com","TripDev — Building and traveling in the AI era"],"url":"https://tripdev.com/","description":"A personal lab for building with AI, traveling with technology, and thinking clearly about what comes next.","publisher":{"@id":"https://tripdev.com/#organization"},"inLanguage":"en"}]}</script></head>
 
@@ -239,7 +257,7 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
 <style>
 .tripdev-latest{margin:34px 0 6px}
 .tripdev-latest h3{margin:0 0 4px}
-.tripdev-latest .tripdev-latest-count{color:#627d98;font-size:.92em;margin:0 0 14px}
+.tripdev-latest .tripdev-latest-count{color:#486581;font-size:.92em;margin:0 0 14px}
 .tripdev-latest ul{list-style:none;margin:0;padding:0}
 .tripdev-latest li{padding:14px 0;border-top:1px solid #dbe4ea}
 .tripdev-latest li:first-child{border-top:none;padding-top:4px}
@@ -249,7 +267,7 @@ article footer a.more-link{color:var(--td-teal-dark);font-weight:700}
 .tripdev-latest .tripdev-latest-title a:hover{color:#0b7285;text-decoration:underline}
 .tripdev-latest p{margin:5px 0 0;color:#486581;line-height:1.6}
 .tripdev-latest .tripdev-latest-tags{margin-top:7px}
-.tripdev-latest .tripdev-latest-tags a{display:inline-block;margin:0 6px 4px 0;padding:2px 9px;border:1px solid #cfdee6;border-radius:999px;background:#eef6f5;color:#0f766e;font-size:.8em;font-weight:600;text-decoration:none}
+.tripdev-latest .tripdev-latest-tags a{display:inline-block;margin:0 6px 4px 0;padding:2px 9px;border:1px solid #a9cbc4;border-radius:999px;background:#e6f2f0;color:#0b5f56;font-size:.8em;font-weight:600;text-decoration:none}
 .tripdev-latest .tripdev-latest-tags a:hover{background:#e0eeeb}
 .tripdev-latest .tripdev-latest-archive{margin:16px 0 0;font-weight:700}
 </style><section class="tripdev-latest" aria-label="Latest in Build"><h3>Latest in Build</h3><p class="tripdev-latest-count">16 posts, newest first. This list updates itself with every new post.</p><ul>
