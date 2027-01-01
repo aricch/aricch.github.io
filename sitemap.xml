@@ -2,6 +2,33 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://tripdev.com/2026/12/31/2026%20From%20a%20Site%20Nobody%20Reads%20Yet/</loc>
+    
+    <lastmod>2026-12-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2026/12/31/Passport%20Validity%20Fine%20Print%20The%20Expiry%20Date%20Is%20Not%20the%20Deadline/</loc>
+    
+    <lastmod>2026-12-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://tripdev.com/2026/12/31/My%20Sitemap%20Had%2063%20URLs%20My%20Site%20Had%2029%20Pages/</loc>
+    
+    <lastmod>2026-12-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://tripdev.com/markdown-reference/</loc>
     
     <lastmod>2026-12-30</lastmod>
@@ -535,7 +562,7 @@
 
   <url>
     <loc>https://tripdev.com/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>

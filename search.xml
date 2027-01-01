@@ -4,6 +4,93 @@
   
     
     <entry>
+      <title>2026, From a Site Nobody Reads Yet</title>
+      <link href="/2026/12/31/2026%20From%20a%20Site%20Nobody%20Reads%20Yet/"/>
+      <url>/2026/12/31/2026%20From%20a%20Site%20Nobody%20Reads%20Yet/</url>
+      
+        <content type="html"><![CDATA[<p>Here is the honest year-end report. TripDev was repositioned on December 18 as a site about building and traveling in the AI era. Since December 26 it has published three posts a day — one Build, one Travel, one Think. And as of the December 25 Search Console baseline, three months of data showed 11 clicks and 133 impressions, essentially all from people searching the site’s own name. Nobody reads this yet. The interesting question is why that is not a reason to stop.</p><span id="more"></span><h2 id="The-numbers-without-decoration"><a href="#The-numbers-without-decoration" class="headerlink" title="The numbers, without decoration"></a>The numbers, without decoration</h2><p>Building in public usually means publishing the wins. The wins here are real but small and mostly structural: a domain I control, a source repo that builds the whole site, working <a href="/tools/">tools and calculators</a> alongside the articles, a newsletter box, comments, feeds, a sitemap that finally lists only real pages. The audience numbers are the part people round up. I will not: 11 clicks, 133 impressions, average position 26.8, and the single verified non-brand asset is an ASCII table from 2019 that drew 34 impressions and zero clicks in three months.</p><p>That is what the starting line actually looks like for an independent site in 2026. Not a launch spike. Not a viral post. A long flat line, with the work happening underneath it.</p><h2 id="What-the-flat-line-is-for"><a href="#What-the-flat-line-is-for" class="headerlink" title="What the flat line is for"></a>What the flat line is for</h2><p>Three posts a day is not a growth hack; at this traffic level, nothing is. It is a way of finding out what the site is. A column only becomes real when it has to be filled on a schedule — Build had to become hands-on tests with verified results, Travel had to become fine print and systems rather than sightseeing, Think had to carry the argument the other two imply. Writing daily forced those definitions faster than any planning document could. Some of what filled the slots was reserve material; some was checking a claim and finding the interesting part was the catch. All of it is now an archive that did not exist two weeks ago.</p><p>The archive is the asset. Search engines, and increasingly AI answers, cite what exists. A page that is not published cannot be discovered late; it simply is not there when the question is asked. The 2019 ASCII table is proof from this site’s own history: an unglamorous reference page, left alone for seven years, is the one thing strangers nearly found. Evergreen pages compound quietly and then all at once, or never. You do not get to know which in advance. You only get to decide whether the page exists.</p><h2 id="The-counter-argument-taken-seriously"><a href="#The-counter-argument-taken-seriously" class="headerlink" title="The counter-argument, taken seriously"></a>The counter-argument, taken seriously</h2><p>Maybe this is just sunk cost with good branding. The distribution game is owned by platforms, AI answers are absorbing the clicks that search used to send, and a three-posts-a-day cadence is a lot of evenings to spend on 11 clicks. A reasonable person could conclude that independent publishing is a hobby pretending to be a strategy, and that the honest move is to publish where the audience already is.</p><p>Part of that is true, and I wrote the practical version of it in the <a href="/2026/12/30/Ownership%20in%20the%20AI%20Era%20Domain%20Data%20Audience/">ownership piece</a>: rent distribution, own the address and the archive. Syndication to platforms is part of the plan, not a betrayal of it. But the counter-argument proves too much. If nobody should build anything without an existing audience, nothing new would ever start — every site anyone reads began as a site nobody read, including the platforms. The question is never whether the flat line exists. It is whether the work done during it is the kind that can compound: pages that stay useful, tools that answer a recurring question, an address that accumulates whatever trust arrives.</p><h2 id="What-2027-gets"><a href="#What-2027-gets" class="headerlink" title="What 2027 gets"></a>What 2027 gets</h2><p>No predictions; predictions are cheap, and this site has argued that <a href="/2026/12/29/AI%20Makes%20Starting%20Cheap%20Finishing%20Is%20the%20New%20Skill/">starting is cheap and finishing is the skill</a>. So, commitments instead. Keep the cadence and the approval bar — nothing published unverified, nothing padded to fill a slot. Measure discovery by indexing and non-brand impressions, not by click spikes. Let the tools and reference pages do the slow work they are built for. Revisit these numbers in ninety days and publish what they say, especially if they are still embarrassing.</p><p>If you found this post in 2027, the flat line bent. If you are reading it on the day it published, you are one of very few, and thank you. Either way, the archive is one page larger than it was yesterday. That is the whole strategy, and for now it is enough.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Think </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> indie-web </tag>
+            
+            <tag> building-in-public </tag>
+            
+            <tag> ai </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Passport Validity Fine Print: The Expiry Date Is Not the Deadline</title>
+      <link href="/2026/12/31/Passport%20Validity%20Fine%20Print%20The%20Expiry%20Date%20Is%20Not%20the%20Deadline/"/>
+      <url>/2026/12/31/Passport%20Validity%20Fine%20Print%20The%20Expiry%20Date%20Is%20Not%20the%20Deadline/</url>
+      
+        <content type="html"><![CDATA[<p>Your passport’s expiry date is not the deadline. For many destinations, the real deadline is months earlier, and it is counted from a date most travelers never check. Thailand, Vietnam, Indonesia, Singapore, and the UAE generally want about six months of validity beyond arrival. The Schengen area wants three months beyond the day you leave — plus a second test almost nobody reads: the passport must have been issued within the previous ten years. A passport can pass the expiry test and still get you turned away at check-in.</p><span id="more"></span><h2 id="There-is-no-single-six-month-rule"><a href="#There-is-no-single-six-month-rule" class="headerlink" title="There is no single six-month rule"></a>There is no single six-month rule</h2><p>“The six-month rule” sounds like one global standard. It is a family of national rules that share a number and differ in everything else — above all, in what the six months are counted <em>from</em>.</p><ul><li><strong>Six months from arrival.</strong> Thailand, Vietnam, Indonesia, Singapore, India, and the UAE word it this way. Arrive in Bangkok on March 10 and your passport needs to be valid to roughly September 10, whether you stay three days or thirty. Trip length is irrelevant; the clock starts when you land.</li><li><strong>Six months beyond the stay.</strong> A few destinations, the Philippines among them, count from the end of your permitted stay instead. Same passport, same trip, later deadline.</li><li><strong>Three months beyond departure, issued within ten years.</strong> This is the Schengen formula, written in Article 6 of the Schengen Borders Code. Both halves are checked. The ten-year half is the trap: passports issued with extra validity carried over from a previous document can be more than ten years old while still showing months of validity left. Europe reads the issue date, not just the expiry date.</li><li><strong>Valid for the stay, full stop.</strong> The UK, Japan, Mexico, and Canada broadly ask only that the passport covers your trip. No buffer, no issue-date test.</li></ul><p>Rules like these move without much announcement, and they depend on your nationality as well as your destination, so treat any table — including this one — as a prompt to check the destination’s own authority before you book. I keep the entry-permission side of this in the <a href="/entry-requirements/">entry requirements quick reference</a>, checked against official sources with the check date on the page. I turned the destination-by-destination version into a <a href="/passport-validity-checker/">passport validity checker</a>: enter your dates and it applies each destination’s own counting rule, with the official source and check date beside every row.</p><h2 id="The-person-who-actually-enforces-it"><a href="#The-person-who-actually-enforces-it" class="headerlink" title="The person who actually enforces it"></a>The person who actually enforces it</h2><p>The border officer is rarely the one who stops you. The airline check-in agent is, working from Timatic, the industry database that returns a pass or fail for your document, nationality, and route. Airlines enforce strictly because carrying a passenger who gets refused entry costs them money. So the practical question is not “will immigration be lenient?” — it is “will the check-in screen say yes?” It applies the strictest reading, and there is no appeal at the desk.</p><p>This is the same pattern as the <a href="/2026/12/27/A%20Permit%20That%20Does%20Not%20Exist%20Yet%20Already%20Has%20150%20Fake%20Websites/">fake ETIAS websites charging for a permit that does not exist yet</a>: the failure happens before the trip starts, at a screen, based on fine print the traveler never saw. Entry rules are a system, and the weakest point is the one you meet first.</p><h2 id="Why-New-Year’s-Eve-is-the-right-day-to-check"><a href="#Why-New-Year’s-Eve-is-the-right-day-to-check" class="headerlink" title="Why New Year’s Eve is the right day to check"></a>Why New Year’s Eve is the right day to check</h2><p>Passport validity fails silently. Nothing reminds you; the document sits in a drawer looking valid, because by the printed date it is. The failure only becomes visible at check-in, when renewal is impossible and the flight is non-refundable.</p><p>So do the arithmetic once a year, and today is as good a day as any:</p><ol><li><strong>Find the expiry date.</strong> Subtract six months. That is your real deadline for most of Asia and the Middle East — after it, whole regions close to you even though the passport still “works.”</li><li><strong>Find the issue date.</strong> Add ten years. If that date passes before your next Europe trip ends, the Schengen test fails regardless of expiry. If you are planning days in Europe, the <a href="/schengen-calculator/">Schengen 90&#x2F;180 calculator</a> handles the stay-length side; the document side is this check.</li><li><strong>Count blank pages.</strong> Several six-month countries also want one or two blank pages. A nearly full passport can fail with years of validity left.</li><li><strong>Renew early if either date lands within your travel horizon.</strong> Renewal usually invalidates the old document, so time it between trips — but a passport renewed a year early costs you a year of validity, while a passport discovered short at check-in costs you the trip.</li></ol><p>The expiry date is the last day the document exists. The deadline that matters is the last day it can still get you on a plane, and for much of the world that day comes six months sooner.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Travel </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> passports </tag>
+            
+            <tag> entry-requirements </tag>
+            
+            <tag> fine-print </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>My Sitemap Had 63 URLs. My Site Had 29 Pages.</title>
+      <link href="/2026/12/31/My%20Sitemap%20Had%2063%20URLs%20My%20Site%20Had%2029%20Pages/"/>
+      <url>/2026/12/31/My%20Sitemap%20Had%2063%20URLs%20My%20Site%20Had%2029%20Pages/</url>
+      
+        <content type="html"><![CDATA[<p>On December 25 I cleaned this site’s sitemap from 63 URLs down to 29. Nothing was deleted from the site. What changed is what the sitemap <em>claims</em>: before, it asked search engines to index tag pages, category pages, and duplicate versions of the same page. Now it lists only the canonical pages I actually want found. A sitemap is not an inventory of everything your generator can emit. It is a statement of intent, and mine was lying by accident.</p><span id="more"></span><h2 id="How-a-small-site-gets-a-big-sitemap"><a href="#How-a-small-site-gets-a-big-sitemap" class="headerlink" title="How a small site gets a big sitemap"></a>How a small site gets a big sitemap</h2><p>Static site generators are generous. Every post gets a page, but so does every tag, every category, every archive slice, and often an <code>index.html</code> twin of every directory URL. A default sitemap plugin lists all of it, because from the plugin’s point of view, all of it exists.</p><p>Existence is not the criterion. The question a sitemap answers is: which URLs do you want a search engine to spend its limited attention on? For TripDev on December 25, the honest answer was 29 — the homepage, the column pages, the articles, the About page. The other 34 were machinery: tag listings nobody searches for, category pages that duplicate the column pages, and alternate paths to pages that already had a canonical address.</p><p>The Search Console numbers that evening showed why this matters at small scale. The site had 22 pages indexed and 20 not indexed, including 4 flagged as duplicates without a user-selected canonical. When your whole site is a few dozen pages, a third of your sitemap pointing at duplicates is not a rounding error. It is the search engine being told, by you, that the copies matter as much as the originals.</p><h2 id="What-I-cut-what-I-kept"><a href="#What-I-cut-what-I-kept" class="headerlink" title="What I cut, what I kept"></a>What I cut, what I kept</h2><p>Three rules did the work:</p><ol><li><strong>No tag or category pages.</strong> They are navigation, not content. A reader may browse them; a search engine gains nothing from indexing a list of links to pages it already has. The old tag and category URLs that now return 404 are harmless — seven of them sit in Search Console as not-indexed, and they should stay that way.</li><li><strong>Directory URLs only, never <code>index.html</code>.</strong> <code>/about/</code> and <code>/about/index.html</code> are the same page wearing two addresses. The sitemap now lists one, and every page carries a self-referencing canonical tag naming that same one, so the sitemap, the canonical, and the internal links all agree.</li><li><strong>Real <code>lastmod</code> dates.</strong> The sitemap takes modification dates from each post’s front matter, not from build time. A sitemap that claims every page changed today, every day, teaches crawlers to ignore the field entirely.</li></ol><p>What stayed: every article, the column pages, the homepage, and — added the next day — the <a href="/tools/">tools pages</a>, because a calculator is exactly the kind of page someone searches for directly. The rule is not “fewer URLs.” It is “every URL in here is a page I would be glad to see in search results.”</p><h2 id="The-part-nobody-tells-you"><a href="#The-part-nobody-tells-you" class="headerlink" title="The part nobody tells you"></a>The part nobody tells you</h2><p>Cutting the sitemap did not make the site rank. As of that December 25 baseline, three months of Search Console data showed 11 clicks and 133 impressions, essentially all brand searches — people who already knew the name. The new articles were not yet measurably discovered. A clean sitemap does not create demand, authority, or backlinks.</p><p>What it does is remove self-inflicted confusion before those things arrive. When a crawler does come, it now spends its budget on pages that matter, finds one address per page, and gets dates it can trust. This is the same logic as <a href="/2026/12/21/GitHub%20Actions%20for%20Hexo%20Publish%20by%20Pushing%20Not%20by%20Copying%20Files/">publishing by pushing to a source repo</a>: the durable fix is making the system emit the right thing by default, not remembering to clean up afterward. The sitemap is generated from the same source, with the exclusions encoded once.</p><p>There is a temptation, on a small site, to treat every indexed page as a win — more pages in the index feels like more presence. It is the opposite. Indexing is a budget, and listing your tag pages is spending it on pages that will never be the best answer to any query. The <a href="/2026/12/27/Four%20Tools%20in%20One%20Night%20Why%20This%20Site%20Now%20Ships%20Calculators%20Not%20Just%20Articles/">tools this site shipped that week</a> earned their sitemap slots by being useful on their own. The tag pages never could.</p><h2 id="The-checklist"><a href="#The-checklist" class="headerlink" title="The checklist"></a>The checklist</h2><p>If your generator writes your sitemap, audit it once:</p><ul><li>Count the URLs. If the number surprises you, find out why before anything else.</li><li>Remove tag, category, and archive listings unless they are genuinely curated landing pages.</li><li>Pick one URL form per page — directory or file — and make sitemap, canonicals, and internal links agree on it.</li><li>Set <code>lastmod</code> from content dates, not build dates.</li><li>Resubmit, then compare indexed-versus-submitted a few weeks later. The gap should be explainable page by page.</li></ul><p>Sixty-three URLs felt like a bigger site. Twenty-nine honest ones were worth more. Six days of three posts a day and a tools section later, the sitemap is back to sixty-three — by tonight, with today’s three posts in, every URL in it is a page I would be glad to see in search results. Same number, different claim.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Build </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> workflow </tag>
+            
+            <tag> indie-dev </tag>
+            
+            <tag> seo </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>ADE Tools, Layered: Cockpits vs Engines, December 2026</title>
       <link href="/2026/12/30/ADE%20Tools%20Layered%20Cockpits%20vs%20Engines%20December%202026/"/>
       <url>/2026/12/30/ADE%20Tools%20Layered%20Cockpits%20vs%20Engines%20December%202026/</url>
@@ -80,9 +167,9 @@
             
             <tag> travel-policy </tag>
             
-            <tag> tdac </tag>
-            
             <tag> entry-requirements </tag>
+            
+            <tag> tdac </tag>
             
         </tags>
       
