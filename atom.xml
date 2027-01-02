@@ -10,7 +10,22 @@
   <rights>All rights reserved 2027, top tier human</rights>
   <subtitle>Building and traveling in the AI era</subtitle>
   <title>TripDev</title>
-  <updated>2027-01-01T17:00:00.000Z</updated>
+  <updated>2027-01-01T17:10:00.000Z</updated>
+  <entry>
+    <author>
+      <name>top tier human</name>
+    </author>
+    <category term="Travel" scheme="https://tripdev.com/categories/travel/"/>
+    <category term="entry-requirements" scheme="https://tripdev.com/tags/entry-requirements/"/>
+    <category term="fine-print" scheme="https://tripdev.com/tags/fine-print/"/>
+    <category term="usa" scheme="https://tripdev.com/tags/usa/"/>
+    <id>https://tripdev.com/2027/01/01/ESTA%20Fine%20Print%20The%2040.62%20Authorization%20That%20Is%20Not%20a%20Visa/</id>
+    <link href="https://tripdev.com/2027/01/01/ESTA%20Fine%20Print%20The%2040.62%20Authorization%20That%20Is%20Not%20a%20Visa/"/>
+    <published>2027-01-01T17:10:00.000Z</published>
+    <summary>ESTA nearly doubled in price in fifteen months, from $21 to $40.62, and the fee now rises with inflation every year. What the charge is made of, what a refusal costs, and why two years of validity still means 90 days at a time.</summary>
+    <title>ESTA Fine Print: The $40.62 Authorization That Is Not a Visa</title>
+    <updated>2027-01-01T17:10:00.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>top tier human</name>
@@ -46,9 +61,9 @@
       <name>top tier human</name>
     </author>
     <category term="Travel" scheme="https://tripdev.com/categories/travel/"/>
-    <category term="passports" scheme="https://tripdev.com/tags/passports/"/>
     <category term="entry-requirements" scheme="https://tripdev.com/tags/entry-requirements/"/>
     <category term="fine-print" scheme="https://tripdev.com/tags/fine-print/"/>
+    <category term="passports" scheme="https://tripdev.com/tags/passports/"/>
     <id>https://tripdev.com/2026/12/31/Passport%20Validity%20Fine%20Print%20The%20Expiry%20Date%20Is%20Not%20the%20Deadline/</id>
     <link href="https://tripdev.com/2026/12/31/Passport%20Validity%20Fine%20Print%20The%20Expiry%20Date%20Is%20Not%20the%20Deadline/"/>
     <published>2026-12-31T17:10:00.000Z</published>
@@ -106,8 +121,8 @@
       <name>top tier human</name>
     </author>
     <category term="Travel" scheme="https://tripdev.com/categories/travel/"/>
-    <category term="travel-policy" scheme="https://tripdev.com/tags/travel-policy/"/>
     <category term="entry-requirements" scheme="https://tripdev.com/tags/entry-requirements/"/>
+    <category term="travel-policy" scheme="https://tripdev.com/tags/travel-policy/"/>
     <category term="tdac" scheme="https://tripdev.com/tags/tdac/"/>
     <id>https://tripdev.com/2026/12/30/Thailand%20TDAC%20Fine%20Print%20The%20Free%20Form%20People%20Pay%20For/</id>
     <link href="https://tripdev.com/2026/12/30/Thailand%20TDAC%20Fine%20Print%20The%20Free%20Form%20People%20Pay%20For/"/>
@@ -150,8 +165,8 @@
       <name>top tier human</name>
     </author>
     <category term="Travel" scheme="https://tripdev.com/categories/travel/"/>
-    <category term="travel-policy" scheme="https://tripdev.com/tags/travel-policy/"/>
     <category term="entry-requirements" scheme="https://tripdev.com/tags/entry-requirements/"/>
+    <category term="travel-policy" scheme="https://tripdev.com/tags/travel-policy/"/>
     <category term="uk-eta" scheme="https://tripdev.com/tags/uk-eta/"/>
     <id>https://tripdev.com/2026/12/29/UK%20ETA%20Fine%20Print%20The%2020%20Permission%20That%20Is%20Not%20a%20Visa/</id>
     <link href="https://tripdev.com/2026/12/29/UK%20ETA%20Fine%20Print%20The%2020%20Permission%20That%20Is%20Not%20a%20Visa/"/>
