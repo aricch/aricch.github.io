@@ -4,6 +4,35 @@
   
     
     <entry>
+      <title>AdSense Without Auto Ads: Side Rails and a Bottom Unit</title>
+      <link href="/2027/01/01/AdSense%20Without%20Auto%20Ads%20Side%20Rails%20and%20a%20Bottom%20Unit/"/>
+      <url>/2027/01/01/AdSense%20Without%20Auto%20Ads%20Side%20Rails%20and%20a%20Bottom%20Unit/</url>
+      
+        <content type="html"><![CDATA[<p>Auto Ads covered my homepage the day I restored the ad code, and that was the end of Auto Ads on this site. The current setup is deliberately boring: a fixed rail in each side margin on wide screens, one unit below the comments on article pages, and nothing anywhere else. No overlays, no in-article insertions, no format that decides its own position. This post is the layout, the reasoning, and the one silent failure that taught me to verify all three units after every template change.</p><span id="more"></span><h2 id="How-Auto-Ads-got-in"><a href="#How-Auto-Ads-got-in" class="headerlink" title="How Auto Ads got in"></a>How Auto Ads got in</h2><p>When I <a href="/2026/12/18/I%20Rebuilt%20My%20Personal%20Site%20for%20the%20AI%20Era/">rebuilt this site for the AI era</a> in December 2026, the redeploy dropped the AdSense code that had been sitting in my local theme. Restoring it brought back more than the units I wanted: the restored snippet loaded <code>adsbygoogle.js</code> with the <code>?client=</code> parameter, which is what switches Auto Ads on. The homepage came back with an overlay covering it. Nothing in my settings had changed; the mechanism had.</p><p>That distinction is the whole lesson. Auto Ads is not a placement, it is a delegation — you hand Google the page and it decides where ads go, including formats that sit on top of content. Turning formats off one by one in a dashboard still leaves the delegation in place. Removing the <code>?client=</code> parameter removes the delegation itself. The loader script stays, the explicit units stay, and nothing on the page can invent a new position for itself.</p><h2 id="The-layout-that-replaced-it"><a href="#The-layout-that-replaced-it" class="headerlink" title="The layout that replaced it"></a>The layout that replaced it</h2><p>Three units, each with a fixed address:</p><ul><li><strong>Left and right rails</strong>, in the side margins, biased toward the outer middle of each margin rather than hugging the content column. On my 2560px display that puts the rail center about 192px from the screen edge. The rails only exist on wide screens — they appear at viewport widths of 1520px and up, and widen again past 1760px. Below that, there is no margin worth using, so there are no rails. The content column never narrows to make room for an ad.</li><li><strong>One bottom unit</strong> on article pages, below the comments. Article pages get all three units; every other page gets rails only. A reader who reaches the bottom of an article has finished it, and an ad there costs them nothing.</li></ul><p>The rule underneath the layout: an ad may occupy space the design was not using, and may not take space the reader is using. Margins on a wide monitor are unused space. The end of a finished article is unused space. The middle of a paragraph and the top of the homepage are not.</p><h2 id="The-failure-that-made-verification-part-of-the-setup"><a href="#The-failure-that-made-verification-part-of-the-setup" class="headerlink" title="The failure that made verification part of the setup"></a>The failure that made verification part of the setup</h2><p>Three days after the layout shipped, the bottom unit silently vanished from article pages. Both rails still filled, the homepage looked fine, and nothing reported an error — a template change had dropped the unit, and the only way anyone noticed was looking at an article page and seeing it missing. I spotted it; the system did not.</p><p>So the setup now includes a check, run after any deploy that touches templates or ads: open an article page and confirm all three units — left rail, right rail, below comments — not just the homepage, not just the rails. It is the same discipline as <a href="/2026/12/31/My%20Sitemap%20Had%2063%20URLs%20My%20Site%20Had%2029%20Pages/">cleaning the sitemap from 63 URLs to 29</a>: the site should emit the right thing by default, and someone should look at the emitted thing, because silent absence is the normal failure mode of small sites. The <a href="/2026/12/27/Four%20Tools%20in%20One%20Night%20Why%20This%20Site%20Now%20Ships%20Calculators%20Not%20Just%20Articles/">tools shipped that week</a> earned their place by being useful; the ad units keep theirs by being visible, bounded, and checked.</p><h2 id="What-this-gives-up"><a href="#What-this-gives-up" class="headerlink" title="What this gives up"></a>What this gives up</h2><p>Fixed placements earn less than aggressive ones; that is not in dispute, and I am not going to pretend the rails are an optimization. They are a constraint I chose: the reading experience is the product, and ads rent the leftover space. A small site has almost no traffic to monetize anyway — the honest reason to run ads at all is to have the plumbing working and verified before there is an audience, not to extract revenue from the handful of readers who arrive early.</p><p>If the audience grows, the question to revisit is whether three separate named units beat the current arrangement for reporting — that decision is still open. The part that is not open is the delegation. Whatever fills the margins, nothing gets to cover the page.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Build </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> workflow </tag>
+            
+            <tag> adsense </tag>
+            
+            <tag> indie-dev </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>2026, From a Site Nobody Reads Yet</title>
       <link href="/2026/12/31/2026%20From%20a%20Site%20Nobody%20Reads%20Yet/"/>
       <url>/2026/12/31/2026%20From%20a%20Site%20Nobody%20Reads%20Yet/</url>
@@ -397,9 +426,9 @@
       
         <tags>
             
-            <tag> tools </tag>
-            
             <tag> indie-dev </tag>
+            
+            <tag> tools </tag>
             
             <tag> seo </tag>
             

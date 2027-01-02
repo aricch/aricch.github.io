@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://tripdev.com/2027/01/01/AdSense%20Without%20Auto%20Ads%20Side%20Rails%20and%20a%20Bottom%20Unit/</loc>
+    
+    <lastmod>2027-01-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://tripdev.com/2026/12/31/2026%20From%20a%20Site%20Nobody%20Reads%20Yet/</loc>
     
     <lastmod>2026-12-31</lastmod>
@@ -562,7 +571,7 @@
 
   <url>
     <loc>https://tripdev.com/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>

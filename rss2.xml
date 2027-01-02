@@ -6,9 +6,20 @@
     <description>Building and traveling in the AI era</description>
     <language>en</language>
     <copyright>All rights reserved 2027, top tier human</copyright>
-    <lastBuildDate>Thu, 31 Dec 2026 17:20:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 17:00:00 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://tripdev.com/rss2.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>AdSense Without Auto Ads: Side Rails and a Bottom Unit</title>
+      <link>https://tripdev.com/2027/01/01/AdSense%20Without%20Auto%20Ads%20Side%20Rails%20and%20a%20Bottom%20Unit/</link>
+      <description>Auto Ads covered my homepage the day I restored the ad code. The fix was not better settings — it was removing the mechanism: two fixed side rails, one bottom unit on article pages, and a check that all three actually render.</description>
+      <author>top tier human</author>
+      <category domain="https://tripdev.com/categories/build/">Build</category>
+      <category domain="https://tripdev.com/tags/workflow/">workflow</category>
+      <category domain="https://tripdev.com/tags/adsense/">adsense</category>
+      <category domain="https://tripdev.com/tags/indie-dev/">indie-dev</category>
+      <pubDate>Fri, 01 Jan 2027 17:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>2026, From a Site Nobody Reads Yet</title>
       <link>https://tripdev.com/2026/12/31/2026%20From%20a%20Site%20Nobody%20Reads%20Yet/</link>
@@ -158,8 +169,8 @@
       <description>In one night TripDev went from articles only to four free browser tools and a reference table. The reason is simple — an AI answer can summarize an article, but it cannot run your numbers for you.</description>
       <author>top tier human</author>
       <category domain="https://tripdev.com/categories/build/">Build</category>
-      <category domain="https://tripdev.com/tags/tools/">tools</category>
       <category domain="https://tripdev.com/tags/indie-dev/">indie-dev</category>
+      <category domain="https://tripdev.com/tags/tools/">tools</category>
       <category domain="https://tripdev.com/tags/seo/">seo</category>
       <category domain="https://tripdev.com/tags/static-sites/">static-sites</category>
       <pubDate>Sun, 27 Dec 2026 17:20:00 GMT</pubDate>
