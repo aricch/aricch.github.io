@@ -10,7 +10,22 @@
   <rights>All rights reserved 2027, top tier human</rights>
   <subtitle>Building and traveling in the AI era</subtitle>
   <title>TripDev</title>
-  <updated>2027-01-01T17:10:00.000Z</updated>
+  <updated>2027-01-01T17:20:00.000Z</updated>
+  <entry>
+    <author>
+      <name>top tier human</name>
+    </author>
+    <category term="Think" scheme="https://tripdev.com/categories/think/"/>
+    <category term="ai" scheme="https://tripdev.com/tags/ai/"/>
+    <category term="agents" scheme="https://tripdev.com/tags/agents/"/>
+    <category term="future" scheme="https://tripdev.com/tags/future/"/>
+    <id>https://tripdev.com/2027/01/01/What%20Would%20Change%20My%20Mind%20About%20AI%20Agents/</id>
+    <link href="https://tripdev.com/2027/01/01/What%20Would%20Change%20My%20Mind%20About%20AI%20Agents/"/>
+    <published>2027-01-01T17:20:00.000Z</published>
+    <summary>I run a site with an agent, so my opinion of agents is not neutral. The honest version of the argument is a list of observations that would move it — in both directions — written down before the evidence arrives.</summary>
+    <title>What Would Change My Mind About AI Agents</title>
+    <updated>2027-01-01T17:20:00.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>top tier human</name>

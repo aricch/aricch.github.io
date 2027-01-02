@@ -4,6 +4,35 @@
   
     
     <entry>
+      <title>What Would Change My Mind About AI Agents</title>
+      <link href="/2027/01/01/What%20Would%20Change%20My%20Mind%20About%20AI%20Agents/"/>
+      <url>/2027/01/01/What%20Would%20Change%20My%20Mind%20About%20AI%20Agents/</url>
+      
+        <content type="html"><![CDATA[<p>I build with an AI agent every day, which means my opinion about AI agents is the least trustworthy evidence I have. The way out of that trap is not neutrality — it is writing down, in advance, what observations would change my mind in each direction, so that when the evidence arrives I cannot quietly move the goalposts. This is that list, dated January 1, 2027.</p><span id="more"></span><h2 id="Where-I-currently-stand"><a href="#Where-I-currently-stand" class="headerlink" title="Where I currently stand"></a>Where I currently stand</h2><p>My working position, argued across this site, is that agents are genuinely useful for bounded work with verifiable outputs, and that the bottleneck has moved from generation to checking. <a href="/2026/12/23/Checking%20the%20Agent%20Is%20the%20New%20Job/">Checking the agent is the new job</a> because generation got cheap; <a href="/2026/12/29/AI%20Makes%20Starting%20Cheap%20Finishing%20Is%20the%20New%20Skill/">finishing is the new skill</a> because starting did. The agent drafts, schedules, verifies, and reports; I approve, decide, and own the consequences. That division has held for weeks of daily publishing, which is real evidence — and also a sample of one, run by someone who wants it to work.</p><h2 id="What-would-make-me-more-bullish"><a href="#What-would-make-me-more-bullish" class="headerlink" title="What would make me more bullish"></a>What would make me more bullish</h2><ul><li><strong>Unsupervised completion of multi-day work.</strong> Not a demo: an agent given a goal on Monday that returns on Friday with the work done, the failures disclosed, and no silent substitutions — repeatedly, across different kinds of tasks. My current setup still needs me at every approval gate, and some of that is by design. If the gates become the bottleneck rather than the safeguard, the position changes.</li><li><strong>Error rates I can measure falling.</strong> I catch agent mistakes by reading outputs. If a quarter passes where my corrections shift from factual errors to taste preferences, that is a different technology than the one I am using now, whatever the benchmarks say.</li><li><strong>Agents that say no accurately.</strong> An agent that declines work it cannot verify, and is right about which work that is, is worth more than a faster one. Refusal quality is the capability I would pay for first.</li></ul><h2 id="What-would-make-me-bearish"><a href="#What-would-make-me-bearish" class="headerlink" title="What would make me bearish"></a>What would make me bearish</h2><ul><li><strong>Verification cost eating the gains.</strong> If checking agent output stays as expensive as producing it — the fear in that survey where most employees expected checking to take more effort than doing — then agents are a cost-shifting device, not a productivity one. I would see this in my own workflow first: approval queues growing faster than output.</li><li><strong>Silent failure becoming the norm.</strong> The failures I have actually hit are quiet ones: a unit vanishing from a template, a card expiring, a session logged out. If agent systems scale that pattern — confident reports over broken states — trust collapses faster than capability grows, and deservedly.</li><li><strong>The approval gate becoming theatre.</strong> If I catch myself approving without reading because the queue is long, the human-in-the-loop claim is false, and the honest move is to shrink the agent’s mandate until the reading is real again. That failure would be mine, but it would still change the conclusion.</li></ul><h2 id="The-counter-case-stated-fairly"><a href="#The-counter-case-stated-fairly" class="headerlink" title="The counter-case, stated fairly"></a>The counter-case, stated fairly</h2><p>The strongest argument against my position is that I am generalizing from a favorable niche: text, code, and publishing, where outputs are cheap to inspect and mistakes are reversible. Agents in domains where errors are expensive and inspection is hard — money movement, medical decisions, physical systems — face a verification problem my workflow never tests. <a href="/2026/12/20/The%20Agent%20in%20the%20Mirror%20Personal%20AI%20and%20Human%20Agency/">The agent in the mirror</a> cuts both ways: a personal agent amplifies its owner’s judgment, including the owner’s blind spots about where the amplification is safe.</p><p>I accept that. The claim I am actually making is narrow: for work whose output can be checked before it matters, the agent-plus-approval division already beats doing everything by hand, and the interesting question is whether the checkable region expands. The lists above are how I will know.</p><h2 id="Why-write-this-down-on-January-1"><a href="#Why-write-this-down-on-January-1" class="headerlink" title="Why write this down on January 1"></a>Why write this down on January 1</h2><p>Because a year from now I will remember my conclusions and forget my conditions. Predictions are cheap; pre-registered falsifiers are not. If 2027 delivers unsupervised multi-day completion and falling correction rates, I should expand what I delegate and say so. If it delivers longer queues and quieter failures, I should pull back and say that. Either way, the list decides — not the mood of whichever week I happen to be asked.</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> Think </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> ai </tag>
+            
+            <tag> agents </tag>
+            
+            <tag> future </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>ESTA Fine Print: The $40.62 Authorization That Is Not a Visa</title>
       <link href="/2027/01/01/ESTA%20Fine%20Print%20The%2040.62%20Authorization%20That%20Is%20Not%20a%20Visa/"/>
       <url>/2027/01/01/ESTA%20Fine%20Print%20The%2040.62%20Authorization%20That%20Is%20Not%20a%20Visa/</url>
